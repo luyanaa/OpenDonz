@@ -1,0 +1,52 @@
+{
+  "scl": "gf180mcu_fd_sc_mcu9t5v0",
+  "corner": "tt_025C_3v30",
+  "block": "rom",
+  "top": "firmware_rom",
+  "period_ns": 20.833333,
+  "clock_mhz": 48.000000768000014,
+  "toggle": 0.1,
+  "duty": 0.5,
+  "netlist_sha256": "da337442656e4d43a456e8e9258d133664abec93631fd361c35d979cbe989480",
+  "extra_netlists": {},
+  "liberty_sha256": "a0357a564bbdf404bc92f16ddc06a0baf68e8ad82ef619a8ecba4151666fdda8",
+  "power_w": {
+    "Sequential": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Combinational": {
+      "internal": 0.03860263,
+      "switching": 0.007608691,
+      "leakage": 8.30735e-07,
+      "total": 0.04621216
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.03860263,
+      "switching": 0.007608691,
+      "leakage": 8.30735e-07,
+      "total": 0.04621216
+    }
+  },
+  "note": "Default-activity pre-layout screen; not VCD-driven, not signoff; excludes pads/PHY, SRAM/ROM macros and blocks absent from the netlist."
+}

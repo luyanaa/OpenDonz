@@ -5,7 +5,7 @@
   },
   {
     "path": "crypto-hw/README.md",
-    "sha256": "ccc6b579b582133458bbdd9b02c28cc7fd1fd0bea6b9aaec824174d38949d77b"
+    "sha256": "4da78d4524a93495b8bcc1664ad8d5869a20c6dec5c92aa937e19f66469ed2db"
   },
   {
     "path": "crypto-hw/assess.py",
@@ -78,6 +78,38 @@
   {
     "path": "crypto-hw/evidence/results/half-timing.tcl",
     "sha256": "8dd852996b07ec25fe0ec6bd03ccefeccb7c124ecc9c81d69c6f08c6c939483b"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-dcon-inputs.json",
+    "sha256": "a1ec21c287897f92a01e83531d9986eb2ffdca6423fc9af7d0edb76102c47086"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-ss-slack.log",
+    "sha256": "ea3e506cfaaf999fdfb1a96ff2f022a043e5d3ee5d3470abb8cf9dd4bddbecbb"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-ss-summary.log",
+    "sha256": "707e9eb00b000e5b55cb82eac9122bb67b29685cef4e91044b3d12f7a5e11451"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-ss.tcl",
+    "sha256": "1e32d9ed40824a6a93f506cd63e29d166b01323e7894f032972fdd36300d3526"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-tt-slack.log",
+    "sha256": "ca31008a2163ce5135f9fd06365c0873efc77c80eb4f0f0c934d21b21adb32e3"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-tt-summary.log",
+    "sha256": "c255b33bc1b56648d6ce0824333a34af83f398af4b2ce23c9aefe11c6a0dcfc3"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-repair-tt.tcl",
+    "sha256": "548fe9db304d883acac714d9df4be63a48e6a2b7d15bf497289b259b60fb9d9e"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-9t5v0-timing.log",
+    "sha256": "181cf63c8b827a1c51caaf22c02f45ae9565aa2a3e79d17b972eee61ab238e87"
   },
   {
     "path": "crypto-hw/evidence/results/hmac-dcon-abc.script",
@@ -365,7 +397,7 @@
   },
   {
     "path": "crypto-hw/sta_repair.py",
-    "sha256": "7b7726cb264d3ab49d4df1e84e451b5da962d24af666f0d0589ae6ee55dcc0eb"
+    "sha256": "d9ec7a7c50f978c88cd6560908cc30291bb8936d8c97176f1378aececeec385c"
   },
   {
     "path": "crypto-hw/vectors.py",

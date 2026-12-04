@@ -32,6 +32,10 @@ python3 soc/power.py --block boundary --period-ns 41.666667
 firmware first. `usb_top` reuses the `usbdev --export` PE file list, so run that
 export before it.
 
+Runners honor a `--scl` option and/or the `SCL` environment variable
+(default `gf180mcu_fd_sc_mcu7t5v0`); a non-default SCL isolates builds under
+`soc/build/<scl>/` and evidence under `soc/evidence/<scl>/`.
+
 Set `YOSYS` / `SLANG_PLUGIN` for nondefault executables/plugin paths. On this machine
 SLANG_PLUGIN was `/nix/store/*-yosys-slang/share/yosys/plugins/slang.so` expanded to
 the single installed plugin. The `.core` backend arch field is only a FuseSoC export
@@ -82,7 +86,10 @@ SRAM macro and `firmware_rom` is counted separately. Full `soc_usb_top`
 (`soc/measure.py usb_top`): logic = 668278 µm², plus Harvard `firmware_rom` ×2
 blackboxed and counted separately (288260 µm² each). The 16 KiB mailbox RAM is
 preserved as `$mem` (SRAM macro), not mapped to flops. With 8 KiB RAM the
-light-SoC planning core is 3.857 mm² = 86.5% of the 0.5×1 slot core.
+light-SoC planning core is 3.857 mm² = 86.5% of the 0.5×1 slot core. On
+gf180mcu_fd_sc_mcu9t5v0 the same screen is 4.510 mm²: 89.8% of the 1×0.5
+slot core but 101.2% of the 0.5×1 slot - 9t exits the 0.5×1 slot
+(`report.py --scl` recompute; per-SCL evidence under `soc/evidence/<scl>/`).
 
 The integrated flow uses `read_slang --blackboxed-module firmware_rom` (flat
 elaboration) then `synth -run begin:coarse` (skips `memory_map`, keeps RAM as
@@ -114,9 +121,20 @@ SS 125C 3.00V (2026-12-04): setup WNS **-51.6913 ns**, TNS **-71165.96 ns**,
 hold **+0.4379 ns** met - effective ~10.7 MHz against the 24 MHz contract.
 The same repaired netlist without placement parasitics (gate delays only)
 reached WNS -17.55 ns (~17 MHz), so placement wires roughly triple the gap.
-24 MHz does not close on gf180mcu_fd_sc_mcu7t5v0 SS pre-layout; the
-`docs/plan.md` §4.1 fallback (9t library or narrower 48 MHz domain) is the
-pending decision.
+24 MHz does not close on gf180mcu_fd_sc_mcu7t5v0 SS pre-layout.
+
+gf180mcu_fd_sc_mcu9t5v0, same flow and same 1200 um trial die: setup WNS
+**-67.7483 ns** (TNS -114,041 ns, hold +0.5695 ns met). The same-die number
+is utilization-confounded - 9t fills 40.9% of the trial die vs 7t 32.6%, so
+its placement parasitics are worse. A utilization-matched companion (die
+1350 um: IFP utilization 31.7% vs 7t 32.5%) reaches WNS **-37.8587 ns**
+(~12.6 MHz, hold +0.5631 ns) - better than 7t's ~10.7 MHz, still far from
+the 24 MHz contract. Stage decomposition on the same netlists (SS):
+unrepaired gate-only -188.04 ns vs 7t -221.76; repaired without placement
+parasitics -9.68 ns vs 7t -17.55. 9t cells are faster at every
+pre-placement stage; switching SCL does not close SS 24 MHz. Evidence:
+`gf180mcu_fd_sc_mcu9t5v0/ibex-sta-{summary,slack,nowire-*,die1350-*}` and
+`ibex-sta-decomposition.txt`; decision record in `docs/plan.md` §16.
 
 ## First power screen (default activity, pre-layout)
 
@@ -143,6 +161,14 @@ the packet RAM mapped to flops at default activity - one more reason to
 prefer the two-endpoint PE over full usbdev. Evidence: self-describing
 `soc/evidence/power-<block>-<MHz>-tt_025C_3v30.{rpt,json}` (netlist and
 Liberty hashes inside); stamped runs under `soc/reports/`.
+
+The same screen on gf180mcu_fd_sc_mcu9t5v0 (`--scl`, same default activity,
+TT 3.3V) is uniformly higher: boundary 29.32/58.64 mW, usb_u2f_bridge
+18.86/37.72 mW, mailbox incl. both ROMs 60.78/121.56 mW, firmware_rom
+23.11/46.21 mW each, full usbdev 858.6 mW @48 MHz. The light-SoC digital
+core sums to ~109 mW @24 MHz / ~218 mW @48 MHz - a x1.42 power cost over
+7t for x1.25 area and ~18% more SS frequency that still misses 24 MHz.
+Evidence: `gf180mcu_fd_sc_mcu9t5v0/power-*`.
 
 ## Evidence provenance and portability
 

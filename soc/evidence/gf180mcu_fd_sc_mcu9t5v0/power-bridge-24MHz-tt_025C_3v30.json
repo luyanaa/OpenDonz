@@ -1,0 +1,52 @@
+{
+  "scl": "gf180mcu_fd_sc_mcu9t5v0",
+  "corner": "tt_025C_3v30",
+  "block": "bridge",
+  "top": "usb_u2f_bridge",
+  "period_ns": 41.666667,
+  "clock_mhz": 23.999999808000002,
+  "toggle": 0.1,
+  "duty": 0.5,
+  "netlist_sha256": "81233d7c7bc193477893ce4971a3c148878022ed6c9e8cbb790565139f973a52",
+  "extra_netlists": {},
+  "liberty_sha256": "a0357a564bbdf404bc92f16ddc06a0baf68e8ad82ef619a8ecba4151666fdda8",
+  "power_w": {
+    "Sequential": {
+      "internal": 0.01367359,
+      "switching": 0.0001604356,
+      "leakage": 3.471076e-07,
+      "total": 0.01383437
+    },
+    "Combinational": {
+      "internal": 0.004623469,
+      "switching": 0.000403932,
+      "leakage": 1.820313e-07,
+      "total": 0.005027583
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.01829741,
+      "switching": 0.0005643683,
+      "leakage": 5.291369e-07,
+      "total": 0.01886231
+    }
+  },
+  "note": "Default-activity pre-layout screen; not VCD-driven, not signoff; excludes pads/PHY, SRAM/ROM macros and blocks absent from the netlist."
+}

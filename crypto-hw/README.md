@@ -88,8 +88,10 @@ instances resized, 215 pin swaps). At the 24 MHz contract (41.6667 ns), TT
 violated endpoints) with hold **+0.8388 ns**: effective min period ~42.5 ns,
 ~23.5 MHz. The remaining worst path is genuine SHA-256 round logic with
 rebuffers, not a fanout spike. The 2.6 MHz figure is therefore an unbuffered
-netlist artifact; 24 MHz misses by ~2% at TT. SS-corner re-measurement is
-pending. This is a pre-layout placement screen with an ideal clock tree, not
+netlist artifact; 24 MHz misses by ~2% at TT. The SS re-measurement is the
+9t5v0 screen below: -56.96 ns (~10.1 MHz), and 9t dominates 7t on raw
+mappings and at TT, so 24 MHz fails at SS on both GF180 SCLs. This is a
+pre-layout placement screen with an ideal clock tree, not
 signoff. Evidence: `hmac-repair-slack.log`, `hmac-repair-summary.log`,
 `hmac-repair.tcl`.
 
@@ -99,4 +101,35 @@ crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map --abc-delay 12000
 crypto-hw/.venv/bin/python crypto-hw/sta.py hmac
 # placement-parasitics repair screen
 PDK_ROOT=/path/to/gf180mcuD python3 crypto-hw/sta_repair.py
+```
+
+### 9t5v0 comparison: the faster SCL does not rescue the SS corner
+
+The same flow on gf180mcu_fd_sc_mcu9t5v0 (map -D 12000, repair screen) needs a
+bigger trial die: 9t cells are ~26% larger (hmac 1.254 mm2 vs 0.994 mm2) and
+the 7t-sized 1500 um die overflows global placement (pin-density-adjusted GPL
+utilization 103%). The 9t screens use a 1700 um die, matching the 7t working
+point (IFP utilization 49% vs 51%, GPL ~79% vs 81.6%).
+
+- TT 3.30V: setup WNS **-0.5009 ns** (TNS -1.11 ns, 3 violated endpoints),
+  hold +0.8102 ns -> ~23.7 MHz effective: a ~0.2 MHz gain over 7t for +26%
+  area.
+- SS 125C 3.00V (TT-mapped netlist, SS analysis): setup WNS **-56.96 ns**
+  (TNS -105,567 ns), hold +1.63 ns -> ~10.1 MHz effective. The repair emits
+  ~1000 "no viable buffering solution" warnings: the SHA-256 round logic does
+  not fit 41.67 ns at SS.
+
+9t is the faster library at TT and on raw mappings, so 7t SS is dominated:
+**HMAC's 24 MHz contract fails at SS on both GF180 SCLs.** The crypto clock
+domain needs re-scoping (the SS screen supports roughly 10 MHz) or
+architectural relief (e.g. multi-cycle SHA rounds); swapping SCLs is not the
+fix. Evidence: `hmac-9t5v0-{timing,repair-tt-*,repair-ss-*}` (pre-layout
+screens, not signoff).
+
+```sh
+# 9t5v0 comparison (trial die scaled to match 7t utilization)
+SCL=gf180mcu_fd_sc_mcu9t5v0 crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map --abc-delay 12000
+SCL=gf180mcu_fd_sc_mcu9t5v0 crypto-hw/.venv/bin/python crypto-hw/sta.py hmac
+SCL=gf180mcu_fd_sc_mcu9t5v0 python3 crypto-hw/sta_repair.py --die 1700 --corner tt_025C_3v30
+SCL=gf180mcu_fd_sc_mcu9t5v0 python3 crypto-hw/sta_repair.py --die 1700 --corner ss_125C_3v00
 ```

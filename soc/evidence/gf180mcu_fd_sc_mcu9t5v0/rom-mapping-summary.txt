@@ -1,0 +1,90 @@
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi21_1 cells:     1237
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi221_1 cells:     1219
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi222_1 cells:       61
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi22_1 cells:      545
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__clkinv_1 cells:       44
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux2_1 cells:       21
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux4_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand2_1 cells:     2933
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand3_1 cells:      972
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand4_1 cells:      730
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor2_1 cells:     1828
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor3_1 cells:      311
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor4_1 cells:      297
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai211_1 cells:     1076
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai21_1 cells:     1225
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai221_1 cells:      655
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai222_1 cells:       12
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai22_1 cells:      301
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai31_1 cells:      937
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai32_1 cells:      165
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai33_1 cells:       30
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or2_1 cells:       55
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or3_1 cells:       24
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or4_1 cells:       30
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xnor2_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xor2_1 cells:        4
+ABC RESULTS:        internal signals:    22214
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+Removing global temp directory.
+
+6. Printing statistics.
+
+=== firmware_rom ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+    38212        - wires
+    38255        - wire bits
+        2        - public wires
+       45        - public wire bits
+        2        - ports
+       45        - port bits
+    15983  3.7E+05 cells
+      145 3.27E+03   gf180mcu_fd_sc_mcu9t5v0__and2_1
+       67 1.89E+03   gf180mcu_fd_sc_mcu9t5v0__and3_1
+       80 2.48E+03   gf180mcu_fd_sc_mcu9t5v0__and4_1
+      972 2.74E+04   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
+     1237 2.79E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
+     1219 3.78E+04   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
+       61  2410.33   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
+      545 1.38E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
+       44  496.742   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
+       21  770.515   gf180mcu_fd_sc_mcu9t5v0__mux2_1
+        3  262.483   gf180mcu_fd_sc_mcu9t5v0__mux4_1
+     2933 4.14E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_1
+      972 1.92E+04   gf180mcu_fd_sc_mcu9t5v0__nand3_1
+      730 1.85E+04   gf180mcu_fd_sc_mcu9t5v0__nand4_1
+     1828  3.1E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_1
+      311 7.02E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_1
+      297 8.38E+03   gf180mcu_fd_sc_mcu9t5v0__nor4_1
+     1076 3.04E+04   gf180mcu_fd_sc_mcu9t5v0__oai211_1
+     1225 2.77E+04   gf180mcu_fd_sc_mcu9t5v0__oai21_1
+      655 2.22E+04   gf180mcu_fd_sc_mcu9t5v0__oai221_1
+       12  508.032   gf180mcu_fd_sc_mcu9t5v0__oai222_1
+      301  8.5E+03   gf180mcu_fd_sc_mcu9t5v0__oai22_1
+      937 2.64E+04   gf180mcu_fd_sc_mcu9t5v0__oai31_1
+      165 5.59E+03   gf180mcu_fd_sc_mcu9t5v0__oai32_1
+       30 1.19E+03   gf180mcu_fd_sc_mcu9t5v0__oai33_1
+       55 1.24E+03   gf180mcu_fd_sc_mcu9t5v0__or2_1
+       24  745.114   gf180mcu_fd_sc_mcu9t5v0__or3_1
+       30  1.1E+03   gf180mcu_fd_sc_mcu9t5v0__or4_1
+        4  135.475   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
+        4  135.475   gf180mcu_fd_sc_mcu9t5v0__xor2_1
+
+   Chip area for module '\firmware_rom': 369934.790400
+     of which used for sequential elements: 0.000000 (0.00%)
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\firmware_rom'.
+
+End of script. Logfile hash: 82e726aa78, CPU: user 9.80s system 0.09s, MEM: 163.09 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 50% 2x abc (9 sec), 9% 16x opt_expr (1 sec), ...

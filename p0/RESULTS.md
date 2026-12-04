@@ -65,3 +65,20 @@ PHY/pads, endpoint RAM, HID/EP0 control, TL-UL/CSR, package and physical repair.
 Enumeration, descriptors, CTAPHID, analog USB electrical behavior and certification
 remain open. OUT streaming includes trailing CRC16 bytes; endpoint integration
 must discard the tail and commit only on ACK (see README).
+
+## 9t5v0 comparison gate (2026-12-04)
+
+Same strict 48 MHz budget and flow on gf180mcu_fd_sc_mcu9t5v0, using the
+9t-mapped PE netlists from the same `run-usb-fs.sh` mapping flow:
+
+- TT (25 °C, 3.30 V): WNS **+9.8406 ns**, minimum slack **+0.3424 ns**,
+  TNS **0 ns**.
+- SS (125 °C, 3.00 V): WNS **+4.4785 ns**, minimum slack **+0.3133 ns**,
+  TNS **0 ns**.
+
+Both corners pass; 9t widens the SS setup margin ~2.6x over 7t (+1.6943 ns)
+for ~1.23x PE cell area (9t SS 50,975.4 µm² vs 7t 41,291.7 µm² in
+`soc/evidence/capacity.json`). Same limits as above: ideal clock, no RC
+extraction/CTS, pre-layout feasibility only; the 7t results above remain
+the P0 record. Evidence: `evidence/sta-9t5v0-20261204T145634Z.txt` (full
+stamped run sets stay under the ignored `p0/reports/`).

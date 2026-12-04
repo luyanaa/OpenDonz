@@ -1,0 +1,120 @@
+ABC: + &get -n
+ABC: + &dch -f
+ABC: + &nf -D 12000
+ABC: + &put
+ABC: + write_blif <abc-temp-dir>/output.blif
+
+10.1.2. Re-integrating ABC results.
+ABC RESULTS:          _const0_ cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__and2_1 cells:      349
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__and3_1 cells:      114
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__and4_1 cells:       41
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi211_1 cells:      216
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi21_1 cells:      756
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi221_1 cells:      233
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi222_1 cells:      115
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi22_1 cells:      847
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__clkinv_1 cells:      688
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux2_1 cells:     3252
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux4_1 cells:      463
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand2_1 cells:     3336
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand3_1 cells:      517
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand4_1 cells:      199
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor2_1 cells:     1319
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor3_1 cells:      228
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor4_1 cells:      106
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai211_1 cells:      359
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai21_1 cells:     1671
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai221_1 cells:      132
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai222_1 cells:       56
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai22_1 cells:      280
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai31_1 cells:      206
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai32_1 cells:       40
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai33_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or2_1 cells:      162
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or3_1 cells:       31
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or4_1 cells:       13
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xnor2_1 cells:      521
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xnor3_1 cells:       98
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xor2_1 cells:      337
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xor3_1 cells:       46
+ABC RESULTS:        internal signals:    21943
+ABC RESULTS:           input signals:     4947
+ABC RESULTS:          output signals:     4392
+Removing temp directory.
+Removing global temp directory.
+
+11. Printing statistics.
+
+=== soc_usb_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+    48412        - wires
+    77324        - wire bits
+     1821        - public wires
+    29659        - public wire bits
+       14        - ports
+       21        - port bits
+        2        - memories
+   131600        - memory bits
+    21137 8.31E+05 cells
+        1        -   $_DLATCH_N_
+       65        -   $memrd_v2
+        5        -   $memwr_v2
+        2        -   firmware_rom
+      349 7.88E+03   gf180mcu_fd_sc_mcu9t5v0__and2_1
+      114 3.22E+03   gf180mcu_fd_sc_mcu9t5v0__and3_1
+       41 1.27E+03   gf180mcu_fd_sc_mcu9t5v0__and4_1
+      216  6.1E+03   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
+      756 1.71E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
+      233 7.23E+03   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
+      115 4.54E+03   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
+      847 2.15E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
+      688 7.77E+03   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
+      238 1.88E+04   gf180mcu_fd_sc_mcu9t5v0__dffq_1
+     4072 3.68E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_1
+       19 1.93E+03   gf180mcu_fd_sc_mcu9t5v0__dffsnq_1
+     3252 1.19E+05   gf180mcu_fd_sc_mcu9t5v0__mux2_1
+      463 4.05E+04   gf180mcu_fd_sc_mcu9t5v0__mux4_1
+     3336 4.71E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_1
+      517 1.02E+04   gf180mcu_fd_sc_mcu9t5v0__nand3_1
+      199 5.05E+03   gf180mcu_fd_sc_mcu9t5v0__nand4_1
+     1319 2.23E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_1
+      228 5.15E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_1
+      106 2.99E+03   gf180mcu_fd_sc_mcu9t5v0__nor4_1
+      359 1.01E+04   gf180mcu_fd_sc_mcu9t5v0__oai211_1
+     1671 3.77E+04   gf180mcu_fd_sc_mcu9t5v0__oai21_1
+      132 4.47E+03   gf180mcu_fd_sc_mcu9t5v0__oai221_1
+       56 2.37E+03   gf180mcu_fd_sc_mcu9t5v0__oai222_1
+      280  7902.72   gf180mcu_fd_sc_mcu9t5v0__oai22_1
+      206 5.81E+03   gf180mcu_fd_sc_mcu9t5v0__oai31_1
+       40 1.35E+03   gf180mcu_fd_sc_mcu9t5v0__oai32_1
+        4  158.054   gf180mcu_fd_sc_mcu9t5v0__oai33_1
+      162  3657.83   gf180mcu_fd_sc_mcu9t5v0__or2_1
+       31  962.438   gf180mcu_fd_sc_mcu9t5v0__or3_1
+       13  476.986   gf180mcu_fd_sc_mcu9t5v0__or4_1
+      521 1.76E+04   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
+       98  6361.69   gf180mcu_fd_sc_mcu9t5v0__xnor3_1
+      337 1.14E+04   gf180mcu_fd_sc_mcu9t5v0__xor2_1
+       46 2.99E+03   gf180mcu_fd_sc_mcu9t5v0__xor3_1
+
+   Area for cell type $_DLATCH_N_ is unknown!
+   Area for cell type $memrd_v2 is unknown!
+   Area for cell type $memwr_v2 is unknown!
+   Area for cell type \firmware_rom is unknown!
+
+   Chip area for module '\soc_usb_top': 831196.800000
+     of which used for sequential elements: 388509.004800 (46.74%)
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\soc_usb_top'.
+
+End of script. Logfile hash: 167887bef1, CPU: user 20.51s system 0.33s, MEM: 320.70 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 99% 2x abc (2026 sec), 0% 57x opt_expr (4 sec), ...

@@ -1,0 +1,32 @@
+Ibex 24 MHz SS (125C 3.00V) SCL decomposition - 2026-12-04
+=========================================================
+
+Pre-layout screens only (OpenROAD 26Q3 repair_design/repair_timing,
+soc/sta/ibex.sdc, 24 MHz contract); not signoff. Identical mapped-netlist
+sources per SCL: soc/build/<scl>/ibex-ss_125C_3v00-sta.v (sta_ibex map -D 20).
+
+  stage                                7t5v0        9t5v0
+  unrepaired, gate-only OpenSTA      -221.7595    -188.0378  ns
+  repaired, no placement parasitics   -17.55        -9.6777  ns
+  repaired+placed, same 1200um die   -51.6913     -67.7483  ns
+  repaired+placed, util-matched die    -          -37.8587  ns (die 1350)
+
+fmax = 1/(41.6667 + |WNS|): 7t 10.71 MHz; 9t same-die 9.14 MHz;
+9t utilization-matched 12.58 MHz. Hold met everywhere (min slack
++0.3430 to +0.5695 ns across stages).
+
+Reading: 9t cells are faster at every pre-placement stage (raw mapping
+15% better, repaired-no-wire 45% better). The same-die comparison is
+confounded: 9t fills 40.9% of the 1200 um trial die (IFP effective
+utilization) vs 7t 32.6%, so 9t placement parasitics are worse.
+Utilization-matched (die 1350 um: IFP 31.7% vs 7t 32.5%, GPL ~51.5% vs
+52.7%), 9t is better: -37.86 ns vs -51.69 ns (~12.6 vs ~10.7 MHz).
+Neither SCL closes 24 MHz at SS pre-layout.
+
+Artifacts in this directory: ibex-sta-nowire-slack.rpt/.tcl (repaired
+no-wire probe, exact mirror of the 7t 093859Z recipe incl. set_wire_rc),
+ibex-sta-die1350-slack.rpt/.tcl (utilization-matched placement companion).
+7t references: soc/evidence/ibex-sta-summary.txt (-51.6913 ns placed,
+official 113811Z run) and soc/reports/sta-ibex-gf180mcu_fd_sc_mcu7t5v0-
+ss_125C_3v00-20261204T093859Z* (-17.55 ns no-wire). Unrepaired numbers:
+single-session OpenSTA reads of the two mapped netlists with ibex.sdc.

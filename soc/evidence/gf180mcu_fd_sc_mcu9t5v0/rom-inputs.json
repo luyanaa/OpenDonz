@@ -1,0 +1,9 @@
+{
+  "/shared/opendonz/soc/build/gf180mcu_fd_sc_mcu9t5v0/firmware_rom.sv": "f867dea12f77f3f2eff103ffd2e02325a8344578a10804998af1991177d1701c",
+  "scl": "gf180mcu_fd_sc_mcu9t5v0",
+  "corner": "tt_025C_3v30",
+  "liberty": "/home/yanlu/.ciel/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib",
+  "liberty_sha256": "a0357a564bbdf404bc92f16ddc06a0baf68e8ad82ef619a8ecba4151666fdda8",
+  "opentitan_commit": "2e20836f9c9787bad82c84b5ba704223f06c8890",
+  "command": "/nix/store/4bmfi4470w0i3ixcaidfki18d3fyqvva-yosys-with-plugins-0.62/bin/yosys -m /nix/store/07xn6zd11qvkp8h65gwycfisr3x9hk4f-yosys-slang/share/yosys/plugins/slang.so -s /shared/opendonz/soc/build/gf180mcu_fd_sc_mcu9t5v0/rom-read.ys"
+}

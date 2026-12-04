@@ -29,7 +29,8 @@ p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_fd_sc_mcu7t5v0')
 p.add_argument('--corner', default='tt_025C_3v30')
 p.add_argument('--period-ns', type=float, default=41.6667)
 p.add_argument('--die', type=float, default=1500.0,
-               help='trial die edge in um (core inset 50 um; ~994k um2 hmac cells)')
+               help='trial die edge in um (core inset 50 um); scale with SCL cell '
+                    'area to keep placement utilization comparable across SCLs')
 a = p.parse_args()
 
 lib = find_liberty(a.scl, a.corner, R.parent / 'p0' / 'lib',

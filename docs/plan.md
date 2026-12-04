@@ -174,6 +174,12 @@ usbdev 包缓冲缩到 1 KB 要改 `SramDepth`，源码注释说寄存器定义�
 - 标准单元用 mcu7t5v0 的 3.3V 角（PDK 里有 tt_025C_3v30 和 ss_125C_3v00）。这个角比 5V 慢。
   **P0 要确认 usbdev 的 48 MHz 逻辑在 ss_125C_3v00 下能否收敛。** 收不住就换 9t 库，或者缩小跑 48 MHz 的那部分逻辑。
   as_sc_mcu7t3v3 更快，但只经过仿真，不建议用于流片。
+- 2026-12-04 补充（9t5v0 对比实测，数据见 §16）：**换 9t 库救不了 SS 角的 24 MHz CPU 域。**
+  PE 48 MHz 双库双角都过（7t SS +1.69 ns / 9t SS +4.48 ns）；Ibex 24 MHz 在两库 SS
+  pre-layout 都收不住（7t −51.7 ns ≈10.7 MHz；9t 利用率匹配后 −37.9 ns ≈12.6 MHz），
+  9t 另付 +25% 面积（light-SoC 溢出 0.5×1 slot 至 101.2%）与 +42% 功耗。
+  **默认维持 7t5v0**；CPU 域按 SS ~10–12 MHz 重定标或走架构缓解（多周期/改流水）；
+  仅在需要更大 PE SS 裕量时评估仅 48 MHz PE 域混用 9t。
 
 ### 4.2 USB FS 物理层（最大的单点风险）
 
@@ -689,7 +695,9 @@ missing/tool/coverage failure exit 2. No commit or deployment was made.
   扇出网络。OpenROAD `repair_design`（插 153 buffer、resize 1320 实例）+
   布局寄生后：setup WNS **−0.8434 ns**（TNS −5.2 ns，hold +0.839 ns），
   即 TT 3.3V 下约 **23.5 MHz**，距 24 MHz 合同差约 2%；剩余关键路径为
-  真实 SHA-256 轮逻辑。SS 角复测待做（`crypto-hw/sta_repair.py`）。
+  真实 SHA-256 轮逻辑。SS 角复测已完成（§16.2）：9t5v0 SS −56.96 ns
+  （~10.1 MHz），9t 在 TT 与原始映射上均快于 7t，7t SS 被 dominate——
+  24 MHz 密码域在两个 GF180 库的 SS 角都收不住。
 - **首版功耗（TT 3.3V，默认翻转率 0.1，`soc/power.py`）。** light-SoC
   数字核（boundary 21.68 + bridge 14.41 + mailbox 含双 ROM 40.63 mW）
   24 MHz 合计约 **77 mW**、48 MHz 约 153 mW（不含 MMIO 胶连、pad/PHY、
@@ -699,3 +707,83 @@ missing/tool/coverage failure exit 2. No commit or deployment was made.
 
 证据：`soc/evidence/ibex-sta-*`、`soc/evidence/power-*`、
 `crypto-hw/evidence/results/hmac-{dcon-timing,repair-*}.log`。
+
+## 16. 9t5v0 库对比：SS 频率、slot 面积与功耗（2026-12-04）
+
+应「主要考虑在 1×0.5 面积下的频率等问题」启动的对比战役：与 7t5v0 完全同流程
+同参数跑 gf180mcu_fd_sc_mcu9t5v0（site 0.56×5.04 vs 0.56×3.92 µm，高度比
+1.286）。全部 pre-layout、非 signoff。9t 证据落
+`soc/evidence/gf180mcu_fd_sc_mcu9t5v0/`、`crypto-hw/evidence/results/hmac-9t5v0-*`、
+`p0/evidence/sta-9t5v0-*`。
+
+### 16.1 面积：9t ≈ ×1.25，light-SoC 退出 0.5×1 slot
+
+| 块 | 7t µm² | 9t µm² | 比 |
+|---|---|---|---|
+| ibex | 377,550 | 473,720 | 1.255 |
+| usbdev | 1,983,965 | 2,497,657 | 1.259 |
+| rom | 288,260 | 369,935 | 1.283 |
+| debug | 104,239 | 130,417 | 1.251 |
+| boundary | 398,464 | 499,661 | 1.254 |
+| usb_top | 668,278 | 831,197 | 1.244 |
+| dtm | 43,928 | 54,760 | 1.247 |
+| bridge | 176,073 | 218,459 | 1.241 |
+| mailbox | 145,814 | 180,540 | 1.238 |
+| PE（SS 角） | 41,292 | 50,975 | 1.235 |
+
+容量重算（`capacity.json`，ram8k planning 公式）：9t light-SoC planning core
+**4.510 mm² = slot_1x0p5（5.020 mm²）的 89.8%**（7t 3.857 mm² = 76.8%）——
+1×0.5 装得下，但裕量从 23% 缩到 10%；同时 **9t 已放不进 0.5×1 slot（4.458 mm²
+的 101.2%）**（7t 86.5%）。16 KiB RAM（5.69 mm² = 113%）与完整 usbdev
+（9.22 mm² = 184%）在 1×0p5 上均超。
+
+### 16.2 频率：9t 单元更快，但 SS 24 MHz 双库都收不住
+
+Ibex SS 24 MHz 分解（同网表同 SDC；「利用率匹配」= 9t 用 1350 µm trial die
+对齐 7t 1200 µm 的布局密度，IFP 31.7% vs 32.5%）：
+
+| 阶段 | 7t5v0 | 9t5v0 |
+|---|---|---|
+| 未修复纯门级 | −221.76 ns | −188.04 ns（好 15%） |
+| 修复后无互连寄生 | −17.55 ns | −9.68 ns（好 45%） |
+| 修复+布局，同 1200 die | −51.69 ns（≈10.7 MHz） | −67.75 ns（≈9.1 MHz；布局密度伪影：40.9% vs 32.6%） |
+| 修复+布局，利用率匹配 | — | **−37.86 ns（≈12.6 MHz）** |
+
+hold 全满足（+0.34～+0.57 ns）。**公平对比下 9t 比 7t 快约 18%，但离 24 MHz
+合同仍差约 1.9×周期（79.5 vs 41.7 ns）**；同 die 的 −67.75 是 9t 填充率更高
+带来的布局寄生罚分，不是库慢。
+
+HMAC（9t 用 die 1700 对齐 7t 布局密度）：TT 9t −0.50 ns（≈23.7 MHz）vs 7t
+−0.84（≈23.5）；SS 9t **−56.96 ns（≈10.1 MHz）**，且 9t 在原始映射与 TT 上
+均快于 7t（7t SS 被 dominate）——**24 MHz 密码域在两个库的 SS 角都收不住**，
+需重定标或架构缓解（如多周期 SHA 轮），换库不是解。
+
+PE 48 MHz 严格预算 gate（`p0/run-usb-sta.sh`）：9t TT **+9.84** / SS
+**+4.48 ns**（7t +7.29 / +1.69），双库双角全过，9t 把 PE 的 SS 裕量放大 2.6×。
+
+### 16.3 功耗：9t 同频 +42%（light-SoC 核）
+
+默认活动率（toggle 0.1，TT 3.3V）总功耗对照：
+
+| 块（@24 / @48 MHz） | 7t mW | 9t mW | 比 |
+|---|---|---|---|
+| boundary | 21.68 / 43.35 | 29.32 / 58.64 | ×1.35 |
+| bridge | 14.41 / 28.82 | 18.86 / 37.72 | ×1.31 |
+| rom（每片） | 14.81 / 29.62 | 23.11 / 46.21 | ×1.56 |
+| mailbox 含双 ROM | 40.63 / 81.26 | 60.78 / 121.56 | ×1.50 |
+| **light-SoC 合计** | **~77 / ~153** | **~109 / ~218** | **×1.42** |
+| 完整 usbdev @48 | 732.9 | 858.6 | ×1.17 |
+
+### 16.4 结论（§4.1 决策依据）
+
+1. **默认维持 7t5v0。** 公平对比下 9t 的 SS 频率增益只有 ~18%（10.7→12.6 MHz），
+   收不住 24 MHz，却付出 +25% 面积、+42% 功耗，并使 light-SoC 溢出 0.5×1 slot。
+2. CPU/密码域的 SS 时钟按 ~10–12 MHz 重定标（两个库一致），或走架构缓解
+   （多周期/流水）；换 SCL 不是解。
+3. PE 48 MHz 域两个库都过；需要更大 SS 裕量时可单独评估 PE 域混用 9t（同 PDK）。
+4. slot_1x0p5 对 9t light-SoC（8 KiB）仍成立（89.8%），但裕量仅 10%；16 KiB RAM
+   或完整 usbdev 变体需回到 7t 或更大 slot。
+
+证据：`soc/evidence/gf180mcu_fd_sc_mcu9t5v0/`（映射摘要、`capacity.json`、
+`ibex-sta-*` 含分解、`power-*`）、`crypto-hw/evidence/results/hmac-9t5v0-*`、
+`p0/evidence/sta-9t5v0-20261204T145634Z.txt`。

@@ -77,10 +77,8 @@ for e in extra:
         raise SystemExit(f'BLOCKED: extra netlist missing: {e}')
 if 'always @' in src.read_text():
     # Same structuralization contract as soc/sta_ibex.py: pure gate level for STA.
-    latch_map = r / 'soc/sta/latch_map.v'
-    if a.scl != 'gf180mcu_fd_sc_mcu7t5v0':
-        raise SystemExit('BLOCKED: latch_map.v instantiates 7t5v0 cells; '
-                         'extend it before running another SCL.')
+    latch_map = build / f'latch_map-{a.scl}.v'
+    latch_map.write_text((r / 'soc/sta/latch_map.v').read_text().replace('__SCL__', a.scl))
     netlist = build / f'{a.block}-power.v'
     ys = build / f'{a.block}-power.ys'
     reads = ''.join(f'read_verilog {e}\n' for e in extra)

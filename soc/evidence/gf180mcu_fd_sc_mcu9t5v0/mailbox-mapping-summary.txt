@@ -1,0 +1,90 @@
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__and4_1 cells:       10
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi211_1 cells:       16
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi21_1 cells:       40
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi221_1 cells:      155
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi222_1 cells:       17
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__aoi22_1 cells:       49
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__clkinv_1 cells:       81
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux2_1 cells:     1237
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__mux4_1 cells:       11
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand2_1 cells:      373
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand3_1 cells:       49
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nand4_1 cells:       19
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor2_1 cells:      103
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor3_1 cells:       33
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__nor4_1 cells:       28
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai211_1 cells:        5
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai21_1 cells:       30
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai22_1 cells:       34
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__oai31_1 cells:       11
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or2_1 cells:       12
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or3_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__or4_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xnor2_1 cells:       28
+ABC RESULTS:   gf180mcu_fd_sc_mcu9t5v0__xor2_1 cells:       18
+ABC RESULTS:        internal signals:     1703
+ABC RESULTS:           input signals:     1952
+ABC RESULTS:          output signals:     1254
+Removing temp directory.
+Removing global temp directory.
+
+10. Printing statistics.
+
+=== soc_memory_mailbox ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+     5926        - wires
+    29339        - wire bits
+       54        - public wires
+     2508        - public wire bits
+       34        - ports
+     1292        - port bits
+     3630 1.81E+05 cells
+        1        -   $mem_v2
+        2        -   firmware_rom
+       41  925.747   gf180mcu_fd_sc_mcu9t5v0__and2_1
+        7  197.568   gf180mcu_fd_sc_mcu9t5v0__and3_1
+       10  310.464   gf180mcu_fd_sc_mcu9t5v0__and4_1
+       16  451.584   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
+       40  903.168   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
+      155 4.81E+03   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
+       17  671.731   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
+       49 1.24E+03   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
+       81  914.458   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
+     1214  1.1E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_1
+     1237 4.54E+04   gf180mcu_fd_sc_mcu9t5v0__mux2_1
+       11  962.438   gf180mcu_fd_sc_mcu9t5v0__mux4_1
+      373 5.26E+03   gf180mcu_fd_sc_mcu9t5v0__nand2_1
+       49  968.083   gf180mcu_fd_sc_mcu9t5v0__nand3_1
+       19   482.63   gf180mcu_fd_sc_mcu9t5v0__nand4_1
+      103 1.74E+03   gf180mcu_fd_sc_mcu9t5v0__nor2_1
+       33  745.114   gf180mcu_fd_sc_mcu9t5v0__nor3_1
+       28  790.272   gf180mcu_fd_sc_mcu9t5v0__nor4_1
+        5   141.12   gf180mcu_fd_sc_mcu9t5v0__oai211_1
+       30  677.376   gf180mcu_fd_sc_mcu9t5v0__oai21_1
+       34  959.616   gf180mcu_fd_sc_mcu9t5v0__oai22_1
+       11  310.464   gf180mcu_fd_sc_mcu9t5v0__oai31_1
+       12   270.95   gf180mcu_fd_sc_mcu9t5v0__or2_1
+        3   93.139   gf180mcu_fd_sc_mcu9t5v0__or3_1
+        3  110.074   gf180mcu_fd_sc_mcu9t5v0__or4_1
+       28  948.326   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
+       18  609.638   gf180mcu_fd_sc_mcu9t5v0__xor2_1
+
+   Area for cell type $mem_v2 is unknown!
+   Area for cell type \firmware_rom is unknown!
+
+   Chip area for module '\soc_memory_mailbox': 180540.460800
+     of which used for sequential elements: 109644.595200 (60.73%)
+
+11. Executing Verilog backend.
+
+11.1. Executing BMUXMAP pass.
+
+11.2. Executing DEMUXMAP pass.
+Dumping module `\soc_memory_mailbox'.
+
+End of script. Logfile hash: f51d0af3b7, CPU: user 4.47s system 0.14s, MEM: 131.22 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 28% 1x abc (1 sec), 17% 21x opt_expr (1 sec), ...

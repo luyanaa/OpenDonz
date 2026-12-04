@@ -1,0 +1,233 @@
+OpenSTA 2.7.0 GITDIR-NOT Copyright (c) 2025, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: timing.tcl line 1, set_input_delay relative to a clock defined on the same port/pin not allowed.
+Startpoint: rst_ni (input port clocked by core)
+Endpoint: _143504_ (recovery check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ rst_ni (in)
+   0.00    2.00 ^ _143504_/SETN (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+           2.00   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _143504_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+   0.01   41.67   library recovery time
+          41.67   data required time
+---------------------------------------------------------
+          41.67   data required time
+          -2.00   data arrival time
+---------------------------------------------------------
+          39.67   slack (MET)
+
+
+Startpoint: rst_ni (input port clocked by core)
+Endpoint: _143580_ (recovery check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ rst_ni (in)
+   0.00    2.00 ^ _143580_/SETN (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+           2.00   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _143580_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+   0.01   41.67   library recovery time
+          41.67   data required time
+---------------------------------------------------------
+          41.67   data required time
+          -2.00   data arrival time
+---------------------------------------------------------
+          39.67   slack (MET)
+
+
+Startpoint: rst_ni (input port clocked by core)
+Endpoint: _143589_ (recovery check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ rst_ni (in)
+   0.00    2.00 ^ _143589_/SETN (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+           2.00   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _143589_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+   0.01   41.67   library recovery time
+          41.67   data required time
+---------------------------------------------------------
+          41.67   data required time
+          -2.00   data arrival time
+---------------------------------------------------------
+          39.67   slack (MET)
+
+
+Startpoint: _141172_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _142719_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _141172_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  33.97   33.97 ^ _141172_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+ 111.83  145.79 v _099289_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.20  145.99 ^ _099290_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.15  146.14 v _099293_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.36  146.51 ^ _099294_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.15  146.66 v _099301_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.82  147.48 ^ _099317_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+   0.43  147.91 v _099323_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.37  148.28 ^ _100089_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  148.68 v _100090_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.46  149.14 ^ _100103_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   0.75  149.89 v _100106_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  150.28 ^ _100107_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.31  150.59 v _100109_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.67  151.26 ^ _100110_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.81  155.07 v _100111_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   4.81  159.88 ^ _100112_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.77  163.65 v _100113_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+ 110.33  273.98 ^ _128922_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+  59.12  333.10 ^ _128929_/Z (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+  17.29  350.39 v _128930_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+   7.14  357.53 ^ _130092_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+   0.00  357.53 ^ _142719_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+         357.53   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _142719_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  -0.51   41.16   library setup time
+          41.16   data required time
+---------------------------------------------------------
+          41.16   data required time
+        -357.53   data arrival time
+---------------------------------------------------------
+        -316.37   slack (VIOLATED)
+
+
+Startpoint: _141172_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _142720_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _141172_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  33.97   33.97 ^ _141172_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+ 111.83  145.79 v _099289_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.20  145.99 ^ _099290_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.15  146.14 v _099293_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.36  146.51 ^ _099294_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.15  146.66 v _099301_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.82  147.48 ^ _099317_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+   0.43  147.91 v _099323_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.37  148.28 ^ _100089_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  148.68 v _100090_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.46  149.14 ^ _100103_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   0.75  149.89 v _100106_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  150.28 ^ _100107_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.31  150.59 v _100109_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.67  151.26 ^ _100110_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.81  155.07 v _100111_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   4.81  159.88 ^ _100112_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.77  163.65 v _100113_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+ 110.33  273.98 ^ _128922_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+  59.12  333.10 ^ _128929_/Z (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+  17.29  350.39 v _128933_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+   7.14  357.53 ^ _130157_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+   0.00  357.53 ^ _142720_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+         357.53   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _142720_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  -0.51   41.16   library setup time
+          41.16   data required time
+---------------------------------------------------------
+          41.16   data required time
+        -357.53   data arrival time
+---------------------------------------------------------
+        -316.37   slack (VIOLATED)
+
+
+Startpoint: _141172_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _142721_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _141172_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  33.97   33.97 ^ _141172_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+ 111.83  145.79 v _099289_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.20  145.99 ^ _099290_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.15  146.14 v _099293_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.36  146.51 ^ _099294_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.15  146.66 v _099301_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.82  147.48 ^ _099317_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+   0.43  147.91 v _099323_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.37  148.28 ^ _100089_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  148.68 v _100090_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.46  149.14 ^ _100103_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   0.75  149.89 v _100106_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.40  150.28 ^ _100107_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.31  150.59 v _100109_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   0.67  151.26 ^ _100110_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.81  155.07 v _100111_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   4.81  159.88 ^ _100112_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.77  163.65 v _100113_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+ 110.33  273.98 ^ _128922_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+  59.12  333.10 ^ _128929_/Z (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+  17.29  350.39 v _128936_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+   7.14  357.53 ^ _130226_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+   0.00  357.53 ^ _142721_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+         357.53   data arrival time
+
+  41.67   41.67   clock core (rise edge)
+   0.00   41.67   clock network delay (ideal)
+   0.00   41.67   clock reconvergence pessimism
+          41.67 ^ _142721_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+  -0.51   41.16   library setup time
+          41.16   data required time
+---------------------------------------------------------
+          41.16   data required time
+        -357.53   data arrival time
+---------------------------------------------------------
+        -316.37   slack (VIOLATED)
+
+
+core period_min = 358.04 fmax = 2.79

@@ -65,7 +65,10 @@ if not netlist.is_file():
     raise SystemExit(f'BLOCKED: mapped netlist missing: {netlist}')
 
 # Structuralize the clock-gating latch so OpenSTA reads a pure gate-level netlist.
-latch_map = r / 'soc/sta/latch_map.v'
+# Render the per-SCL latch map from the __SCL__ template (9t/7t both provide
+# clkinv_1/latq_1; the template keeps the map SCL-agnostic).
+latch_map = build / f'latch_map-{scl}.v'
+latch_map.write_text((r / 'soc/sta/latch_map.v').read_text().replace('__SCL__', scl))
 ys = build / f'ibex{sfx}-sta.ys'
 ys.write_text(f'read_liberty -lib {lib}\nread_verilog {netlist}\n'
               f'hierarchy -check -top ibex_top\nproc\nsimplemap\n'

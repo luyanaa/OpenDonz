@@ -16,7 +16,7 @@ for line in netlist.read_text().splitlines():
     m = re.search(r'src = "([^"]*)"', line)
     if m:
         src = m.group(1)
-    m = re.search(r'gf180mcu_fd_sc_mcu7t5v0__\w+\s+(_\d+_)\s*\(', line)
+    m = re.search(r'[A-Za-z0-9_]+__[A-Za-z0-9_]+\s+(_\d+_)\s*\(', line)
     if m:
         cell_src[m.group(1)] = src or ''
         src = None

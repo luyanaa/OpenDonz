@@ -1,0 +1,29 @@
+P0 USB PE pre-layout OpenSTA run
+UTC: 2026-12-04T14:56:34Z
+Target: usb_fs_nb_pe_top; 2 IN + 2 OUT endpoints; MaxPktSizeByte=64
+Standard-cell library: gf180mcu_fd_sc_mcu9t5v0
+Clock target: 48 MHz, period 20.833333 ns
+2.7.0
+== OpenSTA gf180mcu_fd_sc_mcu9t5v0 tt_025C_3v30 ==
+worst slack max 9.8406
+worst slack min 0.3424
+tns max 0.0000
+P0_SETUP_SLACK 9.840575743913286
+P0_MIN_SLACK 0.3423839364490559
+TIMING PASS
+PASS: gf180mcu_fd_sc_mcu9t5v0 tt_025C_3v30
+Reports written: /shared/opendonz/p0/reports/sta-gf180mcu_fd_sc_mcu9t5v0-tt_025C_3v30-20261204T145634Z
+== OpenSTA gf180mcu_fd_sc_mcu9t5v0 ss_125C_3v00 ==
+worst slack max 4.4785
+worst slack min 0.3133
+tns max 0.0000
+P0_SETUP_SLACK 4.478545661087315
+P0_MIN_SLACK 0.3133364212337265
+TIMING PASS
+PASS: gf180mcu_fd_sc_mcu9t5v0 ss_125C_3v00
+Reports written: /shared/opendonz/p0/reports/sta-gf180mcu_fd_sc_mcu9t5v0-ss_125C_3v00-20261204T145634Z
+48 MHz strict original budget: 0.5/0.1 ns uncertainty; 3/0.5 ns I/O; 0.2 ns transition; 0.05 pF load.
+Synchronous controls/endpoint ports constrained; usb_d_i/usb_dp_i/usb_dn_i asynchronous and unconstrained; no timing cuts.
+Reset recovery/removal checks remain enabled; review reset and unconstrained reports.
+Ideal clock, no RC/CTS: pre-layout feasibility only.
+RESULT: status=0 SCL=gf180mcu_fd_sc_mcu9t5v0 report=/shared/opendonz/p0/reports/sta-gf180mcu_fd_sc_mcu9t5v0-20261204T145634Z.txt
