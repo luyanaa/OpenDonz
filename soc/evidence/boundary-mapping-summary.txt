@@ -1,26 +1,24 @@
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand3_1 cells:      421
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand4_1 cells:       92
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:     1051
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:      134
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor4_1 cells:       62
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:      275
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai21_1 cells:     1293
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai221_1 cells:       73
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai222_1 cells:       13
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai22_1 cells:      148
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai31_1 cells:       98
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai32_1 cells:       21
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai33_1 cells:        4
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:      234
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or3_1 cells:       55
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or4_1 cells:       20
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor2_1 cells:      269
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor3_1 cells:       18
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor2_1 cells:      505
-ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor3_1 cells:       81
-ABC RESULTS:        internal signals:    14751
-ABC RESULTS:           input signals:     2252
-ABC RESULTS:          output signals:     2248
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:     1036
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:      176
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor4_1 cells:       48
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:      261
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai21_1 cells:     1058
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai221_1 cells:      171
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai222_1 cells:        5
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai22_1 cells:      389
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai31_1 cells:      142
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai32_1 cells:       26
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai33_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:      175
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or3_1 cells:       51
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or4_1 cells:       31
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor2_1 cells:      281
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor3_1 cells:       36
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor2_1 cells:      529
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor3_1 cells:       45
+ABC RESULTS:        internal signals:    16502
+ABC RESULTS:           input signals:     2258
+ABC RESULTS:          output signals:     2256
 Removing temp directory.
 Removing global temp directory.
 
@@ -31,52 +29,54 @@ Removing global temp directory.
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        |
-    32403        - wires
-    54006        - wire bits
-     1702        - public wires
-    23274        - public wire bits
+    33899        - wires
+    55737        - wire bits
+     1748        - public wires
+    23555        - public wire bits
        80        - ports
       304        - port bits
-    14523 3.94E+05 cells
-      245  4.3E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
-       73  1.6E+03   gf180mcu_fd_sc_mcu7t5v0__and3_1
-       38  917.594   gf180mcu_fd_sc_mcu7t5v0__and4_1
-      168 3.69E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
-      770 1.35E+04   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-      386 9.32E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
-       97 2.98E+03   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
-      719 1.42E+04   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-      625     5488   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+    14213 3.98E+05 cells
+        1        -   $_DLATCH_N_
+      302  5.3E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       78 1.71E+03   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       73 1.76E+03   gf180mcu_fd_sc_mcu7t5v0__and4_1
+      116 2.55E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      719 1.26E+04   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+      188 4.54E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+       51 1.57E+03   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+      597 1.18E+04   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+      556 4.88E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
       268 1.71E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
-     1849 1.38E+05   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+     1855 1.38E+05   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
        26 2.05E+03   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
-        1   43.904   gf180mcu_fd_sc_mcu7t5v0__latq_1
-     1655 4.72E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_1
-      139  9764.25   gf180mcu_fd_sc_mcu7t5v0__mux4_1
-     2597 2.85E+04   gf180mcu_fd_sc_mcu7t5v0__nand2_1
-      421 6.47E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
-       92 1.82E+03   gf180mcu_fd_sc_mcu7t5v0__nand4_1
-     1051 1.38E+04   gf180mcu_fd_sc_mcu7t5v0__nor2_1
-      134 2.35E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
-       62 1.36E+03   gf180mcu_fd_sc_mcu7t5v0__nor4_1
-      275   6036.8   gf180mcu_fd_sc_mcu7t5v0__oai211_1
-     1293 2.27E+04   gf180mcu_fd_sc_mcu7t5v0__oai21_1
-       73 1.92E+03   gf180mcu_fd_sc_mcu7t5v0__oai221_1
-       13  428.064   gf180mcu_fd_sc_mcu7t5v0__oai222_1
-      148 3.25E+03   gf180mcu_fd_sc_mcu7t5v0__oai22_1
-       98 2.37E+03   gf180mcu_fd_sc_mcu7t5v0__oai31_1
-       21   553.19   gf180mcu_fd_sc_mcu7t5v0__oai32_1
-        4  131.712   gf180mcu_fd_sc_mcu7t5v0__oai33_1
-      234 4.11E+03   gf180mcu_fd_sc_mcu7t5v0__or2_1
-       55  1207.36   gf180mcu_fd_sc_mcu7t5v0__or3_1
-       20  526.848   gf180mcu_fd_sc_mcu7t5v0__or4_1
-      269 7.68E+03   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-       18  948.326   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
-      505 1.33E+04   gf180mcu_fd_sc_mcu7t5v0__xor2_1
-       81 4.09E+03   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+     1755 5.01E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_1
+      272 1.91E+04   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+     2423 2.66E+04   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+      350  5378.24   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+      122  2410.33   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+     1036 1.36E+04   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+      176 3.09E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       48 1.05E+03   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+      261 5.73E+03   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+     1058 1.86E+04   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+      171  4504.55   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        5   164.64   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+      389 8.54E+03   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+      142 3.43E+03   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+       26  684.902   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__oai33_1
+      175  3073.28   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       51 1.12E+03   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       31  816.614   gf180mcu_fd_sc_mcu7t5v0__or4_1
+      281 8.02E+03   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       36  1.9E+03   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+      529 1.39E+04   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       45 2.27E+03   gf180mcu_fd_sc_mcu7t5v0__xor3_1
 
-   Chip area for module '\soc_boundary_top': 393790.342400
-     of which used for sequential elements: 157119.244800 (39.90%)
+   Area for cell type $_DLATCH_N_ is unknown!
+
+   Chip area for module '\soc_boundary_top': 398463.923200
+     of which used for sequential elements: 157567.065600 (39.54%)
 
 7. Executing Verilog backend.
 
@@ -85,6 +85,6 @@ Removing global temp directory.
 7.2. Executing DEMUXMAP pass.
 Dumping module `\soc_boundary_top'.
 
-End of script. Logfile hash: 0e34704e5c, time: 9.67s, user: 2.82s, system: 0.25s, MEM: 174.23 MB peak
-Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
-Time spent: 71% 2x abc (6 sec), 7% 59x opt_expr (0 sec), ...
+End of script. Logfile hash: 154345429f, CPU: user 13.61s system 0.18s, MEM: 155.08 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 50% 2x abc (13 sec), 11% 40x opt_clean (3 sec), ...

@@ -152,3 +152,14 @@ SLOT=0p5x0p5 make librelane-padring
 ## Precheck
 
 To check whether your design is suitable for manufacturing, run the [gf180mcu-precheck](https://github.com/wafer-space/gf180mcu-precheck) with your layout.
+## Selecting an SCL for isolated measurements
+
+The SCL environment variable is honored by the P0 USB, SoC, and isolated crypto measurement runners. The default remains gf180mcu_fd_sc_mcu7t5v0. Liberty lookup checks SCL_LIB_DIR, p0/lib/, then the installed Ciel/PDK tree under PDK_ROOT, including versioned PDK directories. Per-cell Liberty files can be assembled into a content-addressed ignored cache. Example:
+
+```sh
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu ./p0/run-usb-fs.sh
+SCL=gf180mcu_as_sc_mcu7t3v3 SCL_LIB_DIR=/path/to/selected/lib ./p0/run-usb-sta.sh
+SCL=gf180mcu_as_sc_mcu7t3v3 crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map
+```
+
+Missing library files block the requested run; scripts do not substitute 7t5v0. SCL selection enables measurement comparison only. It does not establish DRC/LVS qualification, physical signoff, or improved area/timing.

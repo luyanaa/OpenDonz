@@ -1,0 +1,85 @@
+Ibex pre-layout placement-parasitics STA snapshot (24 MHz contract; not signoff)
+scl: gf180mcu_fd_sc_mcu7t5v0
+corner: ss_125C_3v00
+run: sta-ibex-gf180mcu_fd_sc_mcu7t5v0-ss_125C_3v00-20261204T113811Z
+openroad: /nix/store/6qbn5zjnnnyna6md4rsmiqw4y26y8556-openroad-26Q3/bin/openroad
+checker exit: 1 (0=TIMING PASS, 1=TIMING FAIL)
+
+# slack metrics
+worst slack max -51.6913
+worst slack min 0.4379
+tns max -71165.9609
+IBEX_SETUP_SLACK -51.691324683733534
+IBEX_MIN_SLACK 0.4379065289886456
+
+# log tail
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37901_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38038_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37887_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39073_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38038_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37901_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39073_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38038_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37901_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39073_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38038_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37901_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37887_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37887_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39073_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38038_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37887_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _37911_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39300_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38487_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38040_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _38607_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] cannot find a viable buffering solution on pin _39073_/ZN after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2021] message limit (1000) reached. This message will no longer print.
+    1600* |     384 |     679 |      109 |      0 |   106 |    +0.3% |  -51.714 |   -43032.3 |   -71313.9 |   1939 | _54191_/D
+    1600+ |     384 |     679 |      109 |      0 |   106 |    +0.3% |  -51.714 |   -43032.3 |   -71313.9 |   1914 | _54191_/D
+    final |     384 |     695 |      109 |      0 |   106 |    +0.3% |  -51.691 |   -42849.9 |   -71166.0 |   1914 | _54191_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 384 buffers.
+[INFO RSZ-0040] Inserted 109 buffers.
+[INFO RSZ-0051] Resized 695 instances: 695 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 106 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 375.31s
+Reports written: /shared/opendonz/soc/reports/sta-ibex-gf180mcu_fd_sc_mcu7t5v0-ss_125C_3v00-20261204T113811Z
+
+# input sha256
+1cd0c15e3c709ccab24bbaa36b8139fd2d6384ec6c4dee863237f9001ada757c  /shared/opendonz/soc/build/gf180mcu_fd_sc_mcu7t5v0/ibex-ss_125C_3v00-sta.v
+ae53503d75456f41c222109c8a625612dfad97c2e287c04c2432473b0a0e7de5  /home/yanlu/.ciel/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib
+486b283f6c5086104e3fb322658ae0a855cf05d3b314830545c90eec8d7c78da  /shared/opendonz/soc/sta/ibex.sdc
+eb9250cf56230514bc47c55e42a429c2a2e76b046fb3b4d7f2a176023f179a67  /shared/opendonz/soc/sta/ibex_openroad.tcl
+865506ee0923402d564db048dfc31ed8fbe69c352d33cf80760f18dfb34fe7b5  /shared/opendonz/soc/sta/check-results.py
+8d91f0d0e40f99e21aa8eeb7f5e0cc61ad85bfef5f80aaf510836f3195caaf2f  /shared/opendonz/soc/sta/latch_map.v
+842b186318d53844561af4ec530b4e30d8ba519bcc58d512a363ef255acc7abd  /home/yanlu/.ciel/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/techlef/gf180mcu_fd_sc_mcu7t5v0__nom.tlef
+47dadf84c21b20f558d043c36271632f07b1c2c2a595b118e2e1050ebb74349b  /home/yanlu/.ciel/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lef/gf180mcu_fd_sc_mcu7t5v0.lef

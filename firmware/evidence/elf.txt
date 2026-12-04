@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x80
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          371376 (bytes into file)
+  Start of section headers:          373952 (bytes into file)
   Flags:                             0x1, RVC
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -18,33 +18,33 @@ ELF Header:
   Size of section headers:           40 (bytes)
   Number of section headers:         23
   Section header string table index: 21
-There are 23 section headers, starting at offset 0x5aab0:
+There are 23 section headers, starting at offset 0x5b4c0:
 
 Section Headers:
   [Nr] Name              Type            Address  Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        00000080 001080 005e14 00 AXMS  0   0  4
+  [ 1] .text             PROGBITS        00000080 001080 005d08 00 AXMS  0   0  4
   [ 2] .data             PROGBITS        10000000 007000 00000c 00  WA  0   0  4
-  [ 3] .bss              NOBITS          10000010 007010 002614 00  WA  0   0  8
+  [ 3] .bss              NOBITS          10000010 007010 000e10 00  WA  0   0  8
   [ 4] .device.key       PROGBITS        20000000 008000 000400 00  WA  0   0  1
   [ 5] .auth.ctr         PROGBITS        20000400 008400 000400 00  WA  0   0  4
   [ 6] .attestation.cert PROGBITS        20000800 008800 000400 00  WA  0   0  4
-  [ 7] .debug_loclists   PROGBITS        00000000 008c00 008d79 00      0   0  1
-  [ 8] .debug_abbrev     PROGBITS        00000000 011979 002625 00      0   0  1
-  [ 9] .debug_info       PROGBITS        00000000 013f9e 00e9ff 00      0   0  1
-  [10] .debug_rnglists   PROGBITS        00000000 02299d 000c93 00      0   0  1
-  [11] .debug_str_offsets PROGBITS       00000000 023630 001a00 00      0   0  1
-  [12] .debug_str        PROGBITS        00000000 025030 0036ab 01  MS  0   0  1
-  [13] .debug_addr       PROGBITS        00000000 0286db 001874 00      0   0  1
-  [14] .comment          PROGBITS        00000000 029f4f 00003b 01  MS  0   0  1
-  [15] .riscv.attributes RISCV_ATTRIBUTES 00000000 029f8a 000036 00      0   0  1
-  [16] .debug_frame      PROGBITS        00000000 029fc0 0024e0 00      0   0  4
-  [17] .debug_line       PROGBITS        00000000 02c4a0 009d34 00      0   0  1
-  [18] .debug_line_str   PROGBITS        00000000 0361d4 000a06 01  MS  0   0  1
-  [19] .debug_aranges    PROGBITS        00000000 036bda 000020 00      0   0  1
-  [20] .symtab           SYMTAB          00000000 036bfc 019f70 10     22 6537  4
-  [21] .shstrtab         STRTAB          00000000 050b6c 00010b 00      0   0  1
-  [22] .strtab           STRTAB          00000000 050c77 009e36 00      0   0  1
+  [ 7] .debug_loclists   PROGBITS        00000000 008c00 007b96 00      0   0  1
+  [ 8] .debug_abbrev     PROGBITS        00000000 010796 002458 00      0   0  1
+  [ 9] .debug_info       PROGBITS        00000000 012bee 00b90c 00      0   0  1
+  [10] .debug_rnglists   PROGBITS        00000000 01e4fa 0008be 00      0   0  1
+  [11] .debug_str_offsets PROGBITS       00000000 01edb8 001a0c 00      0   0  1
+  [12] .debug_str        PROGBITS        00000000 0207c4 003672 01  MS  0   0  1
+  [13] .debug_addr       PROGBITS        00000000 023e36 001970 00      0   0  1
+  [14] .comment          PROGBITS        00000000 0257a6 00003e 01  MS  0   0  1
+  [15] .riscv.attributes RISCV_ATTRIBUTES 00000000 0257e4 00002f 00      0   0  1
+  [16] .debug_frame      PROGBITS        00000000 025814 001bf8 00      0   0  4
+  [17] .debug_line       PROGBITS        00000000 02740c 00c4bd 00      0   0  1
+  [18] .debug_line_str   PROGBITS        00000000 0338c9 00098e 01  MS  0   0  1
+  [19] .debug_aranges    PROGBITS        00000000 034257 000020 00      0   0  1
+  [20] .symtab           SYMTAB          00000000 034278 01d5f0 10     22 7409  4
+  [21] .shstrtab         STRTAB          00000000 051868 00010b 00      0   0  1
+  [22] .strtab           STRTAB          00000000 051973 009b4c 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -53,10 +53,10 @@ Key to Flags:
 BuildAttributes {
   FormatVersion: 0x41
   Section 1 {
-    SectionLength: 53
+    SectionLength: 46
     Vendor: riscv
     Tag: Tag_File (0x1)
-    Size: 43
+    Size: 36
     FileAttributes {
       Attribute {
         Tag: 4
@@ -67,7 +67,7 @@ BuildAttributes {
       Attribute {
         Tag: 5
         TagName: arch
-        Value: rv32i2p1_m2p0_c2p0_zmmul1p0_zca1p0
+        Value: rv32i2p1_m2p0_c2p0_zmmul1p0
       }
     }
   }

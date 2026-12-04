@@ -5,11 +5,11 @@
   },
   {
     "path": "crypto-hw/README.md",
-    "sha256": "ab54de46f25a9596a5ccd1b7cb69e49139bb2e1eff05d7ea02f317f601ce060d"
+    "sha256": "ccc6b579b582133458bbdd9b02c28cc7fd1fd0bea6b9aaec824174d38949d77b"
   },
   {
     "path": "crypto-hw/assess.py",
-    "sha256": "6183c64b844012b062ab0b38ae5028df2d8b0fdee5e956809fca83dcc8837230"
+    "sha256": "96baf5b7efc61f3cbb57c15765d404e480f4409c4d2e24371910db1024d0136a"
   },
   {
     "path": "crypto-hw/audit_sram.py",
@@ -80,6 +80,18 @@
     "sha256": "8dd852996b07ec25fe0ec6bd03ccefeccb7c124ecc9c81d69c6f08c6c939483b"
   },
   {
+    "path": "crypto-hw/evidence/results/hmac-dcon-abc.script",
+    "sha256": "cff13481c55defd6a1703b3f94fc1f54c719dcce31553cd6d38a3c67040f8262"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-dcon-inputs.json",
+    "sha256": "2a749c91a7ff5af397f0661831b3b3670c9a5d665fb0728f1f53268e8abc7434"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-dcon-timing.log",
+    "sha256": "5055b7835ce2dda95bbaeff5ab65ab8fb4dcee2c51f0b4cbd52c3d5a6537dbcd"
+  },
+  {
     "path": "crypto-hw/evidence/results/hmac-driver.log",
     "sha256": "f82bcdb79e2bb4bfcb130d0de98614811e3e88dd8eb31d8bea8802c1ddae523d"
   },
@@ -90,6 +102,18 @@
   {
     "path": "crypto-hw/evidence/results/hmac-inputs.json",
     "sha256": "afc2f28b0887facc9fed35ae1faa2df67ab840ca0ce600a050af6bb8d25b74b5"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-repair-slack.log",
+    "sha256": "83545b93bc88ff503b6ede6d5f3e571d03a2df0eaa28e6fef13892349710c106"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-repair-summary.log",
+    "sha256": "ef3c08e3231e6d7beb90cf57fdbeb1948dd6b1baaa154a7b6ee78589a5b530a5"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-repair.tcl",
+    "sha256": "71660273a2a642bf6128d66ffdbae3f82ffc9f01110d1f6438a80e668d695057"
   },
   {
     "path": "crypto-hw/evidence/results/hmac-timing.log",
@@ -337,7 +361,11 @@
   },
   {
     "path": "crypto-hw/sta.py",
-    "sha256": "a0c3ce16b6bcda525b44b8980a1c10568c8f35630c1023dd4db0c98cd92b1e67"
+    "sha256": "0b943ac612763174b964064303a6b274567a1087d026eac8611dcd57fcbb96ee"
+  },
+  {
+    "path": "crypto-hw/sta_repair.py",
+    "sha256": "7b7726cb264d3ab49d4df1e84e451b5da962d24af666f0d0589ae6ee55dcc0eb"
   },
   {
     "path": "crypto-hw/vectors.py",

@@ -1,0 +1,54 @@
+{
+  "scl": "gf180mcu_fd_sc_mcu7t5v0",
+  "corner": "tt_025C_3v30",
+  "block": "mailbox",
+  "top": "soc_memory_mailbox",
+  "period_ns": 20.833333,
+  "clock_mhz": 48.000000768000014,
+  "toggle": 0.1,
+  "duty": 0.5,
+  "netlist_sha256": "415d80326572adf143874163c50049737e9d970cc2e085bd085c7212ab582053",
+  "extra_netlists": {
+    "/shared/opendonz/soc/build/gf180mcu_fd_sc_mcu7t5v0/rom-mapped.v": "933d0406ecd4776655a003355f3bec5231f3332d9ddbd30640ae16f64f770d90"
+  },
+  "liberty_sha256": "af14535f9488a41f56a7df8696eb8539829cb9d917044edaa38b0733bcd6fc54",
+  "power_w": {
+    "Sequential": {
+      "internal": 0.01667668,
+      "switching": 0.0002165911,
+      "leakage": 2.552635e-07,
+      "total": 0.01689352
+    },
+    "Combinational": {
+      "internal": 0.05303326,
+      "switching": 0.01132794,
+      "leakage": 1.806015e-06,
+      "total": 0.064363
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.06970982,
+      "switching": 0.01154453,
+      "leakage": 2.061309e-06,
+      "total": 0.08125641
+    }
+  },
+  "note": "Default-activity pre-layout screen; not VCD-driven, not signoff; excludes pads/PHY, SRAM/ROM macros and blocks absent from the netlist."
+}

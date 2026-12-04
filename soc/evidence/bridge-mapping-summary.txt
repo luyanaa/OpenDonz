@@ -1,0 +1,90 @@
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and4_1 cells:       16
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi211_1 cells:       22
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi21_1 cells:       66
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi221_1 cells:       30
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi222_1 cells:       17
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi22_1 cells:      138
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__buf_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__clkinv_1 cells:       96
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__mux2_1 cells:     1550
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__mux4_1 cells:       32
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand2_1 cells:      135
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand3_1 cells:       76
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand4_1 cells:       20
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:       89
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:       22
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor4_1 cells:       17
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:       42
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai21_1 cells:       53
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai221_1 cells:        9
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai22_1 cells:        9
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai31_1 cells:       25
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai32_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:       14
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or3_1 cells:       10
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or4_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor2_1 cells:        2
+ABC RESULTS:        internal signals:     1503
+ABC RESULTS:           input signals:     2136
+ABC RESULTS:          output signals:     1604
+Removing temp directory.
+Removing global temp directory.
+
+6. Printing statistics.
+
+=== usb_u2f_bridge ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+     7892        - wires
+     9988        - wire bits
+      110        - public wires
+     2206        - public wire bits
+       27        - ports
+     1086        - port bits
+     4143 1.76E+05 cells
+       32  561.971   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       24  526.848   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       16  386.355   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       22  482.944   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       66 1.16E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       30  724.416   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+       17  522.458   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+      138 2.73E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        1   13.171   gf180mcu_fd_sc_mcu7t5v0__buf_1
+       96  842.957   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      512 3.26E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+     1079 8.05E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+     1550 4.42E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_1
+       32 2.25E+03   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      135  1481.76   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       76 1.17E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       20  395.136   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       89 1.17E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       22  386.355   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       17  373.184   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       42  921.984   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       53  930.765   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        9  237.082   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        9  197.568   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       25   603.68   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        1   26.342   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       14  245.862   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       10   219.52   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        4   105.37   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+
+   Chip area for module '\usb_u2f_bridge': 176072.601600
+     of which used for sequential elements: 113127.436800 (64.25%)
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\usb_u2f_bridge'.
+
+End of script. Logfile hash: 2214afcb32, CPU: user 3.25s system 0.06s, MEM: 97.32 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 34% 2x abc (1 sec), 13% 42x opt_expr (0 sec), ...

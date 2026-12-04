@@ -21,8 +21,16 @@ PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py debug
 PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py dtm
 PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py rom
 PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py boundary
+PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py firmware_top
+PYTHONPATH=soc/.tools:firmware/.tools python3 soc/measure.py usb_top
 PYTHONPATH=soc/.tools python3 soc/report.py
+python3 soc/sta_ibex.py --corner ss_125C_3v00
+python3 soc/power.py --block boundary --period-ns 41.666667
 ```
+
+`rom`, `firmware_top` and `usb_top` read `firmware/build/u2f.elf`; build the
+firmware first. `usb_top` reuses the `usbdev --export` PE file list, so run that
+export before it.
 
 Set `YOSYS` / `SLANG_PLUGIN` for nondefault executables/plugin paths. On this machine
 SLANG_PLUGIN was `/nix/store/*-yosys-slang/share/yosys/plugins/slang.so` expanded to
@@ -65,14 +73,76 @@ CRC rejection, duplicate suppression, stall recovery and explicit link reset.
 This is not physical-host USB qualification. The top has a **nonpersistent NVM
 stub** (erased reads, writes acknowledged/discarded), external test entropy,
 inactive button, disabled debug, no attach/VBUS/reset detector and unassigned
-VID/PID. No registration/authentication/persistence is claimed. New integration
-logic has not yet been mapped or included in the capacity totals.
+VID/PID. No registration/authentication/persistence is claimed. The
+`usb_u2f_bridge` EP0/HID controller and `soc_memory_mailbox` bus/MMIO/timer/
+button/NVM/RNG glue are now mapped to GF180 (`soc/measure_glue.py`, no OpenTitan
+needed) and included in `capacity.json`; the mailbox 16 KiB RAM is screened as an
+SRAM macro and `firmware_rom` is counted separately. Full `soc_usb_top`
+(Ibex + two-endpoint PE + bridge + mailbox) is now elaborated and mapped to GF180
+(`soc/measure.py usb_top`): logic = 668278 µm², plus Harvard `firmware_rom` ×2
+blackboxed and counted separately (288260 µm² each). The 16 KiB mailbox RAM is
+preserved as `$mem` (SRAM macro), not mapped to flops. With 8 KiB RAM the
+light-SoC planning core is 3.857 mm² = 86.5% of the 0.5×1 slot core.
+
+The integrated flow uses `read_slang --blackboxed-module firmware_rom` (flat
+elaboration) then `synth -run begin:coarse` (skips `memory_map`, keeps RAM as
+`$mem`) and **delay-constrained `abc -liberty <lib> -D 12000`**. Area-oriented
+`abc -liberty` does not terminate in practical time on the flat 32×32 Ibex
+`multdiv_fast` multiplier and ROM mux trees; the `-D` delay target (as in the P0
+PE flow) maps quickly. This is a measurement concession, not timing signoff.
 
 OpenTitan OTBN P-256 + OT HMAC is the preferred crypto route; Mbed TLS is only
 a qualified temporary reference/development backend. Integration awaits the
 independent `crypto-hw/` interface/dependency assessment, with no speculative OT
 driver stub. Do not reject OpenTitan from unmapped generic SRAM flop area or
 force capabilities to fit quarter slot. Final combined measurements are pending.
+
+## Ibex pre-layout placement STA (24 MHz contract)
+
+`soc/sta_ibex.py` maps Ibex at the requested corner (delay-constrained
+`map -D 20`), structuralizes the clock-gating latch and runs OpenROAD
+`repair_design`/`repair_timing` on a trial 1200x1200 um floorplan with global
+placement and placement-estimated wire parasitics under the functional-mode
+`soc/sta/ibex.sdc` contract. Unbuilt (ideal) clock tree, no CTS/routing or
+extraction: a pre-layout feasibility screen, not placement or signoff timing.
+`soc/sta/check-results.py` gates on finite slack/TNS and a clean log; TIMING
+FAIL is a valid measured outcome. On completion the runner refreshes
+`soc/evidence/ibex-sta-slack.rpt` and `ibex-sta-summary.txt`; full stamped run
+sets stay under the ignored `soc/reports/`.
+
+SS 125C 3.00V (2026-12-04): setup WNS **-51.6913 ns**, TNS **-71165.96 ns**,
+hold **+0.4379 ns** met - effective ~10.7 MHz against the 24 MHz contract.
+The same repaired netlist without placement parasitics (gate delays only)
+reached WNS -17.55 ns (~17 MHz), so placement wires roughly triple the gap.
+24 MHz does not close on gf180mcu_fd_sc_mcu7t5v0 SS pre-layout; the
+`docs/plan.md` §4.1 fallback (9t library or narrower 48 MHz domain) is the
+pending decision.
+
+## First power screen (default activity, pre-layout)
+
+`soc/power.py` reports OpenSTA activity-propagated power on the already-mapped
+GF180 netlists with a global default activity (toggle 0.1, duty 0.5) at TT
+3.3V. Order-of-magnitude screen only: default activity (not VCD-driven),
+ideal clock, no parasitics/CTS, pre-layout, not signoff; excludes pads/PHY,
+SRAM macros and blocks absent from the requested netlist. The mailbox screen
+drops the behavioral 16 KiB RAM (`--drop-mem`, screened as an SRAM macro) and
+links the two Harvard `firmware_rom` copies with `--extra-netlist`.
+
+| block (TT 3.3V, toggle 0.1) | 24 MHz | 48 MHz |
+|---|---|---|
+| boundary (Ibex + two-endpoint PE) | 21.68 mW | 43.35 mW |
+| usb_u2f_bridge | 14.41 mW | 28.82 mW |
+| mailbox glue + 2x firmware_rom (RAM dropped) | 40.63 mW | 81.26 mW |
+| firmware_rom (each) | 14.81 mW | 29.62 mW |
+| full OpenTitan usbdev (2 KiB packet RAM as flops) | - | 732.87 mW |
+
+Light-SoC digital core (boundary + bridge + mailbox incl. both ROMs) sums to
+~77 mW at 24 MHz / ~153 mW at 48 MHz before MMIO glue, pads/PHY, SRAM macro
+power and any activity calibration. The full `usbdev` figure is dominated by
+the packet RAM mapped to flops at default activity - one more reason to
+prefer the two-endpoint PE over full usbdev. Evidence: self-describing
+`soc/evidence/power-<block>-<MHz>-tt_025C_3v30.{rpt,json}` (netlist and
+Liberty hashes inside); stamped runs under `soc/reports/`.
 
 ## Evidence provenance and portability
 
@@ -96,7 +166,11 @@ from each scope before exporting. `soc/measure.py rom` generates the ROM and
 maps it; the other measurement targets plus `soc/report.py` rebuild resource
 snapshots. The report copies current build outputs: rerun execution/crypto tests
 first when replacing those snapshots. Existing mapped-area snapshots remain
-pre-layout measurements; the new USB bridge is still unmeasured.
+pre-layout measurements; the USB bridge and mailbox glue are now mapped
+(`soc/evidence/bridge-*`, `mailbox-*`), and full OpenTitan `soc_usb_top`
+integration is measured (`soc/evidence/usb_top-*`, `capacity.json`
+`integrated_um2`). Ibex pre-layout placement STA and a default-activity power
+screen are now measured (sections above); a routed floorplan remains pending.
 
 Evidence text whitespace is normalized for Git review. The SRAM LEF has only
 trailing blank lines removed; its capacity SHA256 records the retained file.

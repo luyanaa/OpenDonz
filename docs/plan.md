@@ -672,3 +672,30 @@ bash p0/run-usb-gate-sim.sh
 
 Source/provenance hashes are checked; real timing failure remains exit 1 and
 missing/tool/coverage failure exit 2. No commit or deployment was made.
+
+## 15. PPA 补测：Ibex/HMAC 时序定位与首版功耗（2026-12-04）
+
+三项测量收口，均 pre-layout、非 signoff，细节与证据见各 scope README：
+
+- **Ibex 24 MHz（SS 125C 3.00V，mcu7t5v0）不收敛，坐实。** 升级后的
+  `soc/sta_ibex.py` 用 OpenROAD `repair_design`/`repair_timing` + 全局布局
+  + 布局估计寄生重测：setup WNS **−51.69 ns**（TNS −71,166 ns，等效约
+  10.7 MHz），hold +0.44 ns 满足；同一修复网表不计互连线寄生时 WNS
+  −17.55 ns（约 17 MHz）。24 MHz 在 7t5v0 SS 上收不住，§4.1 的 9t 库/
+  收窄 48 MHz 域回退决策待定（9t 对比本轮未跑）。
+- **HMAC 的 2.6 MHz 是缺 buffer 的伪影，非 ABC 映射质量问题。**
+  delay-constrained 重映射（`map -D 12000` + dc2/dretime）后诊断不变
+  （381.16 ns / 2.62 MHz），worst path 上单级门 124 ns/67 ns 来自 1025/1056
+  扇出网络。OpenROAD `repair_design`（插 153 buffer、resize 1320 实例）+
+  布局寄生后：setup WNS **−0.8434 ns**（TNS −5.2 ns，hold +0.839 ns），
+  即 TT 3.3V 下约 **23.5 MHz**，距 24 MHz 合同差约 2%；剩余关键路径为
+  真实 SHA-256 轮逻辑。SS 角复测待做（`crypto-hw/sta_repair.py`）。
+- **首版功耗（TT 3.3V，默认翻转率 0.1，`soc/power.py`）。** light-SoC
+  数字核（boundary 21.68 + bridge 14.41 + mailbox 含双 ROM 40.63 mW）
+  24 MHz 合计约 **77 mW**、48 MHz 约 153 mW（不含 MMIO 胶连、pad/PHY、
+  SRAM 宏与活动率标定）；完整 OpenTitan `usbdev` 48 MHz 高达
+  **732.87 mW**（2 KiB 包 RAM 翻转成触发器的默认活动率功耗），进一步
+  支持双端点 PE 路线而非完整 usbdev。
+
+证据：`soc/evidence/ibex-sta-*`、`soc/evidence/power-*`、
+`crypto-hw/evidence/results/hmac-{dcon-timing,repair-*}.log`。

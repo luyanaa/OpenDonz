@@ -184,3 +184,13 @@ bash p0/run-usb-gate-sim.sh
 
 Source/provenance hashes are checked; real timing failure remains exit 1 and
 missing/tool/coverage failure exit 2. No commit or deployment was made.
+## Optional SCL comparisons
+
+Set SCL to select another standard-cell library for the mapper and STA runner; the default remains gf180mcu_fd_sc_mcu7t5v0. Liberty lookup checks SCL_LIB_DIR, p0/lib/, then versioned and unversioned installed PDK paths under PDK_ROOT. Per-cell Liberty files are combined into a content-addressed ignored cache. Example, assuming the requested library and both corners are installed:
+
+```sh
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu ./p0/run-usb-fs.sh
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu ./p0/run-usb-sta.sh
+```
+
+The mapper checks the selected Liberty for the driver/reset-repair cells and writes SCL-specific logs, netlists, STA reports, and provenance. Missing or incompatible files/cells block the run; no library fallback occurs. Selection enables comparison only; it does not establish physical signoff or imply an area/timing improvement.

@@ -56,3 +56,47 @@ The dated half-DMEM section of the assessment is authoritative for actual result
 The actual foundry-model full-IP test uses the separate simulation-only `rtl/prim_ram_1p_model_hold.sv` with `GF180_SIM_HOLD`: a 200 ps input transport delay accommodates the pinned model's 100 ps delayed live-input sampling. The synthesis adapter remains delay-free. This proves functional behavior under that explicit model assumption, not physical hold closure; direct zero-delay model hookup failed readback integrity.
 
 After successful producers, `crypto-hw/capture_half.py` persists logs and netlist identity, and `crypto-hw/evidence.py` regenerates local evidence hashes.
+
+## Optional SCL comparisons
+
+The assess.py and sta.py scripts honor SCL; the default remains gf180mcu_fd_sc_mcu7t5v0. Liberty resolution checks SCL_LIB_DIR, p0/lib/, and the installed PDK under PDK_ROOT. Synthesis outputs are isolated by SCL; manifests record the resolved Liberty path and hash. Example, assuming the requested library is installed:
+
+```sh
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu crypto-hw/.venv/bin/python crypto-hw/assess.py otbn --macros --map
+SCL=gf180mcu_as_sc_mcu7t3v3 PDK_ROOT=/path/to/gf180mcu crypto-hw/.venv/bin/python crypto-hw/sta.py hmac
+```
+
+If a Liberty file or required mapping cell is missing, the run stops; it never silently uses another SCL. SRAM Liberty remains the separately pinned macro model. SCL selection enables comparison only and does not establish physical-library qualification or improved area/timing.
+
+## HMAC timing: the 2.6 MHz diagnostic is a missing-buffering artifact
+
+`sta.py hmac` links the mapped netlist directly with no physical repair, so
+~1000-fanout nets stay on single weak gates: the worst path shows a `nor2_1`
+stage at 124 ns and an `and3_1` at 67 ns (nets with 1025 and 1056 loads),
+ending in `core period_min = 385.09 ns`, fmax 2.60
+(`evidence/results/hmac-timing.log`). Delay-constrained remapping
+(`assess.py hmac --map --abc-delay 12000`; `map -D` with `dc2`/`dretime`)
+does not change this: 381.16 ns, fmax 2.62 (`hmac-dcon-timing.log`). The
+limit is buffering, not ABC mapping quality.
+
+`sta_repair.py` places the same netlist on a trial 1500x1500 um floorplan,
+estimates placement wire parasitics and runs OpenROAD
+`repair_design`/`repair_timing` with max_fanout 8 (153 buffers inserted, 1320
+instances resized, 215 pin swaps). At the 24 MHz contract (41.6667 ns), TT
+3.3V, the repaired design reaches setup WNS **-0.8434 ns** (TNS -5.20 ns, 18
+violated endpoints) with hold **+0.8388 ns**: effective min period ~42.5 ns,
+~23.5 MHz. The remaining worst path is genuine SHA-256 round logic with
+rebuffers, not a fanout spike. The 2.6 MHz figure is therefore an unbuffered
+netlist artifact; 24 MHz misses by ~2% at TT. SS-corner re-measurement is
+pending. This is a pre-layout placement screen with an ideal clock tree, not
+signoff. Evidence: `hmac-repair-slack.log`, `hmac-repair-summary.log`,
+`hmac-repair.tcl`.
+
+```sh
+# delay-constrained remap + plain diagnostic
+crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map --abc-delay 12000
+crypto-hw/.venv/bin/python crypto-hw/sta.py hmac
+# placement-parasitics repair screen
+PDK_ROOT=/path/to/gf180mcuD python3 crypto-hw/sta_repair.py
+```

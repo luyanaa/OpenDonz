@@ -11,4 +11,6 @@ generated_defines.svh
 /p0/logs/
 /p0/reports/
 /p0/.cache/
+/soc/reports/
+/.cache/combined-liberty/
 /p0/lib/*.combined.lib

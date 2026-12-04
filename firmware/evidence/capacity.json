@@ -1,11 +1,26 @@
 {
+  "scl": "gf180mcu_fd_sc_mcu7t5v0",
   "areas_um2": {
-    "ibex": 374272.8192,
-    "usbdev": 1982875.8656,
-    "debug": 101855.0848,
-    "dtm": 43890.8288,
-    "rom": 293006.5152,
-    "boundary": 393790.3424
+    "ibex": 377550.2528,
+    "usbdev": 1983964.6848,
+    "debug": 104239.072,
+    "dtm": 43928.1472,
+    "rom": 288260.4928,
+    "boundary": 398463.9232
+  },
+  "usb_pe_area_um2": 41291.712,
+  "glue_um2": {
+    "bridge": 176072.6016,
+    "mailbox": 145813.9648
+  },
+  "integrated_um2": {
+    "usb_top_logic_um2": 668278.1504,
+    "harvard_rom_x2_um2": 576520.9856,
+    "light_cell_um2": 1244799.136,
+    "ram8k_occupied_um2": 2488107.5599999996,
+    "ram8k_planning_core_um2": 3857237.5384,
+    "slot_0p5x1_core_um2": 4458376,
+    "ram8k_planning_pct_of_0p5x1": 86.5166495244008
   },
   "sram": {
     "width_um": 301.3,
@@ -15,30 +30,21 @@
     "sha256": "44d21ee74f855742bb39468b22a2ba3d0c38ca858a68332c82df800f24791fb9"
   },
   "slots": {
-    "slot_1x1": {
-      "core_um2": 12917424,
-      "bounds": [
-        442,
-        442,
-        3490,
-        4680
-      ]
-    },
-    "slot_1x0p5": {
-      "core_um2": 5020056,
-      "bounds": [
-        442,
-        442,
-        3490,
-        2089
-      ]
-    },
     "slot_0p5x1": {
       "core_um2": 4458376,
       "bounds": [
         442,
         442,
         1494,
+        4680
+      ]
+    },
+    "slot_1x1": {
+      "core_um2": 12917424,
+      "bounds": [
+        442,
+        442,
+        3490,
         4680
       ]
     },
@@ -50,6 +56,15 @@
         1494,
         2089
       ]
+    },
+    "slot_1x0p5": {
+      "core_um2": 5020056,
+      "bounds": [
+        442,
+        442,
+        3490,
+        2089
+      ]
     }
   },
   "scenarios": [
@@ -57,40 +72,40 @@
       "ram_kib": 8,
       "usb": "light",
       "macro_um2": 1243308.4239999999,
-      "cell_um2": 855116.0128,
-      "occupied_um2": 2098424.4368,
-      "planning_core_um2_at_50pct_cells_10pct_macro": 3077871.2920000004,
-      "unmeasured": "bus, EP0/HID buffer and controller, timer, GPIO, RNG, NVM/QSPI, clocks, pad/PHY, power network"
+      "cell_um2": 1177156.2432,
+      "occupied_um2": 2420464.6672,
+      "planning_core_um2_at_50pct_cells_10pct_macro": 3721951.7528,
+      "unmeasured": "RNG entropy source, QSPI/NVM storage macro, full GPIO, clocks/PLL, pad/PHY, power network, OTBN/HMAC"
     },
     {
       "ram_kib": 8,
       "usb": "full",
       "macro_um2": 1243308.4239999999,
-      "cell_um2": 2795901.1136,
-      "occupied_um2": 4039209.5375999995,
-      "planning_core_um2_at_50pct_cells_10pct_macro": 6959441.4936,
-      "unmeasured": "bus, EP0/HID buffer and controller, timer, GPIO, RNG, NVM/QSPI, clocks, pad/PHY, power network"
+      "cell_um2": 3119829.216,
+      "occupied_um2": 4363137.64,
+      "planning_core_um2_at_50pct_cells_10pct_macro": 7607297.6984,
+      "unmeasured": "RNG entropy source, QSPI/NVM storage macro, full GPIO, clocks/PLL, pad/PHY, power network, OTBN/HMAC"
     },
     {
       "ram_kib": 16,
       "usb": "light",
       "macro_um2": 2486616.8479999998,
-      "cell_um2": 855116.0128,
-      "occupied_um2": 3341732.8608,
-      "planning_core_um2_at_50pct_cells_10pct_macro": 4445510.5584,
-      "unmeasured": "bus, EP0/HID buffer and controller, timer, GPIO, RNG, NVM/QSPI, clocks, pad/PHY, power network"
+      "cell_um2": 1177156.2432,
+      "occupied_um2": 3663773.0911999997,
+      "planning_core_um2_at_50pct_cells_10pct_macro": 5089591.0192,
+      "unmeasured": "RNG entropy source, QSPI/NVM storage macro, full GPIO, clocks/PLL, pad/PHY, power network, OTBN/HMAC"
     },
     {
       "ram_kib": 16,
       "usb": "full",
       "macro_um2": 2486616.8479999998,
-      "cell_um2": 2795901.1136,
-      "occupied_um2": 5282517.9616,
-      "planning_core_um2_at_50pct_cells_10pct_macro": 8327080.76,
-      "unmeasured": "bus, EP0/HID buffer and controller, timer, GPIO, RNG, NVM/QSPI, clocks, pad/PHY, power network"
+      "cell_um2": 3119829.216,
+      "occupied_um2": 5606446.063999999,
+      "planning_core_um2_at_50pct_cells_10pct_macro": 8974936.9648,
+      "unmeasured": "RNG entropy source, QSPI/NVM storage macro, full GPIO, clocks/PLL, pad/PHY, power network, OTBN/HMAC"
     }
   ],
-  "note": "Arithmetic capacity screen, NOT placement, timing, DRC or signoff; excludes new USB bridge and OTBN/HMAC; generic usbdev SRAM-to-flop area does not disqualify macro-adapted OpenTitan",
+  "note": "Arithmetic capacity screen, NOT placement, timing, DRC or signoff; includes measured usb_u2f_bridge + soc_memory_mailbox glue and full soc_usb_top integration (Ibex+PE+bridge+mailbox mapped together, 16 KiB RAM as SRAM macro, Harvard firmware_rom x2 blackboxed and counted separately); excludes OTBN/HMAC; generic usbdev SRAM-to-flop area does not disqualify macro-adapted OpenTitan",
   "crypto_priority": "OpenTitan OTBN P256 + OT HMAC preferred; measured image is Mbed TLS reference/development backend only",
-  "software_reference_static_ram_bytes": 9760
+  "software_reference_static_ram_bytes": 3612
 }

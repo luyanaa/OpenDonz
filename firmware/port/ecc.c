@@ -6,8 +6,15 @@
 #include "mbedtls/ecdsa.h"
 #include "mbedtls/memory_buffer_alloc.h"
 #include "mbedtls/platform_util.h"
-/* Bounded upstream allocator: single synchronous crypto operation at a time. */
-static unsigned char arena[8192] __attribute__((aligned(8)));
+/* Bounded upstream allocator: single synchronous crypto operation at a time.
+ * Sized from measured RV32 P-256 peak heap (~1728 B) plus margin so static RAM
+ * fits an 8 KiB SRAM alongside the 4 KiB stack budget. The host qualification
+ * cross-check overrides this larger because x86-64 pointers widen the allocator
+ * headers; the override changes heap capacity only, not the crypto algorithm. */
+#ifndef CRYPTO_ARENA_BYTES
+#define CRYPTO_ARENA_BYTES 2048
+#endif
+static unsigned char arena[CRYPTO_ARENA_BYTES] __attribute__((aligned(8)));
 static int entropy(void *ctx, unsigned char *p, size_t n) {
     uint8_t index = 0; (void)ctx;
     return random_gen(&index, p, n) == 0 ? 0 : MBEDTLS_ERR_ECP_RANDOM_FAILED;
