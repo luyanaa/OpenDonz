@@ -1,0 +1,454 @@
+Process 1623593: python3.13 char_async_arcs.py --phase characterize --corner ss tt --jobs 4 --workdir /tmp/opencode/async_char_pex
+Python v3.13.5 (/usr/bin/python3.13)
+
+Thread 1623593 (idle): "MainThread"
+    Thread.join (threading.py:1094)
+        Arguments:
+            self: <Thread at 0x7f4481fd3a80>
+            timeout: None
+    ThreadPoolExecutor.shutdown (concurrent/futures/thread.py:239)
+        Arguments:
+            self: <ThreadPoolExecutor at 0x7f4481dc81a0>
+            wait: True
+        Locals:
+            cancel_futures: False
+            t: <Thread at 0x7f4481fd3a80>
+    Executor.__exit__ (concurrent/futures/_base.py:647)
+        Arguments:
+            self: <ThreadPoolExecutor at 0x7f4481dc81a0>
+            exc_type: 0
+            exc_val: <KeyError at 0x7f4481e02c20>
+            exc_tb: <traceback at 0x7f4480500900>
+    phase_characterize (char_async_arcs.py:741)
+        Arguments:
+            args: <Namespace at 0x7f4481dc8050>
+            workdir: <cell at 0x7f448216f970>
+        Locals:
+            tasks: [("removal", "ss", "RN", 1, 1, "1.0_1.0"), ("mpw", "ss", "RN", 0.01, None, "0.01"), ...]
+            corner: "ss"
+            results: {"arcs": {"RN": {...}, "SN": {"recovery": {}, "removal": {}, "min_pulse_width": None}}, "traces": {...}}
+            cwork: <PosixPath at 0x7f4481d82260>
+            pin: "RN"
+            s_k: None
+            s_a: 0.02
+            key: "0.02"
+            sweep: {"0.02": 0.282353515625}
+            n_total: 155
+            do: <function at 0x7f4481dc53a0>
+            done_ct: {"i": 0}
+            ex: <ThreadPoolExecutor at 0x7f4481dc81a0>
+            t: ("mpw", "ss", "RN", 0.02, None, "0.02")
+            fut: <Future at 0x7f4481fdbd90>
+            v: 0.282353515625
+            trace: [{"width": 4, "td": 0.1964814}, {"width": 0.02, "td": None, "q_end": 3, "ok": False}, ...]
+            kind: "mpw"
+    main (char_async_arcs.py:920)
+        Locals:
+            ap: <ArgumentParser at 0x7f4481ffb380>
+            args: <Namespace at 0x7f4481dc8050>
+            workdir: <PosixPath at 0x7f4481d820a0>
+    <module> (char_async_arcs.py:924)
+Thread 1623594 (idle): "ThreadPoolExecutor-0_0"
+    _PollLikeSelector.select (selectors.py:398)
+        Arguments:
+            self: <PollSelector at 0x7f4481e02cf0>
+            timeout: 817679
+        Locals:
+            ready: []
+    Popen._communicate (subprocess.py:2128)
+        Arguments:
+            self: <Popen at 0x7f4481d4f4d0>
+            input: None
+            endtime: 882139.388927531
+            orig_timeout: 900
+        Locals:
+            stdout: [<bytes at 0x7f447c071ef0>, <bytes at 0x7f447c072700>, <bytes at 0x7f447c072750>, <bytes at 0x7f447c0727a0>, ...]
+            stderr: []
+            selector: <PollSelector at 0x7f4481e02cf0>
+            timeout: 817.6784372829134
+            ready: [((<_io.TextIOWrapper at 0x7f4481d4f220>, 3, 1, None), 1)]
+            key: (<_io.TextIOWrapper at 0x7f4481d4f220>, 3, 1, None)
+            events: 1
+            data: <bytes at 0x7f447c093c50>
+    Popen.communicate (subprocess.py:1222)
+        Arguments:
+            self: <Popen at 0x7f4481d4f4d0>
+            input: None
+            timeout: 900
+        Locals:
+            endtime: 882139.388927531
+    run (subprocess.py:556)
+        Locals:
+            input: None
+            capture_output: True
+            timeout: 900
+            check: False
+            popenargs: (["/usr/bin/ngspice", "-b", "/tmp/opencode/async_char_pex/ss/removal-SN-1.0_0.09-+0.3091.spice"])
+            kwargs: {"text": True, "env": {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}, ...}
+            process: <Popen at 0x7f4481d4f4d0>
+    run_deck (char_async_arcs.py:269)
+        Arguments:
+            text: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            path: <PosixPath at 0x7f4481d82b20>
+            workdir: <PosixPath at 0x7f4481d82c00>
+            need: ("q_end", "q_mid")
+            timeout: 900
+        Locals:
+            env: {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}
+            t0: 1796490827.3378305
+    measure_removal_point.<locals>.ok (char_async_arcs.py:376)
+        Arguments:
+            delta_r: 0.30908203125
+        Locals:
+            deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            pass_hi: True
+    measure_removal_point (char_async_arcs.py:395)
+        Arguments:
+            corner: <cell at 0x7f4481f9c3a0>
+            workdir: <cell at 0x7f4481f79990>
+            pin: <cell at 0x7f44826423b0>
+            s_a: <cell at 0x7f4481da3c40>
+            s_k: <cell at 0x7f4481da37f0>
+            tag: <cell at 0x7f4481dd5120>
+        Locals:
+            ok: <function at 0x7f4481dc6480>
+            lo: 0.3056640625
+            hi: 0.3125
+            it: 11
+            mid: 0.30908203125
+    phase_characterize.<locals>.do (char_async_arcs.py:732)
+        Arguments:
+            t: ("removal", "ss", "SN", 0.09, 1, "1.0_0.09")
+        Locals:
+            kind: "removal"
+            corner: "ss"
+            pin: "SN"
+            s_a: 0.09
+            s_k: 1
+            key: "1.0_0.09"
+            cwork: <PosixPath at 0x7f4481d82c00>
+            tag: "removal-SN-1.0_0.09"
+    _WorkItem.run (concurrent/futures/thread.py:59)
+        Arguments:
+            self: <_WorkItem at 0x7f4481d82dd0>
+    _worker (concurrent/futures/thread.py:93)
+        Arguments:
+            executor_reference: <weakref.ReferenceType at 0x7f4481dc1d50>
+            work_queue: <_queue.SimpleQueue at 0x7f4481e025c0>
+            initializer: None
+            initargs: ()
+        Locals:
+            work_item: <_WorkItem at 0x7f4481d82dd0>
+    Thread.run (threading.py:994)
+        Arguments:
+            self: <Thread at 0x7f4481dc86e0>
+    Thread._bootstrap_inner (threading.py:1043)
+        Arguments:
+            self: <Thread at 0x7f4481dc86e0>
+    Thread._bootstrap (threading.py:1014)
+        Arguments:
+            self: <Thread at 0x7f4481dc86e0>
+Thread 1623595 (active): "ThreadPoolExecutor-0_1"
+    _PollLikeSelector.select (selectors.py:398)
+        Arguments:
+            self: <PollSelector at 0x7f4481e02a50>
+            timeout: 888661
+        Locals:
+            ready: []
+    Popen._communicate (subprocess.py:2128)
+        Arguments:
+            self: <Popen at 0x7f4481d4f850>
+            input: None
+            endtime: 882210.748082208
+            orig_timeout: 900
+        Locals:
+            stdout: [<bytes at 0x7f447401dc40>, <bytes at 0x7f44740028e0>, <bytes at 0x7f4474002930>, <bytes at 0x7f4474002980>, ...]
+            stderr: []
+            selector: <PollSelector at 0x7f4481e02a50>
+            timeout: 888.6600041459315
+            ready: [((<_io.TextIOWrapper at 0x7f4481d4f760>, 6, 1, None), 1)]
+            key: (<_io.TextIOWrapper at 0x7f4481d4f760>, 6, 1, None)
+            events: 1
+            data: <bytes at 0x7f4474003100>
+    Popen.communicate (subprocess.py:1222)
+        Arguments:
+            self: <Popen at 0x7f4481d4f850>
+            input: None
+            timeout: 900
+        Locals:
+            endtime: 882210.748082208
+    run (subprocess.py:556)
+        Locals:
+            input: None
+            capture_output: True
+            timeout: 900
+            check: False
+            popenargs: (["/usr/bin/ngspice", "-b", "/tmp/opencode/async_char_pex/ss/recovery-SN-1.0_0.45-0.9000.spice"])
+            kwargs: {"text": True, "env": {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}, ...}
+            process: <Popen at 0x7f4481d4f850>
+    run_deck (char_async_arcs.py:269)
+        Arguments:
+            text: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            path: <PosixPath at 0x7f4481d829d0>
+            workdir: <PosixPath at 0x7f4481d82ce0>
+            need: ("q_end", "q_mid")
+            timeout: 900
+        Locals:
+            env: {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}
+            t0: 1796490898.6951332
+    measure_recovery_point.<locals>.ok (char_async_arcs.py:334)
+        Arguments:
+            delta: 0.9
+        Locals:
+            deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            _: False
+    measure_recovery_point (char_async_arcs.py:358)
+        Arguments:
+            corner: <cell at 0x7f4481fae4a0>
+            workdir: <cell at 0x7f4481da1330>
+            pin: <cell at 0x7f4481da32b0>
+            s_a: <cell at 0x7f4481f78eb0>
+            s_k: <cell at 0x7f4481f785b0>
+            tag: <cell at 0x7f4481dd6140>
+        Locals:
+            ref_deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            ref: {"td": 0.6785420999999999, "q_end": 0.000000009918582, "q_mid": 0.000004727172, "wall": 92.81730198860168}
+            ok: <function at 0x7f4481dc62a0>
+            lo: -1.2
+            hi: 3
+            it: 1
+            mid: 0.9
+    phase_characterize.<locals>.do (char_async_arcs.py:729)
+        Arguments:
+            t: ("recovery", "ss", "SN", 0.45, 1, "1.0_0.45")
+        Locals:
+            kind: "recovery"
+            corner: "ss"
+            pin: "SN"
+            s_a: 0.45
+            s_k: 1
+            key: "1.0_0.45"
+            cwork: <PosixPath at 0x7f4481d82ce0>
+            tag: "recovery-SN-1.0_0.45"
+    _WorkItem.run (concurrent/futures/thread.py:59)
+        Arguments:
+            self: <_WorkItem at 0x7f4481d82f20>
+    _worker (concurrent/futures/thread.py:93)
+        Arguments:
+            executor_reference: <weakref.ReferenceType at 0x7f4481dc2110>
+            work_queue: <_queue.SimpleQueue at 0x7f4481e025c0>
+            initializer: None
+            initargs: ()
+        Locals:
+            work_item: <_WorkItem at 0x7f4481d82f20>
+    Thread.run (threading.py:994)
+        Arguments:
+            self: <Thread at 0x7f4481fdbb10>
+    Thread._bootstrap_inner (threading.py:1043)
+        Arguments:
+            self: <Thread at 0x7f4481fdbb10>
+    Thread._bootstrap (threading.py:1014)
+        Arguments:
+            self: <Thread at 0x7f4481fdbb10>
+Thread 1623596 (idle): "ThreadPoolExecutor-0_2"
+    _PollLikeSelector.select (selectors.py:398)
+        Arguments:
+            self: <PollSelector at 0x7f4481e02b70>
+            timeout: 837649
+        Locals:
+            ready: []
+    Popen._communicate (subprocess.py:2128)
+        Arguments:
+            self: <Popen at 0x7f4481d4f690>
+            input: None
+            endtime: 882159.256282212
+            orig_timeout: 900
+        Locals:
+            stdout: [<bytes at 0x7f44700028e0>, <bytes at 0x7f4470033280>, <bytes at 0x7f44700332d0>, <bytes at 0x7f4470033320>, ...]
+            stderr: []
+            selector: <PollSelector at 0x7f4481e02b70>
+            timeout: 837.6482300639618
+            ready: [((<_io.TextIOWrapper at 0x7f4481d4f5a0>, 4, 1, None), 1)]
+            key: (<_io.TextIOWrapper at 0x7f4481d4f5a0>, 4, 1, None)
+            events: 1
+            data: <bytes at 0x7f4470075b20>
+    Popen.communicate (subprocess.py:1222)
+        Arguments:
+            self: <Popen at 0x7f4481d4f690>
+            input: None
+            timeout: 900
+        Locals:
+            endtime: 882159.256282212
+    run (subprocess.py:556)
+        Locals:
+            input: None
+            capture_output: True
+            timeout: 900
+            check: False
+            popenargs: (["/usr/bin/ngspice", "-b", "/tmp/opencode/async_char_pex/ss/recovery-SN-1.0_0.2-0.3750.spice"])
+            kwargs: {"text": True, "env": {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}, ...}
+            process: <Popen at 0x7f4481d4f690>
+    run_deck (char_async_arcs.py:269)
+        Arguments:
+            text: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            path: <PosixPath at 0x7f4481d82a40>
+            workdir: <PosixPath at 0x7f4481d82c70>
+            need: ("q_end", "q_mid")
+            timeout: 900
+        Locals:
+            env: {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}
+            t0: 1796490847.199295
+    measure_recovery_point.<locals>.ok (char_async_arcs.py:334)
+        Arguments:
+            delta: 0.375
+        Locals:
+            deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            _: False
+    measure_recovery_point (char_async_arcs.py:358)
+        Arguments:
+            corner: <cell at 0x7f44820f5930>
+            workdir: <cell at 0x7f4481dd5900>
+            pin: <cell at 0x7f4481dd5930>
+            s_a: <cell at 0x7f4481dd5960>
+            s_k: <cell at 0x7f4481dd59c0>
+            tag: <cell at 0x7f4481dd59f0>
+        Locals:
+            ref_deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            ref: {"td": 0.6785442, "q_end": 0.00000000991858, "q_mid": 0.000004727301, "wall": 68.55757451057434}
+            ok: <function at 0x7f4481dc65c0>
+            lo: -0.14999999999999997
+            hi: 0.9
+            it: 3
+            mid: 0.375
+    phase_characterize.<locals>.do (char_async_arcs.py:729)
+        Arguments:
+            t: ("recovery", "ss", "SN", 0.2, 1, "1.0_0.2")
+        Locals:
+            kind: "recovery"
+            corner: "ss"
+            pin: "SN"
+            s_a: 0.2
+            s_k: 1
+            key: "1.0_0.2"
+            cwork: <PosixPath at 0x7f4481d82c70>
+            tag: "recovery-SN-1.0_0.2"
+    _WorkItem.run (concurrent/futures/thread.py:59)
+        Arguments:
+            self: <_WorkItem at 0x7f4481d82e40>
+    _worker (concurrent/futures/thread.py:93)
+        Arguments:
+            executor_reference: <weakref.ReferenceType at 0x7f4481dc2610>
+            work_queue: <_queue.SimpleQueue at 0x7f4481e025c0>
+            initializer: None
+            initargs: ()
+        Locals:
+            work_item: <_WorkItem at 0x7f4481d82e40>
+    Thread.run (threading.py:994)
+        Arguments:
+            self: <Thread at 0x7f4481dec050>
+    Thread._bootstrap_inner (threading.py:1043)
+        Arguments:
+            self: <Thread at 0x7f4481dec050>
+    Thread._bootstrap (threading.py:1014)
+        Arguments:
+            self: <Thread at 0x7f4481dec050>
+Thread 1623599 (idle): "ThreadPoolExecutor-0_3"
+    _PollLikeSelector.select (selectors.py:398)
+        Arguments:
+            self: <PollSelector at 0x7f4481e02bd0>
+            timeout: 872596
+        Locals:
+            ready: []
+    Popen._communicate (subprocess.py:2128)
+        Arguments:
+            self: <Popen at 0x7f4481d4e970>
+            input: None
+            endtime: 882194.556126156
+            orig_timeout: 900
+        Locals:
+            stdout: [<bytes at 0x7f4468037a20>, <bytes at 0x7f44680028e0>, <bytes at 0x7f4468002930>, <bytes at 0x7f4468002980>, ...]
+            stderr: []
+            selector: <PollSelector at 0x7f4481e02bd0>
+            timeout: 872.5950345409801
+            ready: [((<_io.TextIOWrapper at 0x7f4481d4ef80>, 5, 1, None), 1)]
+            key: (<_io.TextIOWrapper at 0x7f4481d4ef80>, 5, 1, None)
+            events: 1
+            data: <bytes at 0x7f446802f930>
+    Popen.communicate (subprocess.py:1222)
+        Arguments:
+            self: <Popen at 0x7f4481d4e970>
+            input: None
+            timeout: 900
+        Locals:
+            endtime: 882194.556126156
+    run (subprocess.py:556)
+        Locals:
+            input: None
+            capture_output: True
+            timeout: 900
+            check: False
+            popenargs: (["/usr/bin/ngspice", "-b", "/tmp/opencode/async_char_pex/ss/removal-SN-1.0_0.2-+2.5000.spice"])
+            kwargs: {"text": True, "env": {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}, ...}
+            process: <Popen at 0x7f4481d4e970>
+    run_deck (char_async_arcs.py:269)
+        Arguments:
+            text: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            path: <PosixPath at 0x7f4481d82b90>
+            workdir: <PosixPath at 0x7f4481d82d50>
+            need: ("q_end", "q_mid")
+            timeout: 900
+        Locals:
+            env: {"HOME": "/tmp/opencode/async_char_pex/ss/home", "PATH": "/usr/bin:/bin"}
+            t0: 1796490882.49271
+    measure_removal_point.<locals>.ok (char_async_arcs.py:376)
+        Arguments:
+            delta_r: 2.5
+        Locals:
+            deck: "* gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 async-arc characterization, corner ss (ss_125C_3v00)\n.include /home/yanlu/.ciel/ciel/g..."
+            pass_hi: True
+    measure_removal_point (char_async_arcs.py:395)
+        Arguments:
+            corner: <cell at 0x7f4482641e70>
+            workdir: <cell at 0x7f4481dd60b0>
+            pin: <cell at 0x7f4481dd5fc0>
+            s_a: <cell at 0x7f4481dd5450>
+            s_k: <cell at 0x7f4481dd5480>
+            tag: <cell at 0x7f4481dd5ff0>
+        Locals:
+            ok: <function at 0x7f4481dc6340>
+            lo: -1
+            hi: 6
+            it: 1
+            mid: 2.5
+    phase_characterize.<locals>.do (char_async_arcs.py:732)
+        Arguments:
+            t: ("removal", "ss", "SN", 0.2, 1, "1.0_0.2")
+        Locals:
+            kind: "removal"
+            corner: "ss"
+            pin: "SN"
+            s_a: 0.2
+            s_k: 1
+            key: "1.0_0.2"
+            cwork: <PosixPath at 0x7f4481d82d50>
+            tag: "removal-SN-1.0_0.2"
+    _WorkItem.run (concurrent/futures/thread.py:59)
+        Arguments:
+            self: <_WorkItem at 0x7f4481d82eb0>
+    _worker (concurrent/futures/thread.py:93)
+        Arguments:
+            executor_reference: <weakref.ReferenceType at 0x7f4481dc2c50>
+            work_queue: <_queue.SimpleQueue at 0x7f4481e025c0>
+            initializer: None
+            initargs: ()
+        Locals:
+            work_item: <_WorkItem at 0x7f4481d82eb0>
+    Thread.run (threading.py:994)
+        Arguments:
+            self: <Thread at 0x7f4481fd3a80>
+    Thread._bootstrap_inner (threading.py:1043)
+        Arguments:
+            self: <Thread at 0x7f4481fd3a80>
+    Thread._bootstrap (threading.py:1014)
+        Arguments:
+            self: <Thread at 0x7f4481fd3a80>

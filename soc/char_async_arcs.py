@@ -284,6 +284,20 @@ def run_deck(text, path, workdir, need=(), timeout=900):
     if any(res[k] is None for k in need):
         (path.parent / (path.name + '.failed')).write_text(out[-8000:])
         res['error'] = f'missing meas from {{{",".join(need)}}}'
+    # Observability (2026-12-06): one atomic CSV line per probe, so a silent
+    # consumer is diagnosable from the filesystem alone. ngspice stdout is
+    # otherwise captured in-memory only and lost if the driver wedges.
+    try:
+        row = (f'{path.name},{res["wall"]:.1f},{p.returncode},{res["td"]},'
+               f'{res["q_mid"]},{res["q_end"]},{res.get("error") or ""}\n')
+        fd = os.open(str(workdir / 'measlog.csv'),
+                     os.O_WRONLY | os.O_CREAT | os.O_APPEND)
+        try:
+            os.write(fd, row.encode())
+        finally:
+            os.close(fd)
+    except Exception:
+        pass
     return res
 
 
@@ -740,26 +754,36 @@ def phase_characterize(args, workdir):
     done_ct = {'i': 0}
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
         for fut in iter_completed([ex.submit(do, t) for t in tasks]):
-            t, v, trace = fut.result()
-            kind, corner, pin, s_a, s_k, key = t
-            results = load_results(workdir, corner)
-            if kind == 'mpw':
-                results['traces'][f'mpw-{pin}-{key}'] = trace
-                sweep = results['arcs'][pin].get('mpw_sweep') or {}
-                sweep[key] = v
-                results['arcs'][pin]['mpw_sweep'] = sweep
-                vals = [sweep[f'{s}'] for s in ASYNC_SLEWS]
-                if all(x is not None for x in vals):
-                    results['arcs'][pin]['min_pulse_width'] = max(vals)
-            else:
-                results['arcs'][pin][kind][key] = v
-                results['traces'][f'{kind}-{pin}-{key}'] = trace[-12:]
-            save_results(workdir, corner, results)
-            done_ct['i'] += 1
-            status = 'ERROR' if v is None else f'{v:.6f}' \
-                if isinstance(v, float) else v
-            print(f'[{done_ct["i"]}/{n_total}] {kind} {corner} {pin} '
-                  f'{key} -> {status}', flush=True)
+            # Hardening (2026-12-06): any writeback failure must print loudly
+            # and CONTINUE consuming. The pre-fix shape let one KeyError kill
+            # the consumer at iteration zero while workers ground through the
+            # whole queue unconsumed (py-spy evidence: done_ct={'i': 0}, main
+            # thread parked in Executor.__exit__ shutdown/join).
+            try:
+                t, v, trace = fut.result()
+                kind, corner, pin, s_a, s_k, key = t
+                results = load_results(workdir, corner)
+                if kind == 'mpw':
+                    results['traces'][f'mpw-{pin}-{key}'] = trace
+                    sweep = results['arcs'][pin].get('mpw_sweep') or {}
+                    sweep[key] = v
+                    results['arcs'][pin]['mpw_sweep'] = sweep
+                    vals = [sweep.get(f'{s}') for s in ASYNC_SLEWS]
+                    if all(x is not None for x in vals):
+                        results['arcs'][pin]['min_pulse_width'] = max(vals)
+                else:
+                    results['arcs'][pin][kind][key] = v
+                    results['traces'][f'{kind}-{pin}-{key}'] = trace[-12:]
+                save_results(workdir, corner, results)
+                done_ct['i'] += 1
+                status = 'ERROR' if v is None else f'{v:.6f}' \
+                    if isinstance(v, float) else v
+                print(f'[{done_ct["i"]}/{n_total}] {kind} {corner} {pin} '
+                      f'{key} -> {status}', flush=True)
+            except Exception:
+                import traceback
+                print('WRITEBACK-ERROR (grid continues):\n'
+                      + traceback.format_exc(), flush=True)
     for corner in args.corner:
         r = load_results(workdir, corner)
         for pin in ('RN', 'SN'):
