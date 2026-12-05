@@ -345,12 +345,24 @@ def measure_recovery_point(corner, workdir, pin, s_a, s_k, tag):
     lo, hi = -1.2, 3.0
     if ok(lo):
         return lo, trace + [dict(note='lower bound passes')]
-    while hi - lo > BISECT_TOL:
+    # Noise-capped bisection: near the metastable boundary the pass/fail
+    # response is not monotone (solid() flaps within a ~2-5 ps band), which
+    # breaks strict bracketing and can livelock (observed 2026-12-05 on
+    # recovery-SN: infinite refinement below BISECT_TOL). Cap iterations;
+    # on exhaustion report hi + 10 ps, the conservative direction for a
+    # recovery constraint (larger required separation).
+    it = 0
+    while hi - lo > BISECT_TOL and it < 20:
+        it += 1
         mid = (lo + hi) / 2
         if ok(mid):
             hi = mid
         else:
             lo = mid
+    if hi - lo > BISECT_TOL:
+        trace.append(dict(note=f'noiseband non-convergence after {it} iters; '
+                               f'reporting hi+0.010 conservative'))
+        hi = hi + 0.010
     return hi, trace + [dict(d_ref=d_ref)]
 
 
@@ -376,12 +388,18 @@ def measure_removal_point(corner, workdir, pin, s_a, s_k, tag):
         return lo, trace + [dict(note='lower bound passes')]
     if not ok(hi):
         return None, trace + [dict(note='upper bound fails')]
-    while hi - lo > BISECT_TOL:
+    it = 0
+    while hi - lo > BISECT_TOL and it < 20:
+        it += 1
         mid = (lo + hi) / 2
         if ok(mid):
             hi = mid
         else:
             lo = mid
+    if hi - lo > BISECT_TOL:
+        trace.append(dict(note=f'noiseband non-convergence after {it} iters; '
+                               f'reporting hi+0.010 conservative'))
+        hi = hi + 0.010
     return hi, trace
 
 
@@ -407,12 +425,18 @@ def measure_mpw_point(corner, workdir, pin, s_a, tag):
     lo, hi = 0.02, 4.0
     if ok(lo):
         return lo, trace + [dict(note='lower bound passes')]
-    while hi - lo > BISECT_TOL:
+    it = 0
+    while hi - lo > BISECT_TOL and it < 20:
+        it += 1
         mid = (lo + hi) / 2
         if ok(mid):
             hi = mid
         else:
             lo = mid
+    if hi - lo > BISECT_TOL:
+        trace.append(dict(note=f'noiseband non-convergence after {it} iters; '
+                               f'reporting hi+0.010 conservative'))
+        hi = hi + 0.010
     return hi, trace + [dict(d_ref=d_ref)]
 
 
