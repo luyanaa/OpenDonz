@@ -50,8 +50,10 @@ excluded for synthesis. This is a measurement concession, not functional proof.
 
 Source manifests hash every elaboration file and the reused P0 TT 3.3V Liberty.
 OpenTitan/lowRISC are Apache-2.0 (retain file-specific notices); the debug module
-retains PULP Solderpad 0.51 notices. SRAM LEF source:
-https://github.com/RTimothyEdwards/gf180mcu_ocd_ip_sram/tree/d41c7447d34d0c298158094378c8268560941724
+retains PULP Solderpad 0.51 notices. SRAM LEF source (re-pinned 2026-12-05 from
+d41c7447 for the SS corner Liberty; all previously pinned views verified
+byte-identical at the new rev):
+https://github.com/RTimothyEdwards/gf180mcu_ocd_ip_sram/tree/efdbf734d806c2ac3b858d281a5b832625a8e928
 Only geometric evidence is included; no macro timing/GDS integration or fabrication
 license qualification is implied. Per-file notices remain in the retrieved LEF.
 

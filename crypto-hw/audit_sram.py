@@ -2,7 +2,7 @@
 """Fetch pinned alternative macro views and record capacity/area lower bounds."""
 import hashlib,json,pathlib,re,subprocess
 R=pathlib.Path(__file__).resolve().parent;D=R/'evidence/sram-alternatives';D.mkdir(parents=True,exist_ok=True)
-REV='d41c7447d34d0c298158094378c8268560941724';rows=[]
+REV='efdbf734d806c2ac3b858d281a5b832625a8e928';rows=[]
 for depth in [512]:
  cell=f'gf180mcu_ocd_ip_sram__sram{depth}x8m8wm1';views=[]
  for ext in ['.v','.blackbox.v','.lef','__tt_025C_3v30.lib']:

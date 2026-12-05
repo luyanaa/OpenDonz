@@ -13,7 +13,7 @@
   },
   {
     "path": "crypto-hw/audit_sram.py",
-    "sha256": "0847d39c330421cd2c419511939724e128d117eea6bb583004090ac399acec98"
+    "sha256": "125375611a6d933cb23a70ad0c57ed998e5094939bbca8887de3a1759a9fbbac"
   },
   {
     "path": "crypto-hw/boundaries.py",
@@ -336,12 +336,16 @@
     "sha256": "9b3f0403197df34186eddab06c0f887cbc83f8732a806fb5f0c4ac6403dab4cb"
   },
   {
+    "path": "crypto-hw/evidence/sram/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib",
+    "sha256": "39f18bbc87f489d94d9a017bb00f643719a36f39a751bd6464985ce750a021cc"
+  },
+  {
     "path": "crypto-hw/evidence/sram/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib",
     "sha256": "c2f7e0957e3e7f08845df9b511aa2c64236f2d4b34cf763ef0be59618c047d2e"
   },
   {
     "path": "crypto-hw/evidence/sram/manifest.json",
-    "sha256": "b648d1c4cf8a7ca65db5dbb6afbf6a24704dafdabbae259c7677f9bd959a572b"
+    "sha256": "a103fb393fb8001a3aabc3bb14a36c0101b984b68c7e1e117d76debf989c1e54"
   },
   {
     "path": "crypto-hw/evidence/sram-alternatives/gf180mcu_ocd_ip_sram__sram512x8m8wm1.blackbox.v",
@@ -361,7 +365,7 @@
   },
   {
     "path": "crypto-hw/evidence/sram-alternatives/manifest.json",
-    "sha256": "d1887b7709ef3ddff350125704a098ff0623aa9ae530d0f6297249685dfc4266"
+    "sha256": "101f7882a79bf22a54ccee42a585c5079683328bb348ab2f39c56bf64a7eff37"
   },
   {
     "path": "crypto-hw/evidence/upstream-software-sha256.json",
@@ -373,7 +377,7 @@
   },
   {
     "path": "crypto-hw/fetch_sram.py",
-    "sha256": "2ea3553bb6e7125827adab91f56847b6d88643768c75053c18b63e164b0a8095"
+    "sha256": "3f0f4d1b94af780cb1dbdf130ef37fd88a183417e43173db33b7c2a099857d40"
   },
   {
     "path": "crypto-hw/full_p256.py",

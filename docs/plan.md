@@ -877,13 +877,15 @@ buffered 41,627.58 µm²（+4.5% vs 7t 39,853.86）。复位树 246×`dfsrtp_2`
 保持 fd 驱动语义（`buffer-reset-as-sc-mcu7t3v3.py`，AV `buff_2` 为最小驱动、
 与 fd `buf_1` 同面积）。
 
-### 17.5 SRAM 无需重做
+### 17.5 SRAM 无需重做（re-pin 已完成）
 
-现行 SRAM `gf180mcu_ocd_ip_sram__sram1024x8m8wm1`（155,413.55 µm²，pinned
-d41c7447）本就是 3.3V 器件宏，无「重做 3.3V SRAM」需求。上游
-`/grid/gf180mcu/gf180mcu_ocd_ip_sram/`（efdbf73）的 TT 表征与 pinned
-d41c7447 逐字节同源，且带 `ss_125C_3v00.lib`——建议 re-pin 到 efdbf73 以
-补齐 SRAM SS 角 Liberty（独立小改动，不阻塞本战役结论）。
+现行 SRAM `gf180mcu_ocd_ip_sram__sram1024x8m8wm1`（155,413.55 µm²，原 pinned
+d41c7447）本就是 3.3V 器件宏，无「重做 3.3V SRAM」需求。已 re-pin 到上游
+`efdbf734d806c2ac3b858d281a5b832625a8e928`（2026-12-05）：全部原 pinned 视图
+（v/blackbox.v/LEF/TT Liberty/LICENSE/README/specs）在新 rev 逐字节同源验证，
+新增 `ss_125C_3v00.lib` 进 `crypto-hw/evidence/sram/`（OpenSTA 双角解析通过），
+`fetch_sram.py`/`audit_sram.py`/`soc/report.py`/三份 `capacity.json` 的
+source_commit 同步更新——SRAM SS 角 STA 从此可用。
 
 ### 17.6 风险与缺口（采纳前置清单）
 
