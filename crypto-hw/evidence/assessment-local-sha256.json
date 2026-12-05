@@ -5,7 +5,7 @@
   },
   {
     "path": "crypto-hw/README.md",
-    "sha256": "4da78d4524a93495b8bcc1664ad8d5869a20c6dec5c92aa937e19f66469ed2db"
+    "sha256": "92eb8ea4bc9233a4500321187746f5d1af5a4efbc2f6161f8e45fc4ab204668c"
   },
   {
     "path": "crypto-hw/assess.py",
@@ -110,6 +110,50 @@
   {
     "path": "crypto-hw/evidence/results/hmac-9t5v0-timing.log",
     "sha256": "181cf63c8b827a1c51caaf22c02f45ae9565aa2a3e79d17b972eee61ab238e87"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-ss-inputs-sha256.txt",
+    "sha256": "9f1ad30e89ef78724ae481fa159a806ce26edac0aa98921684e4c63930304c58"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-ss-openroad.log",
+    "sha256": "50e7a59b26f2ae79a4be3f094e4d33b17fc4f7b10eaa4f8f6dfff0f149e4dab3"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-ss-slack.log",
+    "sha256": "ac4b6a7a071bc6fde294d3993b6157f1c581d2e6a8701a7b0d61c411359f991b"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-ss-violations.rpt",
+    "sha256": "c8ad7d6dc31c7edee288418692121d01181c2d0026594e280b6abc5841d2c31e"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-ss.tcl",
+    "sha256": "7812a4e026bf21d59a8b24678a075c35b0497fb586a1953431fb19768a8a8da5"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-tt-inputs-sha256.txt",
+    "sha256": "522956362e3ed1a2ba3662717ee8b14afb4b5a65d926a9fc21fdafb57d57c1e6"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-tt-openroad.log",
+    "sha256": "03096c2bc69e39e0e22849fc1909004a5bd7e765ca8d0753d581a66013400354"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-tt-slack.log",
+    "sha256": "f37a0c870c338771fe49d7b8238ad3ab171a92dc0bf769492a25e501d2b5ca27"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-tt-violations.rpt",
+    "sha256": "ad5aac1d801ef764d5160994557f5fdb2f53023b200724fff62d8bce53db18dd"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-repair-tt.tcl",
+    "sha256": "4582fd8322060332ce4c5fd05f5c39363a7666491b4e63942ada00d2d5d55e70"
+  },
+  {
+    "path": "crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-timing.log",
+    "sha256": "a3aef27658a939b66a1c7e30ffd9b03ab91faf36a20fc91f000f1f741bf719af"
   },
   {
     "path": "crypto-hw/evidence/results/hmac-dcon-abc.script",

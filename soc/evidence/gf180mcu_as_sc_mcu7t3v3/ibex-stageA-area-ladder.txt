@@ -1,0 +1,8 @@
+Ibex mapping area ladder: structuralized SS 125C 3.00V netlists (ibex-ss_125C_3v00-sta.v),
+the exact stage-A gate-level STA inputs. yosys read_liberty -lib + stat -liberty; 2026-12-05.
+gf180mcu_fd_sc_mcu7t5v0:
+     Chip area for module '\ibex_top': 393188.857600
+gf180mcu_fd_sc_mcu9t5v0:
+     Chip area for module '\ibex_top': 494509.881600
+gf180mcu_as_sc_mcu7t3v3:
+     Chip area for module '\ibex_top': 476029.120000

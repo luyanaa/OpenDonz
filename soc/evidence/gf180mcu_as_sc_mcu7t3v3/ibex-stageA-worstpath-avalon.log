@@ -1,0 +1,82 @@
+Startpoint: _52393_ (rising edge-triggered flip-flop clocked by ibex24)
+Endpoint: _52357_ (rising edge-triggered flip-flop clocked by ibex24)
+Path Group: ibex24
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock ibex24 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _52393_/CLK (gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2)
+  16.3441   16.3441 ^ _52393_/Q (gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2)
+   6.7469   23.0910 v _35309_/Y (gf180mcu_as_sc_mcu7t3v3__inv_2)
+   0.9714   24.0624 ^ _35329_/Y (gf180mcu_as_sc_mcu7t3v3__nand2_2)
+   0.2073   24.2697 v _35576_/Y (gf180mcu_as_sc_mcu7t3v3__inv_2)
+   0.4108   24.6805 v _36537_/Y (gf180mcu_as_sc_mcu7t3v3__ao31_4)
+   0.1967   24.8772 ^ _36538_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1148   24.9921 v _36539_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21_2)
+   0.3075   25.2995 ^ _36560_/Y (gf180mcu_as_sc_mcu7t3v3__aoi31_2)
+   0.1014   25.4009 v _36570_/Y (gf180mcu_as_sc_mcu7t3v3__nor2_2)
+   0.3732   25.7742 ^ _36575_/Y (gf180mcu_as_sc_mcu7t3v3__aoi31_2)
+   0.1620   25.9361 v _36576_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21_2)
+   0.1649   26.1010 ^ _36808_/Y (gf180mcu_as_sc_mcu7t3v3__nand3_2)
+   0.1488   26.2499 v _36809_/Y (gf180mcu_as_sc_mcu7t3v3__nand2_2)
+   0.3345   26.5843 ^ _36810_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1635   26.7478 v _36811_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.2971   27.0449 ^ _36813_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1627   27.2075 v _36814_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.2968   27.5043 ^ _36815_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1626   27.6670 v _36818_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.2840   27.9509 ^ _36819_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1505   28.1015 v _36820_/Y (gf180mcu_as_sc_mcu7t3v3__nand3b_2)
+   0.2533   28.3548 ^ _36822_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1215   28.4763 v _36823_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2510   28.7273 ^ _36824_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1215   28.8488 v _36938_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2632   29.1120 ^ _37041_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1230   29.2350 v _37252_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2770   29.5120 ^ _37253_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1247   29.6367 v _37369_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2632   29.8999 ^ _37466_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1121   30.0120 v _37579_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2656   30.2776 ^ _37686_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1235   30.4011 v _37798_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2510   30.6521 ^ _37900_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1215   30.7736 v _38015_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.3058   31.0794 ^ _38118_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1563   31.2357 v _38224_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.2533   31.4890 ^ _38332_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1214   31.6104 v _38442_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.3211   31.9315 ^ _38545_/Y (gf180mcu_as_sc_mcu7t3v3__aoi21b_2)
+   0.1583   32.0898 v _38679_/Y (gf180mcu_as_sc_mcu7t3v3__oai22_2)
+   0.1543   32.2441 ^ _38782_/Y (gf180mcu_as_sc_mcu7t3v3__nand3b_2)
+   1.0752   33.3193 ^ _38784_/Y (gf180mcu_as_sc_mcu7t3v3__nor2b_2)
+   0.1070   33.4263 v _39282_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.1283   33.5546 ^ _39283_/Y (gf180mcu_as_sc_mcu7t3v3__nand4_2)
+   0.2237   33.7783 v _39284_/Y (gf180mcu_as_sc_mcu7t3v3__nand4_2)
+   0.1643   33.9426 ^ _39307_/Y (gf180mcu_as_sc_mcu7t3v3__nand4_2)
+   0.0651   34.0077 v _39319_/Y (gf180mcu_as_sc_mcu7t3v3__nor3b_2)
+   0.2778   34.2855 ^ _39320_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.2835   34.5690 v _39329_/Y (gf180mcu_as_sc_mcu7t3v3__nand4_2)
+   0.1783   34.7473 ^ _39330_/Y (gf180mcu_as_sc_mcu7t3v3__inv_2)
+   0.1119   34.8592 v _49283_/Y (gf180mcu_as_sc_mcu7t3v3__nand2_2)
+   5.4165   40.2757 ^ _49893_/Y (gf180mcu_as_sc_mcu7t3v3__nor2_2)
+   0.5128   40.7885 v _50031_/Y (gf180mcu_as_sc_mcu7t3v3__nand4_2)
+   0.1245   40.9130 ^ _50032_/Y (gf180mcu_as_sc_mcu7t3v3__oai21_2)
+   0.0000   40.9130 ^ _52357_/D (gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2)
+            40.9130   data arrival time
+
+  41.6667   41.6667   clock ibex24 (rise edge)
+   0.0000   41.6667   clock network delay (ideal)
+  -0.5000   41.1667   clock uncertainty
+   0.0000   41.1667   clock reconvergence pessimism
+            41.1667 ^ _52357_/CLK (gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2)
+  -0.2597   40.9069   library setup time
+            40.9069   data required time
+-------------------------------------------------------------
+            40.9069   data required time
+           -40.9130   data arrival time
+-------------------------------------------------------------
+            -0.0061   slack (VIOLATED)
+
+

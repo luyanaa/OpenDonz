@@ -1,0 +1,40 @@
+Ibex pre-layout placement-parasitics STA snapshot (24 MHz contract; not signoff)
+scl: gf180mcu_as_sc_mcu7t3v3
+corner: ss_125C_3v00
+run: avalon-stageB/sta-ibex-gf180mcu_as_sc_mcu7t3v3-ss_125C_3v00 (archived in soc/reports/avalon-campaign-20261205/, git-ignored)
+openroad: /nix/store/6qbn5zjnnnyna6md4rsmiqw4y26y8556-openroad-26Q3/bin/openroad
+flow: shared soc/sta/ibex_openroad.tcl (unmodified; 1200x1200 die, density 0.70), netlist = structuralized stage-A -sta.v
+checker exit: 0 (0=TIMING PASS, 1=TIMING FAIL)
+
+# slack metrics
+worst slack max 16.2377
+worst slack min 0.4650
+tns max 0.0000
+IBEX_SETUP_SLACK 16.23770319718705
+IBEX_MIN_SLACK 0.4650112093670852
+
+# log tail
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     18017
+    final |     +7.0% |      13 |    2480 |           405 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 272 slew violations.
+[INFO RSZ-0035] Found 382 fanout violations.
+[INFO RSZ-0039] Resized 13 instances.
+[INFO RSZ-0038] Inserted 2480 buffers in 405 nets.
+[INFO RSZ-0504] Runtime: 4.42s
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 1.70s
+Reports written: /tmp/opencode/avalon-stageB/sta-ibex-gf180mcu_as_sc_mcu7t3v3-ss_125C_3v00
+
+# input sha256
+9378f3b481e22574a82672becde9d618eabffbd81e499687dafb79746dcafdab  soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-sta.v
+cd8b1010ba485e650aa49da975bd91ebf4e125da7d27b65d879ada29319f57a6  /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib
+486b283f6c5086104e3fb322658ae0a855cf05d3b314830545c90eec8d7c78da  soc/sta/ibex.sdc
+eb9250cf56230514bc47c55e42a429c2a2e76b046fb3b4d7f2a176023f179a67  soc/sta/ibex_openroad.tcl
+865506ee0923402d564db048dfc31ed8fbe69c352d33cf80760f18dfb34fe7b5  soc/sta/check-results.py
+9fc0ef6c6af62fa4edf99e9e6f0ebb8095cb6cceb07838266c50c68f679edc13  soc/build/gf180mcu_as_sc_mcu7t3v3/latch_map-avalon.v
+a9e401acb225c5f0276529071ea5bd282d48139f5d959df50edbb029709e76d2  /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/techlef/gf180mcu_as_sc_mcu7t3v3__nom.tlef
+839d91110f8016937d3f7a4be9f2fea4257e4d5e59c7faa7996818563a10c720  /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lef/gf180mcu_as_sc_mcu7t3v3.lef

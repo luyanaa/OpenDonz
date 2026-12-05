@@ -1,0 +1,3 @@
+REGD 1952
+Warning: ep-gf180mcu_fd_sc_mcu9t5v0.tcl line 1, find_timing_paths -endpoint_count is deprecated. Use -endpoint_path_count instead.
+EPCOVER 3889

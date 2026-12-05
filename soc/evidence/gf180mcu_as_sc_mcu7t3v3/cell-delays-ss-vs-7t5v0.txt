@@ -1,0 +1,42 @@
+Cell-level SS 125C 3.00V delay comparison: gf180mcu_fd_sc_mcu7t5v0
+(5V devices at the 3.3V corner) vs gf180mcu_as_sc_mcu7t3v3 (native 3.3V).
+
+Method (spot check, not a characterization):
+- ss_125C_3v00 Liberty of both libraries; both time_unit 1ns,
+  capacitive_load_unit(1.0, pf).
+- For each cell pair: the cell's output pin is auto-detected (the non-power
+  direction:output pin; fd names it Z, AV names it Y). The arc is the output
+  pin's first timing() group that carries cell_rise/cell_fall tables (its
+  related_pin is printed per row: fd I, AV A; for flops CLK->Q on both).
+- Tables are 2-D (index_1 = input transition, index_2 = output load).
+- Input slew: each library's own first (fastest) index_1 row.
+- Output load: L_lo = the higher of the two grids' first load points (the AV
+  grid starts higher, so AV is clamped there and its advantage understated);
+  L_hi = min(0.15 pF, both grids' last points). Linear interpolation.
+- Delay = max(rise, fall). Ratio AV/fd. Areas from Liberty 'area' (um2).
+- Pairs matched by drive class: AV suffix _2 is the minimum drive
+  (area-identical to fd buf_1/inv_1), so AV _2 pairs with fd _1. The flop
+  pairs mirror the ibex mapping census: fd 273 dffq_1 <-> av 273 dyn_dfxtp_2;
+  fd 1668 dffrnq_1 + 10 dffsnq_1 <-> av 1678 dfsrtp_2.
+
+pair                                                  fd_area  av_area  a_rat |   L_lo   fd_ns   av_ns  d_rat |   L_hi   fd_ns   av_ns  d_rat
+---------------------------------------------------------------------------------------------------------------------------------------------
+plain-dff (ibex pair 273<->273) dffq_1->dyn_dfxtp_2 CLK->Q/CLK->Q    63.66    43.90   0.69 | 0.0100   2.252   0.323   0.14 | 0.1500   5.723   0.344   0.06
+plain-dff vs av dfxtp_2 dffq_1->dfxtp_2 CLK->Q/CLK->Q    63.66    59.27   0.93 | 0.0100   2.252   0.487   0.22 | 0.1500   5.723   0.508   0.09
+async-dff (1668+10<->1678) dffrnq_1->dfsrtp_2 CLK->Q/CLK->Q    74.64    81.22   1.09 | 0.0100   2.716   0.565   0.21 | 0.1500   6.241   0.586   0.09
+buffer buf_1->buff_2 I->Z/A->Y                          13.17    13.17   1.00 | 0.0100   0.715   0.127   0.18 | 0.1500   4.116   0.153   0.04
+inverter inv_1->inv_2 I->ZN/A->Y                         8.78     8.78   1.00 | 0.0100   0.364   0.033   0.09 | 0.1500   3.830   0.058   0.02
+nand2 nand2_1->nand2_2 A1->ZN/A->Y                      10.98    15.37   1.40 | 0.0100   0.413   0.062   0.15 | 0.1500   4.173   0.089   0.02
+xor2 xor2_1->xor2_2 A1->Z/A->Y                          26.34    30.73   1.17 | 0.0100   0.782   0.228   0.29 | 0.1500   7.743   0.248   0.03
+
+Drive ladders, Liberty area um2 (suffix = multiples of each lib's min drive):
+  fd buf: buf_1=13.17  buf_2=17.56  buf_4=30.73  buf_8=57.08
+  av buf: buff_2=13.17  buff_4=19.76  buff_8=39.51  buff_16=65.86
+  fd inv: inv_1=8.78  inv_2=13.17  inv_4=21.95  inv_8=39.51
+  av inv: inv_2=8.78  inv_4=15.37  inv_8=28.54  inv_16=NA
+
+Caveats: single-slew (each lib's fastest index_1 row) and two-load spot
+values, not a sweep; AV load grids start higher so L_lo clamps AV;
+delay = max(rise, fall); ns/pF/um2. Libraries:
+fd: /home/yanlu/.ciel/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib
+av: /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib

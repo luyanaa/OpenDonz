@@ -1,0 +1,9 @@
+read_liberty -lib /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib
+read_verilog soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v
+hierarchy -check -top ibex_top
+proc
+simplemap
+techmap -map soc/build/gf180mcu_as_sc_mcu7t3v3/latch_map-avalon.v
+opt_clean
+write_verilog -noattr soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-sta.v
+stat -liberty /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib

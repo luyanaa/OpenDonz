@@ -173,13 +173,22 @@ usbdev 包缓冲缩到 1 KB 要改 `SramDepth`，源码注释说寄存器定义�
   板上用 LDO 从 VBUS 降到 3.3V。
 - 标准单元用 mcu7t5v0 的 3.3V 角（PDK 里有 tt_025C_3v30 和 ss_125C_3v00）。这个角比 5V 慢。
   **P0 要确认 usbdev 的 48 MHz 逻辑在 ss_125C_3v00 下能否收敛。** 收不住就换 9t 库，或者缩小跑 48 MHz 的那部分逻辑。
-  as_sc_mcu7t3v3 更快，但只经过仿真，不建议用于流片。
+  as_sc_mcu7t3v3（第三方 3.3V 原生 7T 库）更快；曾因「只经过仿真」不作流片推荐，
+  2026-10-28 完成审计修复后于 2026-12-05 实测三个 SS 合同全过（见下条与 §17）。
 - 2026-12-04 补充（9t5v0 对比实测，数据见 §16）：**换 9t 库救不了 SS 角的 24 MHz CPU 域。**
   PE 48 MHz 双库双角都过（7t SS +1.69 ns / 9t SS +4.48 ns）；Ibex 24 MHz 在两库 SS
   pre-layout 都收不住（7t −51.7 ns ≈10.7 MHz；9t 利用率匹配后 −37.9 ns ≈12.6 MHz），
   9t 另付 +25% 面积（light-SoC 溢出 0.5×1 slot 至 101.2%）与 +42% 功耗。
   **默认维持 7t5v0**；CPU 域按 SS ~10–12 MHz 重定标或走架构缓解（多周期/改流水）；
   仅在需要更大 PE SS 裕量时评估仅 48 MHz PE 域混用 9t。
+- 2026-12-05 补充（as_sc_mcu7t3v3 原生 3.3V 库实测，数据见 §17）：**三个 SS 合同全过。**
+  根因：7t5v0/9t5v0 都是 5V 器件，3.00V SS 角对其是 −40% 欠压、驱动塌方；
+  3.3V 原生器件同角接近额定（−9%），异步 DFF CLK→Q 只有 fd 的 0.06–0.21×。
+  Ibex 24 MHz SS 布局寄生后 +16.24 ns（≈39.3 MHz；7t −51.7）；HMAC 24 MHz
+  SS +13.87 ns（≈36.0 MHz；9t −56.96）；PE 48 MHz SS +11.75 ns（7t +1.69
+  的 6.9×）。面积比 7t +21.1%（−3.7% vs 9t）。SRAM 无需重做（OCD SRAM
+  本就是 3.3V 器件）。采纳前置：补 recovery/removal/min_pulse_width 表征、
+  功耗标定与物理视图（§17.6 风险清单）。
 
 ### 4.2 USB FS 物理层（最大的单点风险）
 
@@ -697,7 +706,8 @@ missing/tool/coverage failure exit 2. No commit or deployment was made.
   即 TT 3.3V 下约 **23.5 MHz**，距 24 MHz 合同差约 2%；剩余关键路径为
   真实 SHA-256 轮逻辑。SS 角复测已完成（§16.2）：9t5v0 SS −56.96 ns
   （~10.1 MHz），9t 在 TT 与原始映射上均快于 7t，7t SS 被 dominate——
-  24 MHz 密码域在两个 GF180 库的 SS 角都收不住。
+  24 MHz 密码域在两个 GF180 库的 SS 角都收不住（该结论限定 5V 器件的两个
+  fd 库；3.3V 原生的 as_sc_mcu7t3v3 于 §17 收住）。
 - **首版功耗（TT 3.3V，默认翻转率 0.1，`soc/power.py`）。** light-SoC
   数字核（boundary 21.68 + bridge 14.41 + mailbox 含双 ROM 40.63 mW）
   24 MHz 合计约 **77 mW**、48 MHz 约 153 mW（不含 MMIO 胶连、pad/PHY、
@@ -756,7 +766,8 @@ hold 全满足（+0.34～+0.57 ns）。**公平对比下 9t 比 7t 快约 18%，
 HMAC（9t 用 die 1700 对齐 7t 布局密度）：TT 9t −0.50 ns（≈23.7 MHz）vs 7t
 −0.84（≈23.5）；SS 9t **−56.96 ns（≈10.1 MHz）**，且 9t 在原始映射与 TT 上
 均快于 7t（7t SS 被 dominate）——**24 MHz 密码域在两个库的 SS 角都收不住**，
-需重定标或架构缓解（如多周期 SHA 轮），换库不是解。
+需重定标或架构缓解（如多周期 SHA 轮），换库不是解（在两个 5V fd 库之间成立；
+3.3V 原生第三库见 §17）。
 
 PE 48 MHz 严格预算 gate（`p0/run-usb-sta.sh`）：9t TT **+9.84** / SS
 **+4.48 ns**（7t +7.29 / +1.69），双库双角全过，9t 把 PE 的 SS 裕量放大 2.6×。
@@ -776,6 +787,9 @@ PE 48 MHz 严格预算 gate（`p0/run-usb-sta.sh`）：9t TT **+9.84** / SS
 
 ### 16.4 结论（§4.1 决策依据）
 
+（2026-12-05 注：第 1、2 条的「换 SCL 不是解」限定于两个 5V 器件的 fd 库；
+3.3V 原生的 as_sc_mcu7t3v3 三个 SS 合同全过，取代本节默认，见 §17。）
+
 1. **默认维持 7t5v0。** 公平对比下 9t 的 SS 频率增益只有 ~18%（10.7→12.6 MHz），
    收不住 24 MHz，却付出 +25% 面积、+42% 功耗，并使 light-SoC 溢出 0.5×1 slot。
 2. CPU/密码域的 SS 时钟按 ~10–12 MHz 重定标（两个库一致），或走架构缓解
@@ -787,3 +801,115 @@ PE 48 MHz 严格预算 gate（`p0/run-usb-sta.sh`）：9t TT **+9.84** / SS
 证据：`soc/evidence/gf180mcu_fd_sc_mcu9t5v0/`（映射摘要、`capacity.json`、
 `ibex-sta-*` 含分解、`power-*`）、`crypto-hw/evidence/results/hmac-9t5v0-*`、
 `p0/evidence/sta-9t5v0-20261204T145634Z.txt`。
+
+## 17. as_sc_mcu7t3v3 原生 3.3V 库：三个 SS 合同全过（2026-12-05）
+
+应「我们是否可以用 /grid/gf180mcu 中经过修复的 3.3V stdcell？当然作为代价
+可能我们需要重新做 3.3V SRAM」启动的战役。对象是 `/grid/gf180mcu` 的
+gf180mcu_as_sc_mcu7t3v3（第三方 Avalon 3.3V 原生 7T 库，经 2026-10-28
+`STDCELL_AUDIT`/`REPAIR` 审计修复；OSU gp9/gp12 维持跳过）。同流程同 SDC
+对照 7t5v0/9t5v0。全部 pre-layout、非 signoff。
+
+### 17.1 根因与单元级证据
+
+SS 塌方不是映射质量问题，是器件电压域问题：fd 两库（7t5v0/9t5v0）器件为 5V，
+ss_125C_3v00 的 3.00V 对其是 −40% 欠压，驱动大幅塌方；as_sc 器件 3.3V 原生，
+同角只欠压 −9%。同一 Ibex 网表、同一 24 MHz SDC 的门级（structuralized
+`-sta.v`、理想时钟）分解：
+
+| 库 | SS WNS（ns） | min slack | TNS（ns） |
+|---|---|---|---|
+| 7t5v0 | −221.7595 | +0.4070 | −382,329.8 |
+| 9t5v0 | −188.0378 | +0.3430 | −317,191.7 |
+| as_sc_mcu7t3v3 | **−0.0061** | +0.4605 | −0.0061 |
+
+9t（更大驱动）只救 ~34 ns；3.3V 原生救 ~222 ns。覆盖无缺口（同 SDC 下
+check_timing 干净）：REGD 1952/1952/1951、EPCOVER 3889/3889/2209、MINCOVER
+3889/3889/2209、RSTPATHS 3356/3356/0（7t/9t/AV）。
+
+单元级抽查（ss_125C_3v00 Liberty，各自最快输入 slew、两个负载点，max(rise,
+fall)；AV `_2` 后缀 = fd `_1` 最小驱动，buff_2=buf_1=13.17 µm²）：异步 DFF
+（Ibex 主力，1678 个）CLK→Q 为 fd 的 **0.21×/0.09×**（2.716→0.565、
+6.241→0.586 ns）；纯 DFF 0.14×/0.06×；buf 0.18×/0.04×；inv 0.09×/0.02×；
+nand2 0.15×/0.02×；xor2 0.29×/0.03×。面积上 AV 异步 DFF 为 fd 的 1.09×，
+纯 DFF 仅 0.69×。证据 `cell-delays-ss-vs-7t5v0.txt`。
+
+### 17.2 Ibex 24 MHz
+
+布局寄生屏（共享未改的 `soc/sta/ibex_openroad.tcl`，1200×1200 µm trial die，
+`repair_design`/`repair_timing` + 全局布局 + 布局估计寄生）：AV setup
+**+16.2377 ns**（等效 **≈39.3 MHz**）、min +0.4650、TNS 0、无违例、
+check_timing 干净、checker exit 0（TIMING PASS）；RSZ 插 2480 buffer/405
+net、resize 13；最终布局面积 689,282.57 µm²（17,513 实例，IFP 利用率 0.395）。
+对照（同 die）：7t −51.6913（≈10.7 MHz）、9t −67.7483（利用率混淆）、
+9t 利用率匹配 die1350 −37.8587（≈12.6 MHz）。
+
+面积梯（structuralized `-sta.v` 上 yosys stat，与 §16.1 的 mapped.v 口径
+不同）：7t 393,188.86 / 9t 494,509.88 / AV **476,029.12 µm²**（+21.1% vs 7t、
+−3.7% vs 9t）。Latch 处理：`$_DLATCH_N_` 直映 `dlxtn_2`（负使能透明锁存，
+`latch-map-avalon.v`），无需 fd 的 clkinv+latq 结构化对。
+
+### 17.3 HMAC 24 MHz
+
+同 delay-constrained 映射 + repair 屏（die 1600，IFP 利用率 0.518 对齐 7t
+的 1500 die/51% 工作点）：
+
+- TT 3.30V：setup **+21.1525 ns**（TNS 0，等效 ≈48.7 MHz）、hold +0.4096。
+- SS 125C 3.00V：setup **+13.8650 ns**（TNS 0，等效 ≈36.0 MHz）、hold
+  +0.5429；残余仅 2 条边际 max-slew DRC（−0.0006/−0.0004 ns，超 flow 自设
+  `set_max_transition 1.0`），无 setup/hold 违例。
+- 修复前映射诊断也从 7t 的 2.60 MHz 提到 **6.98 MHz**（缺 buffer 伪影仍在，
+  但原始映射同样更快）。
+- 面积 1,162,613.04 µm²（yosys stat；1.17× 7t 的 0.994 mm²、0.93× 9t 的
+  1.254 mm²）。
+
+对照基线：7t TT −0.8434（≈23.5）、9t TT −0.5009（≈23.7）、9t SS −56.9569
+（≈10.1）——**两个 fd 库 SS 都收不住的 24 MHz 密码域合同，AV 在 SS 收住且
+余 ~13.9 ns。**
+
+### 17.4 PE 48 MHz
+
+严格原始预算 gate（committed `p0/run-usb-sta.sh`，status=0）：TT
+**+12.3952**/min +0.3107、SS **+11.7475**/min +0.3900，双角 TNS 0 PASS。
+SS 裕量为 7t（+1.6943）的 **6.9×**、9t（+4.4785）的 **2.6×**。面积 TT
+buffered 41,627.58 µm²（+4.5% vs 7t 39,853.86）。复位树 246×`dfsrtp_2`
+（231 复位 + 13 置位 + 2 外部同步）+ 31×`buff_4` + 4×`buff_8`，镜像脚本
+保持 fd 驱动语义（`buffer-reset-as-sc-mcu7t3v3.py`，AV `buff_2` 为最小驱动、
+与 fd `buf_1` 同面积）。
+
+### 17.5 SRAM 无需重做
+
+现行 SRAM `gf180mcu_ocd_ip_sram__sram1024x8m8wm1`（155,413.55 µm²，pinned
+d41c7447）本就是 3.3V 器件宏，无「重做 3.3V SRAM」需求。上游
+`/grid/gf180mcu/gf180mcu_ocd_ip_sram/`（efdbf73）的 TT 表征与 pinned
+d41c7447 逐字节同源，且带 `ss_125C_3v00.lib`——建议 re-pin 到 efdbf73 以
+补齐 SRAM SS 角 Liberty（独立小改动，不阻塞本战役结论）。
+
+### 17.6 风险与缺口（采纳前置清单）
+
+1. **`dfsrtp_2` 的 RN/SN 无 recovery/removal/min_pulse_width 弧**：1678 个
+   异步复位触发器的异步时序未在 Liberty 中验证，是第一风险；需以 lctime
+   fork 补表征后才能谈复位安全。
+2. **功耗不可从 Liberty 评估**：AV leakage 全 0、internal power 仅 85/106
+   单元——§15/§16.3 的功耗基线不可沿用，切库后功耗须实测或从 SPICE 重提取。
+3. **物理视图缺口**：LVS 仅 extraction 级；merged GDS 缺失；`tap_2` 需按
+   DF.13/14_LV 插入（其 LEF 引脚名 VNW/VPW 与 fd 惯例不同，良性）。
+4. **功能集缺口**：无 ICG/scan；`mux4_1` Liberty 为 placeholder。
+5. 全部结果仍为 pre-layout/理想时钟 screen，非 signoff；CTS/布线/提取后
+   裕量会缩水（7t 的经验：布局寄生约吃掉 2/3 门级裕量）。
+
+### 17.7 结论
+
+三个 SS 合同（Ibex 24 MHz / HMAC 24 MHz / PE 48 MHz）首次全部通过
+（pre-layout）。建议默认 SCL 切到 as_sc_mcu7t3v3，前置为 §17.6 第 1、2、3
+条；在此之前 7t5v0 结果仍是记录基线，§16.4 第 1、2 条的「换 SCL 不是解」
+限定于两个 5V fd 库。
+
+证据：`soc/evidence/gf180mcu_as_sc_mcu7t3v3/`（stage-A 三库 gate/ep/epmin、
+`ibex-sta-summary.txt`、面积梯、census、`cell-delays-ss-vs-7t5v0.txt`、
+`latch-map-avalon.v`、12 个 stage-A tcl 与 stage-B rpt/log）、
+`crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-*`（manifest 已重哈希）、
+`p0/evidence/sta-as-sc-mcu7t3v3-20261205T014021Z.txt` 与
+`p0/evidence/buffer-reset-as-sc-mcu7t3v3.py`、`p0/sta/abc-gf180mcu_as_sc_mcu7t3v3.constr`。
+全量 stamped run 留 ignored `soc/reports/avalon-campaign-20261205/`
+（stageA/stageB/hmac/pe 四套）。

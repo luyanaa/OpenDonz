@@ -136,6 +136,27 @@ pre-placement stage; switching SCL does not close SS 24 MHz. Evidence:
 `gf180mcu_fd_sc_mcu9t5v0/ibex-sta-{summary,slack,nowire-*,die1350-*}` and
 `ibex-sta-decomposition.txt`; decision record in `docs/plan.md` §16.
 
+gf180mcu_as_sc_mcu7t3v3 (3.3V-native third-party 7T, audited/repaired
+2026-10-28 under /grid/gf180mcu): the same structuralized stage-A netlists
+and the shared unmodified `soc/sta/ibex_openroad.tcl` on the same 1200 um
+trial die close the SS contract: setup WNS **+16.2377 ns** (TNS 0, hold
++0.4650, check_timing clean, checker exit 0 - effective ~39.3 MHz) vs 7t
+-51.6913 and util-matched 9t -37.8587 ns. Gate-level stage-A SS:
+**-0.0061 ns** vs 7t -221.76 / 9t -188.04 - both fd SCLs use 5V devices
+starved at the 3.00V SS corner (-40% of their native supply; the 3.3V-native
+devices sit at -9%), and async-FF CLK->Q drops to 0.06-0.21x fd
+(`cell-delays-ss-vs-7t5v0.txt`). Area ladder on the same structuralized
+`-sta.v` basis: 7t 393,188.86 / 9t 494,509.88 / as_sc **476,029.12 um2**
+(+21.1% vs 7t, -3.7% vs 9t). Latch: `$_DLATCH_N_` maps directly to
+`dlxtn_2` (`latch-map-avalon.v`), no clkinv+latq structuralization needed.
+Adoption gaps before any SCL switch (decision record `docs/plan.md` §17):
+dfsrtp_2 lacks recovery/removal/min_pulse_width arcs (1678 async resets),
+liberty power is unusable (leakage 0, internal power on 85/106 cells),
+extraction-only LVS, no merged GDS or tap insertion flow. Evidence:
+`gf180mcu_as_sc_mcu7t3v3/` (`ibex-sta-summary.txt`, area ladder, census,
+cell delays, stage-A/B logs); full stamped runs under the ignored
+`soc/reports/avalon-campaign-20261205/`.
+
 ## First power screen (default activity, pre-layout)
 
 `soc/power.py` reports OpenSTA activity-propagated power on the already-mapped

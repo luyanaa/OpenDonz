@@ -133,3 +133,35 @@ SCL=gf180mcu_fd_sc_mcu9t5v0 crypto-hw/.venv/bin/python crypto-hw/sta.py hmac
 SCL=gf180mcu_fd_sc_mcu9t5v0 python3 crypto-hw/sta_repair.py --die 1700 --corner tt_025C_3v30
 SCL=gf180mcu_fd_sc_mcu9t5v0 python3 crypto-hw/sta_repair.py --die 1700 --corner ss_125C_3v00
 ```
+
+### as_sc_mcu7t3v3 (3.3V-native): both corners of the 24 MHz contract close
+
+The same delay-constrained mapping and repair screen on
+gf180mcu_as_sc_mcu7t3v3 (3.3V-native third-party 7T, audited/repaired
+2026-10-28 under /grid/gf180mcu; unithd rows, same 5.0 um height as 7t),
+with a utilization-matched 1600 um die (IFP 51.8% vs the 7t 1500 um/51%
+working point):
+
+- TT 3.30V: setup WNS **+21.1525 ns** (TNS 0), hold +0.4096 ns ->
+  ~48.7 MHz effective.
+- SS 125C 3.00V: setup WNS **+13.8650 ns** (TNS 0), hold +0.5429 ns ->
+  ~36.0 MHz effective. The only residual is 2 marginal max-slew DRC rows
+  (-0.0006/-0.0004 ns over the flow's own `set_max_transition 1.0`);
+  no setup/hold violations.
+- The raw mapping diagnostic improves as well: 6.98 MHz vs 7t's 2.60
+  (the missing-buffering artifact is unchanged; the cells are just faster).
+- Area 1,162,613.04 um2 (1.17x 7t's 0.994 mm2, 0.93x 9t's 1.254 mm2).
+
+Where both 5V-device fd SCLs fail the SS crypto contract, the 3.3V-native
+SCL passes it with ~13.9 ns to spare; see `docs/plan.md` §17 for the
+cell-level root cause (5V devices at -40% supply in the 3.00V corner;
+async-FF CLK->Q 0.09-0.21x fd) and the adoption gaps (dfsrtp_2 has no
+recovery/removal/min_pulse_width arcs; liberty power unusable). Evidence:
+`hmac-as-sc-mcu7t3v3-*` (pre-layout screens, not signoff).
+
+```sh
+# as_sc_mcu7t3v3 (3.3V-native) comparison
+SCL=gf180mcu_as_sc_mcu7t3v3 SCL_LIB_DIR=/grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib crypto-hw/.venv/bin/python crypto-hw/assess.py hmac --map --abc-delay 12000
+SCL=gf180mcu_as_sc_mcu7t3v3 SCL_LIB_DIR=/grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib python3 crypto-hw/sta_repair.py --die 1600 --corner tt_025C_3v30
+SCL=gf180mcu_as_sc_mcu7t3v3 SCL_LIB_DIR=/grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib python3 crypto-hw/sta_repair.py --die 1600 --corner ss_125C_3v00
+```

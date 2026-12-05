@@ -1,0 +1,158 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+-- Executing script file `soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-avalon-sta.ys' --
+
+1. Executing Liberty frontend: /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib
+Imported 107 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v
+Parsing Verilog input from `soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v' to AST representation.
+Generating RTLIL representation for module `\ibex_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \ibex_top
+
+3.2. Analyzing design hierarchy..
+Top module:  \ibex_top
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142303$1 in module ibex_top.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ibex_top.$proc$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142303$1'.
+     1/1: $1\core_clock_gate_i.en_latch[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+Latch inferred for signal `\ibex_top.\core_clock_gate_i.en_latch' from process `\ibex_top.$proc$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142303$1': $auto$proc_dlatch.cc:432:proc_dlatch$6
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\ibex_top.$proc$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142303$1'.
+Removing empty process `ibex_top.$proc$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142303$1'.
+Cleaned up 1 empty switch.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ibex_top.
+<suppressed ~7 debug messages>
+
+5. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping ibex_top.$auto$proc_dlatch.cc:432:proc_dlatch$7 ($not).
+Mapping ibex_top.$auto$proc_dlatch.cc:432:proc_dlatch$6 ($dlatch).
+Mapping ibex_top.$logic_not$soc/build/gf180mcu_as_sc_mcu7t3v3/ibex-ss_125C_3v00-mapped.v:142304$2 ($logic_not).
+
+6. Executing TECHMAP pass (map to technology primitives).
+
+6.1. Executing Verilog-2005 frontend: soc/build/gf180mcu_as_sc_mcu7t3v3/latch_map-avalon.v
+Parsing Verilog input from `soc/build/gf180mcu_as_sc_mcu7t3v3/latch_map-avalon.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+6.2. Continuing TECHMAP pass.
+Using template $_DLATCH_N_ for cells of type $_DLATCH_N_.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ibex_top..
+Removed 2 unused cells and 17621 unused wires.
+<suppressed ~115 debug messages>
+
+8. Executing Verilog backend.
+
+8.1. Executing BMUXMAP pass.
+
+8.2. Executing DEMUXMAP pass.
+Dumping module `\ibex_top'.
+
+9. Printing statistics.
+
+=== ibex_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    18677        - wires
+    38805        - wire bits
+    18677        - public wires
+    38805        - public wire bits
+       66        - ports
+      932        - port bits
+    17513 4.76E+05 cells
+      244 5.36E+03   gf180mcu_as_sc_mcu7t3v3__and2_4
+       43 1.13E+03   gf180mcu_as_sc_mcu7t3v3__and3_4
+       52 1.48E+03   gf180mcu_as_sc_mcu7t3v3__and4_4
+      323 9.93E+03   gf180mcu_as_sc_mcu7t3v3__ao211_4
+       65 1.85E+03   gf180mcu_as_sc_mcu7t3v3__ao21_4
+        5   219.52   gf180mcu_as_sc_mcu7t3v3__ao21b_4
+      167 5.13E+03   gf180mcu_as_sc_mcu7t3v3__ao22_4
+      285 8.13E+03   gf180mcu_as_sc_mcu7t3v3__ao31_4
+      254 7.81E+03   gf180mcu_as_sc_mcu7t3v3__aoi211_2
+     1028 2.26E+04   gf180mcu_as_sc_mcu7t3v3__aoi21_2
+       64 1.83E+03   gf180mcu_as_sc_mcu7t3v3__aoi21b_2
+      326    1E+04   gf180mcu_as_sc_mcu7t3v3__aoi22_2
+      210 6.45E+03   gf180mcu_as_sc_mcu7t3v3__aoi31_2
+     1678 1.36E+05   gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+        1   41.709   gf180mcu_as_sc_mcu7t3v3__dlxtn_2
+      273  1.2E+04   gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2
+     1588 1.39E+04   gf180mcu_as_sc_mcu7t3v3__inv_2
+       19  625.632   gf180mcu_as_sc_mcu7t3v3__maj3_4
+      768 2.53E+04   gf180mcu_as_sc_mcu7t3v3__mux2_4
+     3401 5.23E+04   gf180mcu_as_sc_mcu7t3v3__nand2_2
+      425   9329.6   gf180mcu_as_sc_mcu7t3v3__nand2b_2
+      244 5.89E+03   gf180mcu_as_sc_mcu7t3v3__nand3_2
+       40 1.23E+03   gf180mcu_as_sc_mcu7t3v3__nand3b_2
+        5  186.592   gf180mcu_as_sc_mcu7t3v3__nand3bb_2
+      204 6.27E+03   gf180mcu_as_sc_mcu7t3v3__nand4_2
+     1744 2.68E+04   gf180mcu_as_sc_mcu7t3v3__nor2_2
+      237  5.2E+03   gf180mcu_as_sc_mcu7t3v3__nor2b_2
+      107  2583.75   gf180mcu_as_sc_mcu7t3v3__nor3_2
+       20  614.656   gf180mcu_as_sc_mcu7t3v3__nor3b_2
+      136 4.18E+03   gf180mcu_as_sc_mcu7t3v3__oa211_4
+       48 1.37E+03   gf180mcu_as_sc_mcu7t3v3__oa21_4
+      230 7.07E+03   gf180mcu_as_sc_mcu7t3v3__oa22_4
+      285  9384.48   gf180mcu_as_sc_mcu7t3v3__oai211_2
+     1846 4.05E+04   gf180mcu_as_sc_mcu7t3v3__oai21_2
+      322  9.9E+03   gf180mcu_as_sc_mcu7t3v3__oai22_2
+      430  9439.36   gf180mcu_as_sc_mcu7t3v3__or2_4
+       66 1.74E+03   gf180mcu_as_sc_mcu7t3v3__or3_4
+       39 1.11E+03   gf180mcu_as_sc_mcu7t3v3__or4_4
+      237 8.84E+03   gf180mcu_as_sc_mcu7t3v3__xnor2_4
+       54 2.02E+03   gf180mcu_as_sc_mcu7t3v3__xor2_4
+
+   Chip area for module '\ibex_top': 476029.120000
+     of which used for sequential elements: 148276.979200 (31.15%)
+
+End of script. Logfile hash: 7489791e94, CPU: user 4.44s system 0.10s, MEM: 237.64 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 53% 3x read_verilog (2 sec), 32% 2x write_verilog (1 sec), ...

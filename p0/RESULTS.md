@@ -82,3 +82,28 @@ for ~1.23x PE cell area (9t SS 50,975.4 µm² vs 7t 41,291.7 µm² in
 extraction/CTS, pre-layout feasibility only; the 7t results above remain
 the P0 record. Evidence: `evidence/sta-9t5v0-20261204T145634Z.txt` (full
 stamped run sets stay under the ignored `p0/reports/`).
+
+## as_sc_mcu7t3v3 native-3.3V gate (2026-12-05)
+
+Same strict 48 MHz budget on gf180mcu_as_sc_mcu7t3v3 (3.3V-native
+third-party 7T, audited/repaired 2026-10-28 under /grid/gf180mcu), via the
+committed `run-usb-sta.sh` flow (status=0):
+
+- TT (25 °C, 3.30 V): WNS **+12.3952 ns**, minimum slack **+0.3107 ns**,
+  TNS **0 ns**.
+- SS (125 °C, 3.00 V): WNS **+11.7475 ns**, minimum slack **+0.3900 ns**,
+  TNS **0 ns**.
+
+Both corners pass; the SS setup margin is ~6.9x 7t (+1.6943 ns) and ~2.6x
+9t (+4.4785 ns) for +4.5% PE cell area over 7t (TT buffered 41,627.58 vs
+39,853.86 µm²). The reset tree uses AV's dfsrtp_2 (async reset/set, 246
+instances: 231 reset + 13 preset + 2 external sync) with a 31x buff_4 +
+4x buff_8 ladder; the buffer-reset mirror keeps fd drive semantics (AV
+buff_2 is the min drive, area-identical to fd buf_1 at 13.17 µm²).
+Same limits as above: ideal clock, no RC extraction/CTS, pre-layout
+feasibility only. The 7t results above remain the P0 record until the SCL
+switch is adopted (decision record and adoption gaps: `docs/plan.md` §17;
+dfsrtp_2 recovery/removal/min_pulse_width arcs are absent from the
+Liberty). Evidence: `evidence/sta-as-sc-mcu7t3v3-20261205T014021Z.txt`,
+`evidence/buffer-reset-as-sc-mcu7t3v3.py`, `sta/abc-gf180mcu_as_sc_mcu7t3v3.constr`
+(full stamped run sets stay under the ignored `p0/reports/`).
