@@ -51,7 +51,7 @@ import shutil
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import (FIRST_COMPLETED, ThreadPoolExecutor, wait)
 
 LIB_ROOT = pathlib.Path('/grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3')
 LIB_DIR = LIB_ROOT / 'pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib'
@@ -296,6 +296,18 @@ def solid(res, corner, high):
            (res['q_end'] < 0.1 * v and res['q_mid'] < 0.1 * v)
 
 # ---------------------------------------------------------------- measurements
+
+
+def iter_completed(futs):
+    """Yield futures as they finish, without the stdlib as_completed
+    collector thread (which wedges on cpython 3.14.x conda-forge, observed
+    2026-12-05: main thread stuck in ThreadHandle_join while results pile
+    up unconsumed)."""
+    pending = set(futs)
+    while pending:
+        done, pending = wait(pending, return_when=FIRST_COMPLETED)
+        for f in done:
+            yield f
 
 
 def checked(r, ctx):
@@ -648,7 +660,7 @@ def phase_calibrate(args, workdir):
 
     out = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        for fut in as_completed([ex.submit(do, p) for p in pts]):
+        for fut in iter_completed([ex.submit(do, p) for p in pts]):
             (corner, s_k, s_d), val, d_min = fut.result()
             ship = shipped[corner][(s_k, s_d)]
             out[f'{corner}_{s_k}_{s_d}'] = dict(
@@ -703,7 +715,7 @@ def phase_characterize(args, workdir):
 
     done_ct = {'i': 0}
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        for fut in as_completed([ex.submit(do, t) for t in tasks]):
+        for fut in iter_completed([ex.submit(do, t) for t in tasks]):
             t, v, trace = fut.result()
             kind, corner, pin, s_a, s_k, key = t
             results = load_results(workdir, corner)
@@ -842,7 +854,7 @@ def phase_smoke(args, workdir):
     results = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
         futs = {ex.submit(fn): n for n, fn in cases.items()}
-        for fut in as_completed(futs):
+        for fut in iter_completed(futs):
             results[futs[fut]] = fut.result()
 
     for n, r in sorted(results.items()):
