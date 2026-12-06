@@ -22,7 +22,7 @@ import datetime
 
 r = pathlib.Path(__file__).resolve().parent.parent
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_fd_sc_mcu7t5v0'))
+p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_as_sc_mcu7t3v3'))
 p.add_argument('--corner', default='ss_125C_3v00')
 p.add_argument('--abc-delay', type=int, default=20, help='ABC map -D delay target in liberty ns units (delay-driven mapping for STA)')
 p.add_argument('--skip-map', action='store_true', help='reuse an existing corner-mapped netlist')
@@ -120,7 +120,7 @@ print(log.read_text()[-4000:])
 if rc != 0:
     raise SystemExit(f'FAIL: OpenROAD exited {rc}; see {log}')
 result = subprocess.run([sys.executable, str(checker), str(prefix), str(log)])
-is_default = scl == 'gf180mcu_fd_sc_mcu7t5v0'
+is_default = scl == 'gf180mcu_as_sc_mcu7t3v3'
 ev = r / 'soc/evidence' if is_default else r / 'soc/evidence' / scl
 ev.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(pathlib.Path(str(prefix) + '-slack.rpt'), ev / 'ibex-sta-slack.rpt')

@@ -17,7 +17,7 @@ OT = Path(os.environ.get("OPENTITAN_ROOT", "/Users/zxy/opentitan"))
 REV = '2e20836f9c9787bad82c84b5ba704223f06c8890'
 YOSYS = os.environ.get('YOSYS', '/nix/store/3gz0fa36lbx3a699lhgigzdv48kzff7w-yosys-with-plugins-0.69/bin/yosys')
 SLANG = os.environ.get('SLANG_PLUGIN', '/nix/store/rssz08b5s5k616wf55aqifx7ymicxwr2-yosys-slang/share/yosys/plugins/slang.so')
-DEFAULT_SCL = 'gf180mcu_fd_sc_mcu7t5v0'
+DEFAULT_SCL = 'gf180mcu_as_sc_mcu7t3v3'
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 

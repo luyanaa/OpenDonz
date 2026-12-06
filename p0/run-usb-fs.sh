@@ -3,7 +3,7 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OT_ROOT=${OPENTITAN_ROOT:-/Users/zxy/opentitan}
 EXPECTED_OT=2e20836f9c9787bad82c84b5ba704223f06c8890
-SCL=${SCL:-gf180mcu_fd_sc_mcu7t5v0}
+SCL=${SCL:-gf180mcu_as_sc_mcu7t3v3}
 PDK_ROOT=${PDK_ROOT:-$ROOT/gf180mcu}
 LIB_SELECTOR="$ROOT/p0/select_liberty.py"
 LIB_TAG=$(printf '%s' "$SCL" | tr '[:upper:]' '[:lower:]')

@@ -11,13 +11,13 @@ import yaml
 
 r=pathlib.Path(__file__).resolve().parent.parent
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scl',default=os.environ.get('SCL','gf180mcu_fd_sc_mcu7t5v0'))
+p.add_argument('--scl',default=os.environ.get('SCL','gf180mcu_as_sc_mcu7t3v3'))
 a=p.parse_args()
 scl=a.scl
 if not re.fullmatch(r'[A-Za-z0-9_]+',scl):
     raise SystemExit(f'Invalid SCL name: {scl!r}')
 s=r/'soc'; build=s/'build'/scl
-is_default=scl=='gf180mcu_fd_sc_mcu7t5v0'
+is_default=scl=='gf180mcu_as_sc_mcu7t3v3'
 ev=s/'evidence' if is_default else s/'evidence'/scl
 ev.mkdir(parents=True,exist_ok=True)
 areas={}

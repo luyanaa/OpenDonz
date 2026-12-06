@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 P0="$ROOT/p0"
 STA_DIR="$P0/sta"
-SCL=${SCL:-gf180mcu_fd_sc_mcu7t5v0}
+SCL=${SCL:-gf180mcu_as_sc_mcu7t3v3}
 PDK_ROOT=${PDK_ROOT:-$ROOT/gf180mcu}
 LIB_SELECTOR="$P0/select_liberty.py"
 LIB_TAG=$(printf '%s' "$SCL" | tr '[:upper:]' '[:lower:]')

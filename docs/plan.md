@@ -717,6 +717,8 @@ missing/tool/coverage failure exit 2. No commit or deployment was made.
 
 证据：`soc/evidence/ibex-sta-*`、`soc/evidence/power-*`、
 `crypto-hw/evidence/results/hmac-{dcon-timing,repair-*}.log`。
+（2026-12-06 起 fd 降为非默认库，上述 `soc/evidence/` 根级 fd 证据已迁移至
+`soc/evidence/gf180mcu_fd_sc_mcu7t5v0/`；见 §17.8。）
 
 ## 16. 9t5v0 库对比：SS 频率、slot 面积与功耗（2026-12-04）
 
@@ -927,3 +929,50 @@ SCL 切到 as_sc_mcu7t3v3，剩余前置为 §17.6 第 2 条（功耗，挂账�
 `/grid/gf180mcu/ASYNC_ARC_CHAR_2026-12-05.md`。
 全量 stamped run 留 ignored `soc/reports/avalon-campaign-20261205/`
 （stageA/stageB/hmac/pe 四套）。
+
+### 17.8 默认 SCL 切换（2026-12-06）
+
+按 §17.7 决策，默认 SCL 由 `gf180mcu_fd_sc_mcu7t5v0` 切到
+`gf180mcu_as_sc_mcu7t3v3`。语义：`evidence/`、`build/<block>/` 根目录归属
+新默认库，非默认库走 `<sclname>/` 命名子目录。
+
+**位点切换**（默认值/比较目标 fd→as_sc）：`soc/report.py`、`soc/sta_ibex.py`、
+`soc/power.py`、`soc/measure.py`、`soc/measure_glue.py`、`crypto-hw/assess.py`、
+`crypto-hw/sta.py`、`crypto-hw/sta_repair.py`、`p0/run-usb-fs.sh`、
+`p0/run-usb-sta.sh`、`p0/run-usb-gate-sim.sh`、`p0/select_liberty.py`、
+`p0/test-sta-gate.py`。有意保留 fd 引用：`p0/prepare-dependencies.py`
+（dependencies.lock pin 锁契约）、`soc/char_async_arcs.py` 注释、各脚本的
+fd 专用分支。
+
+**迁移**（fd 降为非默认）：41 个 fd 证据文件 `git mv` 至
+`soc/evidence/gf180mcu_fd_sc_mcu7t5v0/`（根级仅留 SCL 无关的 SRAM 宏
+`sram1024x8.lef`）；`crypto-hw/build/hmac/` 根级 fd 构建产物（git-ignored，
+plain mv）迁入 `crypto-hw/build/hmac/gf180mcu_fd_sc_mcu7t5v0/`。
+
+**fd→AV 暴露的代码缺口修复**：
+- `p0/select_liberty.py` `find_driver_cell` 原硬编码 `buf_{4,2,1}`，AV 仅
+  `buff_*`——通用化为兼容两种拼写，AV 正确解析 `buff_4`。
+- `p0/buffer-reset.py` 原 fd 专用（buf 命名/`.I`/`.Z`/SETN/flop 升级），
+  通用化为按 Liberty 自动检测 buffer 拼写与 pin 名、按 SCL 分派异步 pin
+  （RN|SETN vs RN|SN）、单强度 AV 跳过 flop 升级。
+- `p0/test-sta-gate.py` fixture 参数化 fd/AV 单元与 pin；负向 removal
+  fixture 对 AV 为角依赖（ss 违例 tt 满足），违例断言对 fd 保持严格、
+  AV 以正向 PASS + violations 机制检查为门。
+
+**最小 flow 验证**（2026-12-06，nix yosys 0.62+slang、OpenSTA 2.7.0，显式
+`OPENTITAN_ROOT`/`SCL_LIB_DIR`，默认 SCL 即 as_sc 裸跑）：
+- `p0/run-usb-fs.sh` 端到端 **lint=0 synthesis=0 mapping=0**：通用化 buffer-reset
+  实战正确（`buff_2/4/8` ladder、`.A/.Y` pin、单强度 0 flop 升级、244 sink
+  reset 树），`find_driver_cell` 解析 `buff_4`；两角重生成 netlist 与既有
+  `a30df512…`(tt)/`7dd0c083…`(ss) **字节级一致**（oracle 已独立以反演+往返
+  证明 buffer-reset 对 fd/AV/9t5v0 六个已提交 netlist 全部字节级复现），
+  provenance sha256 0 FAIL。
+- `p0/run-usb-sta.sh` **RESULT status=0**：两角 `violations.rpt` 无违例、
+  TIMING PASS（ss setup/hold slack 11.7475/0.3900、tt 12.3952/0.3107，
+  与补丁库验证一致），reset recovery/removal 检查启用且满足。
+- `p0/test-sta-gate.py` AV 下 exit 0（正向 fixture 两角 PASS）。
+
+**环境前置**（非代码缺陷，记录备查）：`run-usb-fs.sh` 需 nix yosys 0.62 在
+PATH 前（系统 yosys 0.52 与 nix slang 插件 ABI 不匹配）、`OPENTITAN_ROOT`
+指向有效 checkout、`SCL_LIB_DIR` 指向 /grid AV lib（`PDK_ROOT` 默认
+`$ROOT/gf180mcu` 在本机不存在）。

@@ -5,7 +5,7 @@ p=argparse.ArgumentParser(); p.add_argument('target',choices=['ibex','usbdev','d
 r=pathlib.Path(__file__).resolve().parent.parent; os.chdir(r)
 sys.path.insert(0, str(r/'p0'))
 from select_liberty import find_liberty
-scl=os.environ.get('SCL','gf180mcu_fd_sc_mcu7t5v0')
+scl=os.environ.get('SCL','gf180mcu_as_sc_mcu7t3v3')
 pdk_root=pathlib.Path(os.environ.get('PDK_ROOT',r/'gf180mcu'))
 lib=find_liberty(scl,a.corner,r/'p0'/'lib',pdk_root,os.environ.get('SCL_LIB_DIR'))
 ot=pathlib.Path(os.environ.get('OPENTITAN',str(r.parent/'opentitan'))).resolve()

@@ -10,7 +10,7 @@ sys.path.insert(0, str(R.parent / 'p0'))
 from select_liberty import find_liberty
 
 STA = os.environ.get('STA', '/nix/store/s2g847svsh7lf0gkz0n1z1y6bq3lk95v-opensta/bin/sta')
-DEFAULT_SCL = 'gf180mcu_fd_sc_mcu7t5v0'
+DEFAULT_SCL = 'gf180mcu_as_sc_mcu7t3v3'
 
 def main():
     import argparse

@@ -10,7 +10,7 @@ mailbox: soc_memory_mailbox glue. The 16 KiB inferred RAM is kept as an unmapped
 import argparse, glob, hashlib, json, os, pathlib, shlex, subprocess, sys
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('target', choices=['bridge', 'mailbox'])
-p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_fd_sc_mcu7t5v0'))
+p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_as_sc_mcu7t3v3'))
 a = p.parse_args()
 r = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(r)

@@ -25,7 +25,7 @@ sys.path.insert(0, str(R.parent / 'p0'))
 from select_liberty import find_liberty
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_fd_sc_mcu7t5v0'))
+p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_as_sc_mcu7t3v3'))
 p.add_argument('--corner', default='tt_025C_3v30')
 p.add_argument('--period-ns', type=float, default=41.6667)
 p.add_argument('--die', type=float, default=1500.0,
@@ -37,7 +37,7 @@ lib = find_liberty(a.scl, a.corner, R.parent / 'p0' / 'lib',
                    pathlib.Path(os.environ.get('PDK_ROOT', R.parent / 'gf180mcu')),
                    os.environ.get('SCL_LIB_DIR'))
 base = R / 'build' / 'hmac'
-b = base if a.scl == 'gf180mcu_fd_sc_mcu7t5v0' else base / a.scl
+b = base if a.scl == 'gf180mcu_as_sc_mcu7t3v3' else base / a.scl
 netlist = b / 'mapped.v'
 if not netlist.is_file():
     raise SystemExit(f'BLOCKED: mapped netlist missing: {netlist}')

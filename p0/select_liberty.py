@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-DEFAULT_SCL = "gf180mcu_fd_sc_mcu7t5v0"
+DEFAULT_SCL = "gf180mcu_as_sc_mcu7t3v3"
 DEFAULT_PDK_ROOT = Path(__file__).resolve().parents[1] / "gf180mcu"
 CELL_RE = re.compile(r'\bcell\s*\(\s*"?([^"()\s]+)"?\s*\)')
 
@@ -149,11 +149,15 @@ def cells_in_liberty(liberty):
 
 def find_driver_cell(liberty, scl):
     available = cells_in_liberty(liberty)
+    # fd spells buffers buf_N; Avalon spells them buff_N (with no buff_1).
     for strength in (4, 2, 1):
-        candidate = f"{scl}__buf_{strength}"
-        if candidate in available:
-            return candidate
-    raise ValueError(f"no buf_4, buf_2, or buf_1 cell found in selected Liberty for {scl}")
+        for base in ("buf", "buff"):
+            candidate = f"{scl}__{base}_{strength}"
+            if candidate in available:
+                return candidate
+    raise ValueError(
+        f"no buffer driver cell found in selected Liberty for {scl} "
+        f"(tried buf_4/buff_4, buf_2/buff_2, buf_1/buff_1)")
 
 
 def write_abc_constraints(template, output, driver_cell):

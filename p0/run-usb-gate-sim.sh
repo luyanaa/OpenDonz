@@ -2,7 +2,7 @@
 # Zero-delay Liberty functional models, actual mapped cells; no timing simulation claim.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SCL=${SCL:-gf180mcu_fd_sc_mcu7t5v0}
+SCL=${SCL:-gf180mcu_as_sc_mcu7t3v3}
 PDK_ROOT=${PDK_ROOT:-$ROOT/gf180mcu}
 LIB_SELECTOR="$ROOT/p0/select_liberty.py"
 LIB_TAG=$(printf '%s' "$SCL" | tr '[:upper:]' '[:lower:]')

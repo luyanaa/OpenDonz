@@ -25,7 +25,7 @@ sys.path.insert(0, str(r / 'p0'))
 from select_liberty import find_liberty
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_fd_sc_mcu7t5v0'))
+p.add_argument('--scl', default=os.environ.get('SCL', 'gf180mcu_as_sc_mcu7t3v3'))
 p.add_argument('--corner', default='tt_025C_3v30')
 p.add_argument('--block', default='boundary',
                choices=['boundary', 'ibex', 'bridge', 'mailbox', 'rom', 'debug', 'dtm', 'usbdev'])
@@ -140,7 +140,7 @@ summary = dict(scl=a.scl, corner=a.corner, block=a.block, top=top,
                'not signoff; excludes pads/PHY, SRAM/ROM macros and blocks absent '
                'from the netlist.')
 (pathlib.Path(str(prefix) + '.json')).write_text(json.dumps(summary, indent=2) + '\n')
-is_default = a.scl == 'gf180mcu_fd_sc_mcu7t5v0'
+is_default = a.scl == 'gf180mcu_as_sc_mcu7t3v3'
 ev = r / 'soc/evidence' if is_default else r / 'soc/evidence' / a.scl
 ev.mkdir(parents=True, exist_ok=True)
 ev_name = f'power-{a.block}-{summary["clock_mhz"]:g}MHz-{a.corner}'
