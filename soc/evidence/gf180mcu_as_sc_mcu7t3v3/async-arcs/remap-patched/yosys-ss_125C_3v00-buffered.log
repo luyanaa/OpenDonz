@@ -1,0 +1,86 @@
+
+-- Running command `read_liberty -lib /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib; read_verilog /shared/opendonz/p0/reports/usb_fs_nb_pe_gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00_mapped.v; hierarchy -check -top usb_fs_nb_pe_top; check -assert; stat -liberty /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib' --
+
+1. Executing Liberty frontend: /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00.lib
+Imported 107 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /shared/opendonz/p0/reports/usb_fs_nb_pe_gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00_mapped.v
+Parsing Verilog input from `/shared/opendonz/p0/reports/usb_fs_nb_pe_gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00_mapped.v' to AST representation.
+Generating RTLIL representation for module `\usb_fs_nb_pe_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \usb_fs_nb_pe_top
+
+3.2. Analyzing design hierarchy..
+Top module:  \usb_fs_nb_pe_top
+Removed 0 unused modules.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module usb_fs_nb_pe_top...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== usb_fs_nb_pe_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1458        - wires
+     1964        - wire bits
+     1458        - public wires
+     1964        - public wire bits
+       66        - ports
+      132        - port bits
+     1397 4.16E+04 cells
+      135 2.07E+03   gf180mcu_as_sc_mcu7t3v3__and2_2
+       24  474.163   gf180mcu_as_sc_mcu7t3v3__and3_2
+       14  307.328   gf180mcu_as_sc_mcu7t3v3__and4_2
+       44 1.06E+03   gf180mcu_as_sc_mcu7t3v3__ao211_2
+       25    548.8   gf180mcu_as_sc_mcu7t3v3__ao21_2
+        1   37.318   gf180mcu_as_sc_mcu7t3v3__ao21b_2
+       70 1.69E+03   gf180mcu_as_sc_mcu7t3v3__ao22_2
+       21  460.992   gf180mcu_as_sc_mcu7t3v3__ao31_2
+        3   92.198   gf180mcu_as_sc_mcu7t3v3__aoi211_2
+       25    548.8   gf180mcu_as_sc_mcu7t3v3__aoi21_2
+        4   114.15   gf180mcu_as_sc_mcu7t3v3__aoi21b_2
+        5  153.664   gf180mcu_as_sc_mcu7t3v3__aoi22_2
+        8  245.862   gf180mcu_as_sc_mcu7t3v3__aoi31_2
+      245 3.23E+03   gf180mcu_as_sc_mcu7t3v3__buff_2
+       31  612.461   gf180mcu_as_sc_mcu7t3v3__buff_4
+        4  158.054   gf180mcu_as_sc_mcu7t3v3__buff_8
+      246    2E+04   gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+       44  386.355   gf180mcu_as_sc_mcu7t3v3__inv_2
+       47 1.24E+03   gf180mcu_as_sc_mcu7t3v3__mux2_2
+       95 1.46E+03   gf180mcu_as_sc_mcu7t3v3__nand2_2
+        8  175.616   gf180mcu_as_sc_mcu7t3v3__nand2b_2
+        3   72.442   gf180mcu_as_sc_mcu7t3v3__nand3_2
+        4  122.931   gf180mcu_as_sc_mcu7t3v3__nand3b_2
+        2   61.466   gf180mcu_as_sc_mcu7t3v3__nand4_2
+        1   37.318   gf180mcu_as_sc_mcu7t3v3__nand4b_2
+        2   87.808   gf180mcu_as_sc_mcu7t3v3__nand4bb_2
+       50   768.32   gf180mcu_as_sc_mcu7t3v3__nor2_2
+       20   439.04   gf180mcu_as_sc_mcu7t3v3__nor2b_2
+        9  217.325   gf180mcu_as_sc_mcu7t3v3__nor3_2
+        5  153.664   gf180mcu_as_sc_mcu7t3v3__nor3b_2
+       45 1.09E+03   gf180mcu_as_sc_mcu7t3v3__oa211_2
+       11  241.472   gf180mcu_as_sc_mcu7t3v3__oa21_2
+       11  265.619   gf180mcu_as_sc_mcu7t3v3__oa22_2
+        3   98.784   gf180mcu_as_sc_mcu7t3v3__oai211_2
+       24  526.848   gf180mcu_as_sc_mcu7t3v3__oai21_2
+        2   61.466   gf180mcu_as_sc_mcu7t3v3__oai22_2
+       29  445.626   gf180mcu_as_sc_mcu7t3v3__or2_2
+       26  513.677   gf180mcu_as_sc_mcu7t3v3__or3_2
+       20   439.04   gf180mcu_as_sc_mcu7t3v3__or4_2
+       19  583.923   gf180mcu_as_sc_mcu7t3v3__xnor2_2
+       12  368.794   gf180mcu_as_sc_mcu7t3v3__xor2_2
+
+   Chip area for module '\usb_fs_nb_pe_top': 41640.748800
+     of which used for sequential elements: 19980.710400 (47.98%)
+
+End of script. Logfile hash: 87b56f343f, CPU: user 0.20s system 0.02s, MEM: 38.50 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 81% 2x read_verilog (0 sec), 7% 1x stat (0 sec), ...

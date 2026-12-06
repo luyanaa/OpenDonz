@@ -1,0 +1,38 @@
+{
+ "tt_0.01_0.01": {
+  "measured_ns": 0.2034,
+  "shipped_ns": 0.292958,
+  "d_min_ns": 0.286334,
+  "delta_ps": -89.56
+ },
+ "tt_0.5_0.09": {
+  "measured_ns": 0.167694,
+  "shipped_ns": 0.25462,
+  "d_min_ns": 0.330098,
+  "delta_ps": -86.93
+ },
+ "ss_0.5_0.09": {
+  "measured_ns": 0.324249,
+  "shipped_ns": 0.366529,
+  "d_min_ns": 0.520564,
+  "delta_ps": -42.28
+ },
+ "ss_0.01_0.01": {
+  "measured_ns": 0.376129,
+  "shipped_ns": 0.413516,
+  "d_min_ns": 0.456889,
+  "delta_ps": -37.39
+ },
+ "tt_1.0_1.0": {
+  "measured_ns": 0.218658,
+  "shipped_ns": 0.318651,
+  "d_min_ns": 0.339594,
+  "delta_ps": -99.99
+ },
+ "ss_1.0_1.0": {
+  "measured_ns": 0.388947,
+  "shipped_ns": 0.435941,
+  "d_min_ns": 0.547661,
+  "delta_ps": -46.99
+ }
+}

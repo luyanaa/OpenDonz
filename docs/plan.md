@@ -889,9 +889,17 @@ source_commit 同步更新——SRAM SS 角 STA 从此可用。
 
 ### 17.6 风险与缺口（采纳前置清单）
 
-1. **`dfsrtp_2` 的 RN/SN 无 recovery/removal/min_pulse_width 弧**：1678 个
-   异步复位触发器的异步时序未在 Liberty 中验证，是第一风险；需以 lctime
-   fork 补表征后才能谈复位安全。
+1. ~~**`dfsrtp_2` 的 RN/SN 无 recovery/removal/min_pulse_width 弧**~~ **已关闭
+   （2026-12-06）**：全网格补表征 196/196 点完成（ss+tt，PEX netlist，复刻
+   characterize.sh 提取序列），RN/SN recovery/removal 3×7 表 + MPW scalar 已
+   补丁进 /grid 两角 Liberty（`*.lib.bak-20261205` 备份）。验证：OpenSTA 弧
+   消费机制 PASS、dfflibmap 映射不变性（网表逐字节一致）、PE 48 MHz flow 复跑
+   `violations.rpt` 两角零违例、worst RN removal slack +0.602 ns。形状仲裁：
+   SN removal 沿 async slew 下降经 fd 库对照判定为真实物理（set/reset 内部
+   不对称），非测量错误。全记录 `/grid/gf180mcu/ASYNC_ARC_CHAR_2026-12-05.md`，
+   数据 `soc/evidence/gf180mcu_as_sc_mcu7t3v3/async-arcs/`。已知不确定度：
+   校准残差 ss +14~17%（偏悲观，安全方向）/tt −10~12%（环境溯源性，非
+   signoff 角）；ff 角未表征（TODO）。
 2. **功耗不可从 Liberty 评估**：AV leakage 全 0、internal power 仅 85/106
    单元——§15/§16.3 的功耗基线不可沿用，切库后功耗须实测或从 SPICE 重提取。
 3. **物理视图缺口**：LVS 仅 extraction 级；merged GDS 缺失；`tap_2` 需按
@@ -903,15 +911,19 @@ source_commit 同步更新——SRAM SS 角 STA 从此可用。
 ### 17.7 结论
 
 三个 SS 合同（Ibex 24 MHz / HMAC 24 MHz / PE 48 MHz）首次全部通过
-（pre-layout）。建议默认 SCL 切到 as_sc_mcu7t3v3，前置为 §17.6 第 1、2、3
-条；在此之前 7t5v0 结果仍是记录基线，§16.4 第 1、2 条的「换 SCL 不是解」
-限定于两个 5V fd 库。
+（pre-layout）。§17.6 第 1 条（异步弧表征）已于 2026-12-06 关闭；建议默认
+SCL 切到 as_sc_mcu7t3v3，剩余前置为 §17.6 第 2 条（功耗，挂账）与第 3 条
+（物理视图）。在此之前 7t5v0 结果仍是记录基线，§16.4 第 1、2 条的
+「换 SCL 不是解」限定于两个 5V fd 库。
 
 证据：`soc/evidence/gf180mcu_as_sc_mcu7t3v3/`（stage-A 三库 gate/ep/epmin、
 `ibex-sta-summary.txt`、面积梯、census、`cell-delays-ss-vs-7t5v0.txt`、
 `latch-map-avalon.v`、12 个 stage-A tcl 与 stage-B rpt/log）、
 `crypto-hw/evidence/results/hmac-as-sc-mcu7t3v3-*`（manifest 已重哈希）、
 `p0/evidence/sta-as-sc-mcu7t3v3-20261205T014021Z.txt` 与
-`p0/evidence/buffer-reset-as-sc-mcu7t3v3.py`、`p0/sta/abc-gf180mcu_as_sc_mcu7t3v3.constr`。
+`p0/evidence/buffer-reset-as-sc-mcu7t3v3.py`、`p0/sta/abc-gf180mcu_as_sc_mcu7t3v3.constr`、
+`soc/evidence/gf180mcu_as_sc_mcu7t3v3/async-arcs/`（196 点表征数据、校准、
+驱动法医、fd 形状对照、validate/remap 证据、补丁库副本）与
+`/grid/gf180mcu/ASYNC_ARC_CHAR_2026-12-05.md`。
 全量 stamped run 留 ignored `soc/reports/avalon-campaign-20261205/`
 （stageA/stageB/hmac/pe 四套）。

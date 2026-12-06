@@ -1,0 +1,122 @@
+OpenSTA 2.7.0 GITDIR-NOT Copyright (c) 2025, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+== recovery/removal ==
+Startpoint: clk (clock source 'clk')
+Endpoint: f3 (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay
+             0.0000 ^ f3/RN (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+             0.0000   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ f3/CLK (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+   0.2619    0.2619   library removal time
+             0.2619   data required time
+-------------------------------------------------------------
+             0.2619   data required time
+            -0.0000   data arrival time
+-------------------------------------------------------------
+            -0.2619   slack (VIOLATED)
+
+
+Startpoint: d (input port clocked by clk)
+Endpoint: f1 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.1000    0.1000 ^ input external delay
+   0.0000    0.1000 ^ d (in)
+   0.0000    0.1000 ^ f1/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+             0.1000   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ f1/CLK (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+   0.0125    0.0125   library hold time
+             0.0125   data required time
+-------------------------------------------------------------
+             0.0125   data required time
+            -0.1000   data arrival time
+-------------------------------------------------------------
+             0.0875   slack (MET)
+
+
+Startpoint: nr (clock source 'nrc')
+Endpoint: f4 (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.9000    0.9000   clock nrc (rise edge)
+   0.0000    0.9000   clock network delay
+             0.9000 ^ f4/RN (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+             0.9000   data arrival time
+
+   1.0000    1.0000   clock clk (rise edge)
+   0.0000    1.0000   clock network delay (ideal)
+   0.0000    1.0000   clock reconvergence pessimism
+             1.0000 ^ f4/CLK (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+   0.1409    1.1409   library recovery time
+             1.1409   data required time
+-------------------------------------------------------------
+             1.1409   data required time
+            -0.9000   data arrival time
+-------------------------------------------------------------
+             0.2409   slack (MET)
+
+
+Startpoint: d (input port clocked by clk)
+Endpoint: f1 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.1000    0.1000 ^ input external delay
+   0.0000    0.1000 ^ d (in)
+   0.0000    0.1000 ^ f1/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+             0.1000   data arrival time
+
+   1.0000    1.0000   clock clk (rise edge)
+   0.0000    1.0000   clock network delay (ideal)
+   0.0000    1.0000   clock reconvergence pessimism
+             1.0000 ^ f1/CLK (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+  -0.2955    0.7045   library setup time
+             0.7045   data required time
+-------------------------------------------------------------
+             0.7045   data required time
+            -0.1000   data arrival time
+-------------------------------------------------------------
+             0.6045   slack (MET)
+
+
+== check types (incl. min pulse width) ==
+Group                                    Slack
+----------------------------------------------
+asynchronous                           -0.2619
+asynchronous                           -0.2619
+
+                                      Required    Actual
+Pin                                      Width     Width     Slack
+------------------------------------------------------------------
+f4/RN (low)                             0.2493    0.1500   -0.0993 (VIOLATED)
+

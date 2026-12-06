@@ -1,0 +1,1452 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+-- Running command `read_slang -DSYNTHESIS -DASSERT(__name,__prop)= -I/shared/opentitan/hw/ip/prim/rtl -I/shared/opentitan/hw/ip/usbdev/rtl /shared/opentitan/hw/ip/usbdev/rtl/usb_consts_pkg.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_nb_in_pe.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_nb_out_pe.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_rx.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_tx.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_tx_mux.sv /shared/opentitan/hw/ip/usbdev/rtl/usb_fs_nb_pe.sv /shared/opentitan/hw/ip/prim_generic/rtl/prim_flop.sv /shared/opendonz/p0/src/usb_fs_nb_pe_top.sv; read_liberty -lib /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib; hierarchy -top usb_fs_nb_pe_top; proc; memory; opt; techmap; opt; dfflibmap -liberty /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib; abc -liberty /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib -constr /shared/opendonz/p0/sta/abc-gf180mcu_as_sc_mcu7t3v3.constr -D 12000; clean; check -assert; stat -liberty /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib; write_verilog -noattr /shared/opendonz/p0/reports/usb_fs_nb_pe_gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30_mapped.v' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    usb_fs_nb_pe_top
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing UNDRIVEN pass. (resolve undriven signals)
+<suppressed ~476 debug messages>
+
+1.2. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `usb_fs_nb_pe_top.$803'.
+Removing empty process `usb_fs_nb_pe_top.$800'.
+Removing empty process `usb_fs_nb_pe_top.$797'.
+Removing empty process `usb_fs_nb_pe_top.$794'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$781'.
+Removing empty process `usb_fs_nb_pe_top.$777'.
+Removing empty process `usb_fs_nb_pe_top.$773'.
+Removing empty process `usb_fs_nb_pe_top.$769'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$764'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$744'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$735'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$722'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$712'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$704'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$633'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$624'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$618'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$603'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$594'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$580'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$575'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$568'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$537'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$529'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$522'.
+Removing empty process `usb_fs_nb_pe_top.$516'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$512'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$504'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$501'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$496'.
+Removing empty process `usb_fs_nb_pe_top.$489'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$480'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$469'.
+Removing empty process `usb_fs_nb_pe_top.$466'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$445'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$428'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$423'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$417'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$413'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$388'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$371'.
+Removing empty process `usb_fs_nb_pe_top.$366'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$360'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$356'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$329'.
+Removing empty process `usb_fs_nb_pe_top.$325'.
+Removing empty process `usb_fs_nb_pe_top.$322'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$245'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$241'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$220'.
+Removing empty process `usb_fs_nb_pe_top.$174'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$159'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$155'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$126'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$117'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$108'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$101'.
+Removing empty process `usb_fs_nb_pe_top.$98'.
+Removing empty process `usb_fs_nb_pe_top.$95'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$44'.
+Removing empty process `usb_fs_nb_pe_top.$0'.
+Cleaned up 44 empty switches.
+
+1.3. Executing TRIBUF pass.
+
+1.4. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $603 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $594 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $580 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $568 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $537 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $529 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $522 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $781 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $512 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $504 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $501 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $496 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $764 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $480 in module usb_fs_nb_pe_top.
+Marked 7 switch rules as full_case in process $469 in module usb_fs_nb_pe_top.
+Marked 9 switch rules as full_case in process $744 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $445 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $428 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $423 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $417 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $413 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $388 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $371 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $735 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $360 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $356 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $329 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $722 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $712 in module usb_fs_nb_pe_top.
+Marked 24 switch rules as full_case in process $245 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $220 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $704 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $159 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $155 in module usb_fs_nb_pe_top.
+Marked 3 switch rules as full_case in process $126 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $117 in module usb_fs_nb_pe_top.
+Marked 2 switch rules as full_case in process $108 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $101 in module usb_fs_nb_pe_top.
+Marked 21 switch rules as full_case in process $633 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $624 in module usb_fs_nb_pe_top.
+Marked 25 switch rules as full_case in process $44 in module usb_fs_nb_pe_top.
+Marked 1 switch rules as full_case in process $618 in module usb_fs_nb_pe_top.
+Removed a total of 0 dead cases.
+
+1.5. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 119 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.6. Executing PROC_INIT pass (extract init attributes).
+
+1.7. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~186 debug messages>
+
+1.8. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\usb_fs_nb_pe_top.$603'.
+     1/10: $dut.u_usb_fs_rx.rx_data_len_q$615
+     2/10: $dut.u_usb_fs_rx.rx_data_len16_q$614
+     3/10: $dut.u_usb_fs_rx.rx_data_buffer_q$613
+     4/10: $dut.u_usb_fs_rx.frame_num_q$612
+     5/10: $dut.u_usb_fs_rx.endp_q$611
+     6/10: $dut.u_usb_fs_rx.addr_q$610
+     7/10: $dut.u_usb_fs_rx.token_payload_q$609
+     8/10: $dut.u_usb_fs_rx.crc16_q$608
+     9/10: $dut.u_usb_fs_rx.crc5_q$607
+    10/10: $dut.u_usb_fs_rx.full_pid_q$606
+Creating decoders for process `\usb_fs_nb_pe_top.$594'.
+     1/4: $dut.u_usb_fs_rx.rx_data_len_d$602
+     2/4: $dut.u_usb_fs_rx.rx_data_len16_d$601
+     3/4: $dut.u_usb_fs_rx.rx_data_len_d$596
+     4/4: $dut.u_usb_fs_rx.rx_data_len16_d$595
+Creating decoders for process `\usb_fs_nb_pe_top.$580'.
+     1/2: $dut.u_usb_fs_rx.rx_data_buffer_d$585
+     2/2: $dut.u_usb_fs_rx.rx_data_buffer_d$582
+Creating decoders for process `\usb_fs_nb_pe_top.$575'.
+     1/3: $dut.u_usb_fs_rx.frame_num_d$579
+     2/3: $dut.u_usb_fs_rx.endp_d$578
+     3/3: $dut.u_usb_fs_rx.addr_d$577
+Creating decoders for process `\usb_fs_nb_pe_top.$568'.
+     1/2: $dut.u_usb_fs_rx.token_payload_d$574
+     2/2: $dut.u_usb_fs_rx.token_payload_d$569
+Creating decoders for process `\usb_fs_nb_pe_top.$537'.
+     1/2: $dut.u_usb_fs_rx.crc16_d$542
+     2/2: $dut.u_usb_fs_rx.crc16_d$538
+Creating decoders for process `\usb_fs_nb_pe_top.$529'.
+     1/2: $dut.u_usb_fs_rx.crc5_d$534
+     2/2: $dut.u_usb_fs_rx.crc5_d$530
+Creating decoders for process `\usb_fs_nb_pe_top.$522'.
+     1/2: $dut.u_usb_fs_rx.full_pid_d$525
+     2/2: $dut.u_usb_fs_rx.full_pid_d$526
+Creating decoders for process `\usb_fs_nb_pe_top.$781'.
+     1/3: $dut.u_usb_fs_tx.usb_dn_flipped$793
+     2/3: $dut.u_usb_fs_tx.usb_dp_flipped$792
+     3/3: $dut.u_usb_fs_tx.usb_se0_flipped$791
+Creating decoders for process `\usb_fs_nb_pe_top.$512'.
+     1/2: $dut.u_usb_fs_rx.bitstuff_error_d$514
+     2/2: $dut.u_usb_fs_rx.bitstuff_error_d$515
+Creating decoders for process `\usb_fs_nb_pe_top.$504'.
+     1/1: $dut.u_usb_fs_rx.bitstuff_history_q$507
+Creating decoders for process `\usb_fs_nb_pe_top.$501'.
+     1/2: $dut.u_usb_fs_rx.bitstuff_history_d$502
+     2/2: $dut.u_usb_fs_rx.bitstuff_history_d$503
+Creating decoders for process `\usb_fs_nb_pe_top.$496'.
+     1/3: $dut.u_usb_fs_rx.dvalid_raw$500
+     2/3: $dut.u_usb_fs_rx.dvalid_raw$499
+     3/3: $dut.u_usb_fs_rx.din$497
+Creating decoders for process `\usb_fs_nb_pe_top.$764'.
+     1/2: $dut.u_usb_fs_tx.dp_eop_q$768
+     2/2: $dut.u_usb_fs_tx.out_state_q$767
+Creating decoders for process `\usb_fs_nb_pe_top.$480'.
+     1/2: $dut.u_usb_fs_rx.packet_valid_q$484
+     2/2: $dut.u_usb_fs_rx.line_history_q$483
+Creating decoders for process `\usb_fs_nb_pe_top.$469'.
+     1/4: $dut.u_usb_fs_rx.packet_valid_d$478
+     2/4: $dut.u_usb_fs_rx.packet_valid_d$475
+     3/4: $dut.u_usb_fs_rx.packet_valid_d$476
+     4/4: $dut.u_usb_fs_rx.packet_valid_d$477
+Creating decoders for process `\usb_fs_nb_pe_top.$744'.
+     1/15: $dut.u_usb_fs_tx.usb_d_d$763
+     2/15: $dut.u_usb_fs_tx.usb_d_d$750
+     3/15: $dut.u_usb_fs_tx.usb_d_d$751
+     4/15: $dut.u_usb_fs_tx.usb_se0_d$748
+     5/15: $dut.u_usb_fs_tx.usb_d_d$747
+     6/15: $dut.u_usb_fs_tx.dp_eop_d$753
+     7/15: $dut.u_usb_fs_tx.usb_se0_d$752
+     8/15: $dut.u_usb_fs_tx.dp_eop_d$757
+     9/15: $dut.u_usb_fs_tx.usb_se0_d$756
+    10/15: $dut.u_usb_fs_tx.usb_d_d$755
+    11/15: $dut.u_usb_fs_tx.oe_d$754
+    12/15: $dut.u_usb_fs_tx.dp_eop_d$761
+    13/15: $dut.u_usb_fs_tx.usb_d_d$759
+    14/15: $dut.u_usb_fs_tx.usb_se0_d$760
+    15/15: $dut.u_usb_fs_tx.oe_d$758
+Creating decoders for process `\usb_fs_nb_pe_top.$445'.
+     1/1: $dut.u_usb_fs_rx.bit_phase_q$448
+Creating decoders for process `\usb_fs_nb_pe_top.$428'.
+     1/2: $dut.u_usb_fs_rx.diff_state_d$431
+     2/2: $dut.u_usb_fs_rx.diff_state_d$432
+Creating decoders for process `\usb_fs_nb_pe_top.$423'.
+     1/2: $dut.u_usb_fs_rx.line_state_d$426
+     2/2: $dut.u_usb_fs_rx.line_state_d$427
+Creating decoders for process `\usb_fs_nb_pe_top.$417'.
+     1/3: $dut.u_usb_fs_rx.diff_state_q$422
+     2/3: $dut.u_usb_fs_rx.line_state_q$421
+     3/3: $dut.u_usb_fs_rx.line_state_qq$420
+Creating decoders for process `\usb_fs_nb_pe_top.$413'.
+     1/2: $dut.u_usb_fs_rx.ddiff$416
+     2/2: $dut.u_usb_fs_rx.dpair$415
+Creating decoders for process `\usb_fs_nb_pe_top.$388'.
+     1/2: $dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o$395
+     2/2: $dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o$396
+Creating decoders for process `\usb_fs_nb_pe_top.$371'.
+     1/2: $dut.u_usb_fs_nb_out_pe.nak_out_transaction$381
+     2/2: $dut.u_usb_fs_nb_out_pe.nak_out_transaction$382
+Creating decoders for process `\usb_fs_nb_pe_top.$735'.
+     1/5: $dut.u_usb_fs_tx.out_state_d$741
+     2/5: $dut.u_usb_fs_tx.out_state_d$738
+     3/5: $dut.u_usb_fs_tx.out_state_d$742
+     4/5: $dut.u_usb_fs_tx.out_state_d$737
+     5/5: $dut.u_usb_fs_tx.out_nrzi_en$743
+Creating decoders for process `\usb_fs_nb_pe_top.$360'.
+     1/3: $dut.u_usb_fs_nb_out_pe.out_ep_newpkt_o$364
+     2/3: $dut.u_usb_fs_nb_out_pe.current_xact_setup_q$365
+     3/3: $dut.u_usb_fs_nb_out_pe.out_ep_current_o$363
+Creating decoders for process `\usb_fs_nb_pe_top.$356'.
+     1/1: $dut.u_usb_fs_nb_out_pe.data_toggle_q$359
+Creating decoders for process `\usb_fs_nb_pe_top.$329'.
+     1/3: $dut.u_usb_fs_nb_out_pe.data_toggle_d$355
+     2/3: $dut.u_usb_fs_nb_out_pe.data_toggle_d$349
+     3/3: $dut.u_usb_fs_nb_out_pe.data_toggle_d$350
+Creating decoders for process `\usb_fs_nb_pe_top.$722'.
+     1/10: $dut.u_usb_fs_tx.crc16_q$734
+     2/10: $dut.u_usb_fs_tx.bit_count_q$733
+     3/10: $dut.u_usb_fs_tx.bit_history_q$732
+     4/10: $dut.u_usb_fs_tx.byte_strobe_q$731
+     5/10: $dut.u_usb_fs_tx.tx_data_get_q$730
+     6/10: $dut.u_usb_fs_tx.data_payload_q$729
+     7/10: $dut.u_usb_fs_tx.se0_shift_reg_q$728
+     8/10: $dut.u_usb_fs_tx.oe_shift_reg_q$727
+     9/10: $dut.u_usb_fs_tx.data_shift_reg_q$726
+    10/10: $dut.u_usb_fs_tx.state_q$725
+Creating decoders for process `\usb_fs_nb_pe_top.$712'.
+     1/2: $dut.u_usb_fs_tx.crc16_d$721
+     2/2: $dut.u_usb_fs_tx.crc16_d$713
+Creating decoders for process `\usb_fs_nb_pe_top.$245'.
+     1/44: $dut.u_usb_fs_nb_out_pe.rollback_data$313
+     2/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$312
+     3/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$311
+     4/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$295
+     5/44: $dut.u_usb_fs_nb_out_pe.rollback_data$297
+     6/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$296
+     7/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$294
+     8/44: $dut.u_usb_fs_nb_out_pe.rollback_data$301
+     9/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$299
+    10/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$300
+    11/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$298
+    12/44: $dut.u_usb_fs_nb_out_pe.rollback_data$306
+    13/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$305
+    14/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$304
+    15/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$302
+    16/44: $dut.u_usb_fs_nb_out_pe.rollback_data$286
+    17/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$285
+    18/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$284
+    19/44: $dut.u_usb_fs_nb_out_pe.tx_pkt_start_o$283
+    20/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$282
+    21/44: $dut.u_usb_fs_nb_out_pe.tx_pkt_start_o$303
+    22/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$267
+    23/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$268
+    24/44: $dut.u_usb_fs_nb_out_pe.rollback_data$269
+    25/44: $dut.u_usb_fs_nb_out_pe.rollback_data$273
+    26/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$272
+    27/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$271
+    28/44: $dut.u_usb_fs_nb_out_pe.tx_pkt_start_o$270
+    29/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$276
+    30/44: $dut.u_usb_fs_nb_out_pe.rollback_data$277
+    31/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$275
+    32/44: $dut.u_usb_fs_nb_out_pe.tx_pkt_start_o$274
+    33/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$253
+    34/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$254
+    35/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$317
+    36/44: $dut.u_usb_fs_nb_out_pe.out_xact_state_next$249
+    37/44: $dut.u_usb_fs_nb_out_pe.out_xact_start$250
+    38/44: $dut.u_usb_fs_nb_out_pe.timeout_cntdown_d$321
+    39/44: $dut.u_usb_fs_nb_out_pe.rollback_data$320
+    40/44: $dut.u_usb_fs_nb_out_pe.new_pkt_end$319
+    41/44: $dut.u_usb_fs_nb_out_pe.out_xact_start$318
+    42/44: $dut.u_usb_fs_nb_out_pe.tx_pid_o$316
+    43/44: $dut.u_usb_fs_nb_out_pe.tx_pkt_start_o$315
+    44/44: $dut.u_usb_fs_nb_out_pe.out_ep_acked_o$314
+Creating decoders for process `\usb_fs_nb_pe_top.$241'.
+     1/1: $dut.u_usb_fs_nb_out_pe.out_ep_data_o$244
+Creating decoders for process `\usb_fs_nb_pe_top.$220'.
+     1/2: $dut.u_usb_fs_nb_out_pe.out_ep_setup_o$239
+     2/2: $dut.u_usb_fs_nb_out_pe.out_ep_setup_o$240
+Creating decoders for process `\usb_fs_nb_pe_top.$704'.
+     1/1: $dut.u_usb_fs_tx.byte_strobe_d$710
+Creating decoders for process `\usb_fs_nb_pe_top.$159'.
+     1/1: $dut.u_usb_fs_nb_in_pe.in_ep_data_get_o$164
+Creating decoders for process `\usb_fs_nb_pe_top.$155'.
+     1/1: $dut.u_usb_fs_nb_in_pe.data_toggle_q$158
+Creating decoders for process `\usb_fs_nb_pe_top.$126'.
+     1/3: $dut.u_usb_fs_nb_in_pe.data_toggle_d$154
+     2/3: $dut.u_usb_fs_nb_in_pe.data_toggle_d$148
+     3/3: $dut.u_usb_fs_nb_in_pe.data_toggle_d$149
+Creating decoders for process `\usb_fs_nb_pe_top.$117'.
+     1/3: $dut.u_usb_fs_nb_in_pe.in_ep_newpkt_o$124
+     2/3: $dut.u_usb_fs_nb_in_pe.has_data_q$125
+     3/3: $dut.u_usb_fs_nb_in_pe.in_ep_current_o$123
+Creating decoders for process `\usb_fs_nb_pe_top.$108'.
+     1/2: $dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o$115
+     2/2: $dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o$116
+Creating decoders for process `\usb_fs_nb_pe_top.$101'.
+     1/2: $dut.u_usb_fs_nb_in_pe.in_xact_state$107
+     2/2: $dut.u_usb_fs_nb_in_pe.in_ep_rollback_o$106
+Creating decoders for process `\usb_fs_nb_pe_top.$633'.
+     1/61: $dut.u_usb_fs_tx.data_shift_reg_d$689 [7:1]
+     2/61: $dut.u_usb_fs_tx.bit_history_d$692
+     3/61: $dut.u_usb_fs_tx.bit_count_d$693
+     4/61: $dut.u_usb_fs_tx.se0_shift_reg_d$691
+     5/61: $dut.u_usb_fs_tx.oe_shift_reg_d$690
+     6/61: $dut.u_usb_fs_tx.data_shift_reg_d$689 [0]
+     7/61: $dut.u_usb_fs_tx.bit_count_d$698
+     8/61: $dut.u_usb_fs_tx.bit_history_d$697
+     9/61: $dut.u_usb_fs_tx.se0_shift_reg_d$696
+    10/61: $dut.u_usb_fs_tx.oe_shift_reg_d$695
+    11/61: $dut.u_usb_fs_tx.data_shift_reg_d$694
+    12/61: $dut.u_usb_fs_tx.bit_count_d$703
+    13/61: $dut.u_usb_fs_tx.bit_history_d$702
+    14/61: $dut.u_usb_fs_tx.se0_shift_reg_d$701
+    15/61: $dut.u_usb_fs_tx.oe_shift_reg_d$700
+    16/61: $dut.u_usb_fs_tx.data_shift_reg_d$699
+    17/61: $dut.u_usb_fs_tx.se0_shift_reg_d$673
+    18/61: $dut.u_usb_fs_tx.oe_shift_reg_d$672
+    19/61: $dut.u_usb_fs_tx.data_shift_reg_d$671
+    20/61: $dut.u_usb_fs_tx.oe_shift_reg_d$676
+    21/61: $dut.u_usb_fs_tx.se0_shift_reg_d$677
+    22/61: $dut.u_usb_fs_tx.data_shift_reg_d$675
+    23/61: $dut.u_usb_fs_tx.state_d$674
+    24/61: $dut.u_usb_fs_tx.se0_shift_reg_d$668
+    25/61: $dut.u_usb_fs_tx.oe_shift_reg_d$667
+    26/61: $dut.u_usb_fs_tx.state_d$666
+    27/61: $dut.u_usb_fs_tx.se0_shift_reg_d$665
+    28/61: $dut.u_usb_fs_tx.oe_shift_reg_d$664
+    29/61: $dut.u_usb_fs_tx.data_shift_reg_d$663
+    30/61: $dut.u_usb_fs_tx.state_d$662
+    31/61: $dut.u_usb_fs_tx.tx_data_get_d$660
+    32/61: $dut.u_usb_fs_tx.tx_data_get_d$654
+    33/61: $dut.u_usb_fs_tx.data_payload_d$653
+    34/61: $dut.u_usb_fs_tx.se0_shift_reg_d$652
+    35/61: $dut.u_usb_fs_tx.oe_shift_reg_d$651
+    36/61: $dut.u_usb_fs_tx.data_shift_reg_d$650
+    37/61: $dut.u_usb_fs_tx.state_d$649
+    38/61: $dut.u_usb_fs_tx.data_payload_d$659
+    39/61: $dut.u_usb_fs_tx.se0_shift_reg_d$658
+    40/61: $dut.u_usb_fs_tx.oe_shift_reg_d$657
+    41/61: $dut.u_usb_fs_tx.data_shift_reg_d$656
+    42/61: $dut.u_usb_fs_tx.state_d$655
+    43/61: $dut.u_usb_fs_tx.state_d$642
+    44/61: $dut.u_usb_fs_tx.se0_shift_reg_d$647
+    45/61: $dut.u_usb_fs_tx.oe_shift_reg_d$646
+    46/61: $dut.u_usb_fs_tx.data_shift_reg_d$645
+    47/61: $dut.u_usb_fs_tx.state_d$644
+    48/61: $dut.u_usb_fs_tx.se0_shift_reg_d$640
+    49/61: $dut.u_usb_fs_tx.oe_shift_reg_d$639
+    50/61: $dut.u_usb_fs_tx.data_shift_reg_d$638
+    51/61: $dut.u_usb_fs_tx.state_d$637
+    52/61: $dut.u_usb_fs_tx.state_d$678
+    53/61: $dut.u_usb_fs_tx.state_d$634
+    54/61: $dut.u_usb_fs_tx.state_d$635
+    55/61: $dut.u_usb_fs_tx.test_mode_start$636
+    56/61: $dut.u_usb_fs_tx.test_mode_start$684
+    57/61: $dut.u_usb_fs_tx.tx_data_get_d$683
+    58/61: $dut.u_usb_fs_tx.data_payload_d$682
+    59/61: $dut.u_usb_fs_tx.se0_shift_reg_d$681
+    60/61: $dut.u_usb_fs_tx.oe_shift_reg_d$680
+    61/61: $dut.u_usb_fs_tx.data_shift_reg_d$679
+Creating decoders for process `\usb_fs_nb_pe_top.$624'.
+     1/4: $dut.u_usb_fs_tx.bitstuff_q4$630
+     2/4: $dut.u_usb_fs_tx.bitstuff_q3$629
+     3/4: $dut.u_usb_fs_tx.bitstuff_q2$628
+     4/4: $dut.u_usb_fs_tx.bitstuff_q$627
+Creating decoders for process `\usb_fs_nb_pe_top.$44'.
+     1/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$82
+     2/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$83
+     3/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$85
+     4/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$84
+     5/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$86
+     6/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$88
+     7/30: $dut.u_usb_fs_nb_in_pe.in_xact_end$87
+     8/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$77
+     9/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$78
+    10/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$79
+    11/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$80
+    12/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$74
+    13/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$72
+    14/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$69
+    15/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$70
+    16/30: $dut.u_usb_fs_nb_in_pe.in_xact_end$71
+    17/30: $dut.u_usb_fs_nb_in_pe.in_xact_end$73
+    18/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$57
+    19/30: $dut.u_usb_fs_nb_in_pe.tx_pid_o$56
+    20/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$59
+    21/30: $dut.u_usb_fs_nb_in_pe.tx_pid_o$58
+    22/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$61
+    23/30: $dut.u_usb_fs_nb_in_pe.tx_pid_o$60
+    24/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$91
+    25/30: $dut.u_usb_fs_nb_in_pe.in_xact_state_next$46
+    26/30: $dut.u_usb_fs_nb_in_pe.rollback_in_xact$94
+    27/30: $dut.u_usb_fs_nb_in_pe.timeout_cntdown_d$93
+    28/30: $dut.u_usb_fs_nb_in_pe.in_xact_end$92
+    29/30: $dut.u_usb_fs_nb_in_pe.tx_pid_o$90
+    30/30: $dut.u_usb_fs_nb_in_pe.tx_pkt_start_o$89
+Creating decoders for process `\usb_fs_nb_pe_top.$618'.
+     1/1: $dut.u_usb_fs_tx.pid_q$621
+
+1.9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$603'.
+Removing empty process `usb_fs_nb_pe_top.$603'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$594'.
+Removing empty process `usb_fs_nb_pe_top.$594'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$580'.
+Removing empty process `usb_fs_nb_pe_top.$580'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$575'.
+Removing empty process `usb_fs_nb_pe_top.$575'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$568'.
+Removing empty process `usb_fs_nb_pe_top.$568'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$537'.
+Removing empty process `usb_fs_nb_pe_top.$537'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$529'.
+Removing empty process `usb_fs_nb_pe_top.$529'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$522'.
+Removing empty process `usb_fs_nb_pe_top.$522'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$781'.
+Removing empty process `usb_fs_nb_pe_top.$781'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$512'.
+Removing empty process `usb_fs_nb_pe_top.$512'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$504'.
+Removing empty process `usb_fs_nb_pe_top.$504'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$501'.
+Removing empty process `usb_fs_nb_pe_top.$501'.
+Found and cleaned up 5 empty switches in `\usb_fs_nb_pe_top.$496'.
+Removing empty process `usb_fs_nb_pe_top.$496'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$764'.
+Removing empty process `usb_fs_nb_pe_top.$764'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$480'.
+Removing empty process `usb_fs_nb_pe_top.$480'.
+Found and cleaned up 7 empty switches in `\usb_fs_nb_pe_top.$469'.
+Removing empty process `usb_fs_nb_pe_top.$469'.
+Found and cleaned up 11 empty switches in `\usb_fs_nb_pe_top.$744'.
+Removing empty process `usb_fs_nb_pe_top.$744'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$445'.
+Removing empty process `usb_fs_nb_pe_top.$445'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$428'.
+Removing empty process `usb_fs_nb_pe_top.$428'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$423'.
+Removing empty process `usb_fs_nb_pe_top.$423'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$417'.
+Removing empty process `usb_fs_nb_pe_top.$417'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$413'.
+Removing empty process `usb_fs_nb_pe_top.$413'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$388'.
+Removing empty process `usb_fs_nb_pe_top.$388'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$371'.
+Removing empty process `usb_fs_nb_pe_top.$371'.
+Found and cleaned up 7 empty switches in `\usb_fs_nb_pe_top.$735'.
+Removing empty process `usb_fs_nb_pe_top.$735'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$360'.
+Removing empty process `usb_fs_nb_pe_top.$360'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$356'.
+Removing empty process `usb_fs_nb_pe_top.$356'.
+Found and cleaned up 5 empty switches in `\usb_fs_nb_pe_top.$329'.
+Removing empty process `usb_fs_nb_pe_top.$329'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$722'.
+Removing empty process `usb_fs_nb_pe_top.$722'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$712'.
+Removing empty process `usb_fs_nb_pe_top.$712'.
+Found and cleaned up 25 empty switches in `\usb_fs_nb_pe_top.$245'.
+Removing empty process `usb_fs_nb_pe_top.$245'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$241'.
+Removing empty process `usb_fs_nb_pe_top.$241'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$220'.
+Removing empty process `usb_fs_nb_pe_top.$220'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$704'.
+Removing empty process `usb_fs_nb_pe_top.$704'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$159'.
+Removing empty process `usb_fs_nb_pe_top.$159'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$155'.
+Removing empty process `usb_fs_nb_pe_top.$155'.
+Found and cleaned up 5 empty switches in `\usb_fs_nb_pe_top.$126'.
+Removing empty process `usb_fs_nb_pe_top.$126'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$117'.
+Removing empty process `usb_fs_nb_pe_top.$117'.
+Found and cleaned up 3 empty switches in `\usb_fs_nb_pe_top.$108'.
+Removing empty process `usb_fs_nb_pe_top.$108'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$101'.
+Removing empty process `usb_fs_nb_pe_top.$101'.
+Found and cleaned up 29 empty switches in `\usb_fs_nb_pe_top.$633'.
+Removing empty process `usb_fs_nb_pe_top.$633'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$624'.
+Removing empty process `usb_fs_nb_pe_top.$624'.
+Found and cleaned up 27 empty switches in `\usb_fs_nb_pe_top.$44'.
+Removing empty process `usb_fs_nb_pe_top.$44'.
+Found and cleaned up 1 empty switch in `\usb_fs_nb_pe_top.$618'.
+Removing empty process `usb_fs_nb_pe_top.$618'.
+Cleaned up 186 empty switches.
+
+1.10. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+<suppressed ~71 debug messages>
+
+2. Executing Liberty frontend: /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib
+Imported 107 cell types from liberty file.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \usb_fs_nb_pe_top
+
+3.2. Analyzing design hierarchy..
+Top module:  \usb_fs_nb_pe_top
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+Removed 45 unused cells and 815 unused wires.
+<suppressed ~46 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 1103 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 884 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 879 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 878 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 877 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+<suppressed ~678 debug messages>
+Removed a total of 226 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \usb_fs_nb_pe_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1016.
+    dead port 2/2 on $mux $procmux$1018.
+    dead port 1/2 on $mux $procmux$102.
+    dead port 1/2 on $mux $procmux$1024.
+    dead port 2/2 on $mux $procmux$1026.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 2/2 on $mux $procmux$1034.
+    dead port 2/2 on $mux $procmux$1041.
+    dead port 2/2 on $mux $procmux$1048.
+    dead port 2/2 on $mux $procmux$1055.
+    dead port 2/2 on $mux $procmux$1061.
+    dead port 2/2 on $mux $procmux$1067.
+    dead port 2/2 on $mux $procmux$1073.
+    dead port 2/2 on $mux $procmux$1079.
+    dead port 2/2 on $mux $procmux$1086.
+    dead port 2/2 on $mux $procmux$1093.
+    dead port 2/2 on $mux $procmux$1100.
+    dead port 2/2 on $mux $procmux$1107.
+    dead port 2/2 on $mux $procmux$1117.
+    dead port 2/2 on $mux $procmux$1127.
+    dead port 2/2 on $mux $procmux$1129.
+    dead port 2/2 on $mux $procmux$1139.
+    dead port 2/2 on $mux $procmux$1141.
+    dead port 2/2 on $mux $procmux$1150.
+    dead port 2/2 on $mux $procmux$1152.
+    dead port 2/2 on $mux $procmux$1161.
+    dead port 2/2 on $mux $procmux$1163.
+    dead port 2/2 on $mux $procmux$1173.
+    dead port 2/2 on $mux $procmux$1175.
+    dead port 2/2 on $mux $procmux$1185.
+    dead port 2/2 on $mux $procmux$1187.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$1197.
+    dead port 2/2 on $mux $procmux$1207.
+    dead port 2/2 on $mux $procmux$1217.
+    dead port 2/2 on $mux $procmux$1227.
+    dead port 2/2 on $mux $procmux$1237.
+    dead port 2/2 on $mux $procmux$1247.
+    dead port 2/2 on $mux $procmux$1249.
+    dead port 2/2 on $mux $procmux$1259.
+    dead port 2/2 on $mux $procmux$1269.
+    dead port 2/2 on $mux $procmux$1279.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 2/2 on $mux $procmux$1299.
+    dead port 2/2 on $mux $procmux$1309.
+    dead port 2/2 on $mux $procmux$1319.
+    dead port 2/2 on $mux $procmux$1329.
+    dead port 1/2 on $mux $procmux$1357.
+    dead port 2/2 on $mux $procmux$1359.
+    dead port 2/2 on $mux $procmux$1372.
+    dead port 2/2 on $mux $procmux$1384.
+    dead port 1/2 on $mux $procmux$146.
+    dead port 1/2 on $mux $procmux$1467.
+    dead port 1/2 on $mux $procmux$1470.
+    dead port 2/2 on $mux $procmux$1472.
+    dead port 1/2 on $mux $procmux$1479.
+    dead port 1/2 on $mux $procmux$1482.
+    dead port 2/2 on $mux $procmux$1484.
+    dead port 2/2 on $mux $procmux$149.
+    dead port 1/2 on $mux $procmux$1492.
+    dead port 2/2 on $mux $procmux$1494.
+    dead port 1/2 on $mux $procmux$1502.
+    dead port 2/2 on $mux $procmux$1504.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$1511.
+    dead port 2/2 on $mux $procmux$1518.
+    dead port 2/2 on $mux $procmux$1524.
+    dead port 1/2 on $mux $procmux$1532.
+    dead port 2/2 on $mux $procmux$1534.
+    dead port 1/2 on $mux $procmux$1542.
+    dead port 2/2 on $mux $procmux$1544.
+    dead port 2/2 on $mux $procmux$1552.
+    dead port 2/2 on $mux $procmux$1560.
+    dead port 2/2 on $mux $procmux$1567.
+    dead port 2/2 on $mux $procmux$1577.
+    dead port 1/2 on $mux $procmux$1588.
+    dead port 2/2 on $mux $procmux$159.
+    dead port 2/2 on $mux $procmux$1590.
+    dead port 2/2 on $mux $procmux$1592.
+    dead port 2/2 on $mux $procmux$1603.
+    dead port 2/2 on $mux $procmux$1605.
+    dead port 2/2 on $mux $procmux$161.
+    dead port 2/2 on $mux $procmux$1615.
+    dead port 2/2 on $mux $procmux$1617.
+    dead port 2/2 on $mux $procmux$1627.
+    dead port 1/2 on $mux $procmux$1638.
+    dead port 1/2 on $mux $procmux$1641.
+    dead port 2/2 on $mux $procmux$1643.
+    dead port 1/2 on $mux $procmux$1654.
+    dead port 1/2 on $mux $procmux$1657.
+    dead port 2/2 on $mux $procmux$1659.
+    dead port 1/2 on $mux $procmux$1671.
+    dead port 2/2 on $mux $procmux$1673.
+    dead port 2/2 on $mux $procmux$168.
+    dead port 1/2 on $mux $procmux$1685.
+    dead port 2/2 on $mux $procmux$1687.
+    dead port 2/2 on $mux $procmux$1698.
+    dead port 2/2 on $mux $procmux$1709.
+    dead port 2/2 on $mux $procmux$1734.
+    dead port 1/2 on $mux $procmux$177.
+    dead port 2/2 on $mux $procmux$179.
+    dead port 1/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$189.
+    dead port 1/2 on $mux $procmux$192.
+    dead port 2/2 on $mux $procmux$198.
+    dead port 2/2 on $mux $procmux$200.
+    dead port 1/2 on $mux $procmux$203.
+    dead port 2/2 on $mux $procmux$209.
+    dead port 2/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 2/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$223.
+    dead port 2/2 on $mux $procmux$229.
+    dead port 1/2 on $mux $procmux$232.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 1/2 on $mux $procmux$244.
+    dead port 1/2 on $mux $procmux$250.
+    dead port 1/2 on $mux $procmux$256.
+    dead port 1/2 on $mux $procmux$280.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$313.
+    dead port 1/2 on $mux $procmux$322.
+    dead port 2/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$337.
+    dead port 2/2 on $mux $procmux$352.
+    dead port 1/2 on $mux $procmux$376.
+    dead port 2/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$427.
+    dead port 2/2 on $mux $procmux$433.
+    dead port 1/2 on $mux $procmux$441.
+    dead port 1/2 on $mux $procmux$444.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$467.
+    dead port 1/2 on $mux $procmux$470.
+    dead port 2/2 on $mux $procmux$472.
+    dead port 1/2 on $mux $procmux$480.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 1/2 on $mux $procmux$494.
+    dead port 2/2 on $mux $procmux$496.
+    dead port 1/2 on $mux $procmux$505.
+    dead port 2/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$527.
+    dead port 2/2 on $mux $procmux$529.
+    dead port 2/2 on $mux $procmux$538.
+    dead port 2/2 on $mux $procmux$547.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$573.
+    dead port 2/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$583.
+    dead port 2/2 on $mux $procmux$585.
+    dead port 2/2 on $mux $procmux$593.
+    dead port 2/2 on $mux $procmux$595.
+    dead port 2/2 on $mux $procmux$603.
+    dead port 2/2 on $mux $procmux$605.
+    dead port 2/2 on $mux $procmux$613.
+    dead port 2/2 on $mux $procmux$615.
+    dead port 2/2 on $mux $procmux$623.
+    dead port 1/2 on $mux $procmux$632.
+    dead port 1/2 on $mux $procmux$635.
+    dead port 1/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$640.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 1/2 on $mux $procmux$653.
+    dead port 2/2 on $mux $procmux$655.
+    dead port 1/2 on $mux $procmux$664.
+    dead port 1/2 on $mux $procmux$667.
+    dead port 2/2 on $mux $procmux$669.
+    dead port 1/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$681.
+    dead port 1/2 on $mux $procmux$691.
+    dead port 2/2 on $mux $procmux$693.
+    dead port 1/2 on $mux $procmux$702.
+    dead port 2/2 on $mux $procmux$704.
+    dead port 1/2 on $mux $procmux$71.
+    dead port 1/2 on $mux $procmux$713.
+    dead port 2/2 on $mux $procmux$715.
+    dead port 2/2 on $mux $procmux$724.
+    dead port 2/2 on $mux $procmux$733.
+    dead port 2/2 on $mux $procmux$742.
+    dead port 2/2 on $mux $procmux$751.
+    dead port 1/2 on $mux $procmux$761.
+    dead port 2/2 on $mux $procmux$763.
+    dead port 2/2 on $mux $procmux$773.
+    dead port 2/2 on $mux $procmux$795.
+    dead port 2/2 on $mux $procmux$805.
+    dead port 1/2 on $mux $procmux$861.
+    dead port 1/2 on $mux $procmux$882.
+    dead port 1/2 on $mux $procmux$89.
+    dead port 1/2 on $mux $procmux$900.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 1/2 on $mux $procmux$918.
+    dead port 2/2 on $mux $procmux$922.
+    dead port 1/2 on $mux $procmux$925.
+    dead port 2/2 on $mux $procmux$930.
+    dead port 1/2 on $mux $procmux$933.
+    dead port 2/2 on $mux $procmux$938.
+    dead port 1/2 on $mux $procmux$941.
+    dead port 2/2 on $mux $procmux$946.
+    dead port 1/2 on $mux $procmux$949.
+    dead port 2/2 on $mux $procmux$954.
+    dead port 1/2 on $mux $procmux$957.
+    dead port 1/2 on $mux $procmux$963.
+    dead port 1/2 on $mux $procmux$969.
+    dead port 1/2 on $mux $procmux$975.
+    dead port 1/2 on $mux $procmux$981.
+    dead port 1/2 on $mux $procmux$987.
+Removed 213 multiplexer ports.
+<suppressed ~791 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \usb_fs_nb_pe_top.
+    New ctrl vector for $pmux cell $procmux$114: $auto$opt_reduce.cc:137:opt_pmux$1785
+    New ctrl vector for $pmux cell $procmux$122: $auto$opt_reduce.cc:137:opt_pmux$1787
+  Optimizing cells in module \usb_fs_nb_pe_top.
+Performed a total of 15 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 666 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 640 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 631 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 624 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 622 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 621 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+<suppressed ~135 debug messages>
+Removed a total of 45 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.line_state_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.line_state_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.line_state_q$421, Q = \dut.u_usb_fs_rx.line_state_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.line_history_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.line_history_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.line_history_q$483, Q = \dut.u_usb_fs_rx.line_history_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.in_packet_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.in_packet_q ($aldff) from module usb_fs_nb_pe_top (D = \dut.u_usb_fs_rx.in_packet_d, Q = \dut.u_usb_fs_rx.in_packet_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.full_pid_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.full_pid_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.full_pid_q$606, Q = \dut.u_usb_fs_rx.full_pid_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.frame_num_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.frame_num_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.frame_num_q$612, Q = \dut.u_usb_fs_rx.frame_num_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.endp_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.endp_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.endp_q$611, Q = \dut.u_usb_fs_rx.endp_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.diff_state_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.diff_state_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.diff_state_q$422, Q = \dut.u_usb_fs_rx.diff_state_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.crc5_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.crc5_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.crc5_q$607, Q = \dut.u_usb_fs_rx.crc5_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.crc16_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.crc16_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.crc16_q$608, Q = \dut.u_usb_fs_rx.crc16_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.bitstuff_history_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.bitstuff_history_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.bitstuff_history_q$507, Q = \dut.u_usb_fs_rx.bitstuff_history_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.bitstuff_error_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.bitstuff_error_q ($aldff) from module usb_fs_nb_pe_top (D = \dut.u_usb_fs_rx.bitstuff_error_d, Q = \dut.u_usb_fs_rx.bitstuff_error_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.bit_phase_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.addr_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.addr_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.addr_q$610, Q = \dut.u_usb_fs_rx.addr_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.timeout_cntdown_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_xact_state ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_setup_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.out_ep_setup_o ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_nb_out_pe.out_ep_setup_o$240, Q = \dut.u_usb_fs_nb_out_pe.out_ep_setup_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o$396, Q = \dut.u_usb_fs_nb_out_pe.out_ep_put_addr_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_newpkt_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_data_put_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_data_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.out_ep_data_o ($aldff) from module usb_fs_nb_pe_top (D = \dut.u_usb_fs_rx.rx_data_buffer_q [8:1], Q = \dut.u_usb_fs_nb_out_pe.out_ep_data_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.out_ep_current_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.out_ep_current_o ($aldff) from module usb_fs_nb_pe_top (D = \dut.u_usb_fs_nb_out_pe.out_ep_current_d, Q = \dut.u_usb_fs_nb_out_pe.out_ep_current_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.tx_data_get_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.tx_data_get_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.tx_data_get_q$730, Q = \dut.u_usb_fs_tx.tx_data_get_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.state_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.state_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.state_q$725, Q = \dut.u_usb_fs_tx.state_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.nak_out_transaction ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.nak_out_transaction ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_nb_out_pe.nak_out_transaction$382, Q = \dut.u_usb_fs_nb_out_pe.nak_out_transaction).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.se0_shift_reg_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.data_toggle_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_out_pe.current_xact_setup_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_out_pe.current_xact_setup_q ($aldff) from module usb_fs_nb_pe_top (D = \dut.u_usb_fs_nb_out_pe.setup_token_received, Q = \dut.u_usb_fs_nb_out_pe.current_xact_setup_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.tx_data_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.timeout_cntdown_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_xact_state ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_in_pe.in_xact_state ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_nb_in_pe.in_xact_state$107, Q = \dut.u_usb_fs_nb_in_pe.in_xact_state).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_ep_rollback_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_ep_newpkt_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o$116, Q = \dut.u_usb_fs_nb_in_pe.in_ep_get_addr_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_ep_data_get_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.in_ep_current_o ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_in_pe.in_ep_current_o ($aldff) from module usb_fs_nb_pe_top (D = \in_xact_start_ep_o, Q = \dut.u_usb_fs_nb_in_pe.in_ep_current_o).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.has_data_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_nb_in_pe.has_data_q ($aldff) from module usb_fs_nb_pe_top (D = $122y, Q = \dut.u_usb_fs_nb_in_pe.has_data_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.event_nodata_in_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_nb_in_pe.data_toggle_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.pid_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.pid_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.pid_q$621, Q = \dut.u_usb_fs_tx.pid_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.out_state_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.out_state_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.out_state_q$767, Q = \dut.u_usb_fs_tx.out_state_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.oe_shift_reg_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$reset_release_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.dp_eop_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.dp_eop_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.dp_eop_q$768, Q = \dut.u_usb_fs_tx.dp_eop_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.data_shift_reg_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.data_payload_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.data_payload_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.data_payload_q$729, Q = \dut.u_usb_fs_tx.data_payload_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.u_oe_flop.q_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.u_usb_se0_flop.q_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.crc16_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.crc16_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.crc16_q$734, Q = \dut.u_usb_fs_tx.crc16_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.byte_strobe_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.u_usb_dn_o_flop.q_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bitstuff_q4 ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bitstuff_q3 ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bitstuff_q2 ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bitstuff_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.u_usb_d_o_flop.q_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bit_history_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.bit_history_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.bit_history_q$732, Q = \dut.u_usb_fs_tx.bit_history_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.u_usb_d_flop.q_o ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_tx.bit_count_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_tx.bit_count_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_tx.bit_count_q$733, Q = \dut.u_usb_fs_tx.bit_count_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.token_payload_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.token_payload_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.token_payload_q$609, Q = \dut.u_usb_fs_rx.token_payload_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.rx_idle_det_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.rx_idle_det_q ($aldff) from module usb_fs_nb_pe_top (D = $485y, Q = \dut.u_usb_fs_rx.rx_idle_det_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.rx_data_len_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.rx_data_len_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.rx_data_len_q$615, Q = \dut.u_usb_fs_rx.rx_data_len_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.rx_data_len16_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.rx_data_len16_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.rx_data_len16_q$614, Q = \dut.u_usb_fs_rx.rx_data_len16_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.rx_data_buffer_q ($aldff) from module usb_fs_nb_pe_top.
+Adding EN signal on $driver$dut.u_usb_fs_rx.rx_data_buffer_q ($aldff) from module usb_fs_nb_pe_top (D = $dut.u_usb_fs_rx.rx_data_buffer_q$613, Q = \dut.u_usb_fs_rx.rx_data_buffer_q).
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.packet_valid_q ($aldff) from module usb_fs_nb_pe_top.
+Changing const-value async load to async reset on $driver$dut.u_usb_fs_rx.line_state_qq ($aldff) from module usb_fs_nb_pe_top.
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+Removed 6 unused cells and 482 unused wires.
+<suppressed ~8 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+<suppressed ~29 debug messages>
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \usb_fs_nb_pe_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~469 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \usb_fs_nb_pe_top.
+    New ctrl vector for $pmux cell $procmux$1412: { $auto$opt_reduce.cc:137:opt_pmux$1917 $procmux$1068_CMP $procmux$1019_CMP }
+    New ctrl vector for $pmux cell $procmux$1426: { $auto$opt_reduce.cc:137:opt_pmux$1919 $procmux$1068_CMP $procmux$1019_CMP }
+  Optimizing cells in module \usb_fs_nb_pe_top.
+Performed a total of 2 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 663 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 655 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \usb_fs_nb_pe_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~445 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \usb_fs_nb_pe_top.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 655 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$824a2ca00d29d886599434cf8ea60471635f2955\_90_demux for cells of type $demux.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=2:B_SIGNED=1:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $bwmux.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$85df5dc01c7df96a7d8e5f1fdf76ce9ac452af63\_90_pmux for cells of type $pmux.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$bf2533632d512eac76dd186c0da49367e29b8e98\_90_pmux for cells of type $pmux.
+Using template $paramod$a285b5a57fe61eabc57c91b8c412748ee1151a85\_90_pmux for cells of type $pmux.
+Using template $paramod$645fe0cc96ae5edb83bff90cc2c78f4a20ca3e3c\_90_pmux for cells of type $pmux.
+Using template $paramod$f42569e367821ad1b7d52f2d157a44ce80c766dc\_90_pmux for cells of type $pmux.
+Using template $paramod$57f63e8a3282e053be0430389b09fa050ac7dca0\_90_pmux for cells of type $pmux.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod$c262a9eba992bd375aee69244ae82bb2c8f55fe5\_90_alu for cells of type $alu.
+Using template $paramod$3ad780052c8d7f52b6e2a0b088aa768e2012a82a\_90_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2855 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+<suppressed ~2388 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 2189 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 1973 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 1920 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 1901 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 1900 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Computing hashes of 1899 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+<suppressed ~870 debug messages>
+Removed a total of 290 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \usb_fs_nb_pe_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \usb_fs_nb_pe_top.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 1899 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+Removed 18 unused cells and 1715 unused wires.
+<suppressed ~19 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \usb_fs_nb_pe_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \usb_fs_nb_pe_top.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\usb_fs_nb_pe_top'.
+Computing hashes of 1881 cells of `\usb_fs_nb_pe_top'.
+Finding duplicate cells in `\usb_fs_nb_pe_top'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \usb_fs_nb_pe_top..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module usb_fs_nb_pe_top.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell gf180mcu_as_sc_mcu7t3v3__dfxtn_2 (noninv, pins=3, area=59.27) is a direct match for cell type $_DFF_N_.
+  cell gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2 (noninv, pins=3, area=43.90) is a direct match for cell type $_DFF_P_.
+  cell gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 (noninv, pins=5, area=81.22) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \gf180mcu_as_sc_mcu7t3v3__dfxtn_2 _DFF_N_ (.CLK( C), .D( D), .Q( Q));
+    \gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    unmapped dff cell: $_DFF_PN0_
+    unmapped dff cell: $_DFF_PN1_
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+9.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\usb_fs_nb_pe_top':
+  mapped 246 $_DFFSR_PNN_ cells to \gf180mcu_as_sc_mcu7t3v3__dfsrtp_2 cells.
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Extracting gate netlist of module `\usb_fs_nb_pe_top' to `<abc-temp-dir>/input.blif'..
+Replacing 92 occurrences of constant undef bits with constant zero bits
+
+10.1.1. Executed ABC.
+Extracted 1804 gates and 2091 wires to a netlist network with 284 inputs and 254 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dlxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dlxfp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dlxfn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfsrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_as_sc_mcu7t3v3__invz_2".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__hcf_7" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__tap_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fill_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fill_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fill_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fill_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fillcap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fillcap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_as_sc_mcu7t3v3__fillcap_16" without logic function.
+ABC: Library "gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30" from "/grid/gf180mcu/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib" has 87 cells (20 skipped: 9 seq; 1 tri-state; 10 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.03 sec
+ABC: Memory =    2.55 MB. Time =     0.03 sec
+ABC: + read_constr -v /shared/opendonz/p0/sta/abc-gf180mcu_as_sc_mcu7t3v3.constr 
+ABC: Setting driving cell to be "gf180mcu_as_sc_mcu7t3v3__buff_4".
+ABC: Setting output load to be 50.000000.
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 12000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 12000 
+ABC: + &put 
+ABC: + buffer 
+ABC: + upsize -D 12000 
+ABC: Current delay (4495.27 ps) does not exceed the target delay (12000.00 ps). Upsizing is not performed.
+ABC: + dnsize -D 12000 
+ABC: + stime -p 
+ABC: WireLoad = "none"  Gates =   1114 ( 25.5 %)   Cap = 20.2 ff ( 33.6 %)   Area =    20823.67 ( 28.5 %)   Delay =  3811.80 ps  (  5.5 %)               
+ABC: Path  0 --     117 : 0    3 pi                               A =   0.00  Df =  20.5   -0.3 ps  S =  35.3 ps  Cin =  0.0 ff  Cout =  12.9 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     717 : 4    1 gf180mcu_as_sc_mcu7t3v3__or4_2   A =  21.95  Df = 439.7 -300.0 ps  S =  53.7 ps  Cin =  3.6 ff  Cout =   3.9 ff  Cmax = 637.0 ff  G =  106  
+ABC: Path  2 --     719 : 4    2 gf180mcu_as_sc_mcu7t3v3__or4_2   A =  21.95  Df = 850.7 -585.0 ps  S =  60.6 ps  Cin =  3.6 ff  Cout =   6.9 ff  Cmax = 637.0 ff  G =  183  
+ABC: Path  3 --     723 : 4    2 gf180mcu_as_sc_mcu7t3v3__or4_2   A =  21.95  Df =1242.3 -796.5 ps  S =  72.8 ps  Cin =  3.6 ff  Cout =  13.5 ff  Cmax = 637.0 ff  G =  373  
+ABC: Path  4 --     730 : 4    3 gf180mcu_as_sc_mcu7t3v3__ao211_2 A =  24.15  Df =1609.3 -627.4 ps  S =  75.3 ps  Cin =  4.4 ff  Cout =  16.9 ff  Cmax = 637.0 ff  G =  375  
+ABC: Path  5 --     731 : 4    4 gf180mcu_as_sc_mcu7t3v3__or4_2   A =  21.95  Df =2107.6 -479.9 ps  S =  93.3 ps  Cin =  3.6 ff  Cout =  25.7 ff  Cmax = 637.0 ff  G =  701  
+ABC: Path  6 --     797 : 4    6 gf180mcu_as_sc_mcu7t3v3__ao31_2  A =  21.95  Df =2425.5 -176.0 ps  S =  90.0 ps  Cin =  4.6 ff  Cout =  27.7 ff  Cmax = 637.0 ff  G =  578  
+ABC: Path  7 --     799 : 4    1 gf180mcu_as_sc_mcu7t3v3__or4_2   A =  21.95  Df =2790.6 -414.7 ps  S =  58.9 ps  Cin =  3.6 ff  Cout =   6.2 ff  Cmax = 637.0 ff  G =  158  
+ABC: Path  8 --     800 : 1    8 gf180mcu_as_sc_mcu7t3v3__buff_2  A =  13.17  Df =3031.6 -383.4 ps  S = 181.1 ps  Cin =  5.7 ff  Cout =  74.7 ff  Cmax = 637.0 ff  G = 1276  
+ABC: Path  9 --     801 : 1   10 gf180mcu_as_sc_mcu7t3v3__buff_2  A =  13.17  Df =3366.2 -295.2 ps  S = 302.1 ps  Cin =  5.7 ff  Cout = 125.2 ff  Cmax = 637.0 ff  G = 2171  
+ABC: Path 10 --     814 : 3    1 gf180mcu_as_sc_mcu7t3v3__mux2_2  A =  26.34  Df =3642.0 -280.3 ps  S =  52.7 ps  Cin =  7.6 ff  Cout =   8.8 ff  Cmax = 637.0 ff  G =  114  
+ABC: Path 11 --     815 : 2    1 gf180mcu_as_sc_mcu7t3v3__nand2_2 A =  15.37  Df =3811.8 -141.6 ps  S = 151.7 ps  Cin =  9.1 ff  Cout =  50.0 ff  Cmax = 629.0 ff  G =  550  
+ABC: Start-point = pi116 (\dut.u_usb_fs_rx.crc16_q [7]).  End-point = po38 ($auto$rtlil.cc:3583:MuxGate$7723).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.1.2. Re-integrating ABC results.
+ABC RESULTS:          _const0_ cells:        3
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__and2_2 cells:      135
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__and3_2 cells:       24
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__and4_2 cells:       14
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__ao211_2 cells:       44
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__ao21_2 cells:       25
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__ao21b_2 cells:        1
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__ao22_2 cells:       70
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__ao31_2 cells:       21
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__aoi211_2 cells:        3
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__aoi21_2 cells:       25
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__aoi21b_2 cells:        4
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__aoi22_2 cells:        5
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__aoi31_2 cells:        8
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__buff_2 cells:      240
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__inv_2 cells:       44
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__mux2_2 cells:       47
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand2_2 cells:       95
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand2b_2 cells:        8
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand3_2 cells:        3
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand3b_2 cells:        4
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand4_2 cells:        2
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand4b_2 cells:        1
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nand4bb_2 cells:        2
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nor2_2 cells:       50
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nor2b_2 cells:       20
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nor3_2 cells:        9
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__nor3b_2 cells:        5
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oa211_2 cells:       45
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oa21_2 cells:       11
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oa22_2 cells:       11
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oai211_2 cells:        3
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oai21_2 cells:       24
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__oai22_2 cells:        2
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__or2_2 cells:       29
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__or3_2 cells:       26
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__or4_2 cells:       20
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__xnor2_2 cells:       19
+ABC RESULTS:   gf180mcu_as_sc_mcu7t3v3__xor2_2 cells:       12
+ABC RESULTS:        internal signals:     1553
+ABC RESULTS:           input signals:      284
+ABC RESULTS:          output signals:      254
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 1276 unused wires.
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module usb_fs_nb_pe_top...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== usb_fs_nb_pe_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1418        - wires
+     1924        - wire bits
+      345        - public wires
+      849        - public wire bits
+       66        - ports
+      132        - port bits
+     1357 4.08E+04 cells
+      135 2.07E+03   gf180mcu_as_sc_mcu7t3v3__and2_2
+       24  474.163   gf180mcu_as_sc_mcu7t3v3__and3_2
+       14  307.328   gf180mcu_as_sc_mcu7t3v3__and4_2
+       44 1.06E+03   gf180mcu_as_sc_mcu7t3v3__ao211_2
+       25    548.8   gf180mcu_as_sc_mcu7t3v3__ao21_2
+        1   37.318   gf180mcu_as_sc_mcu7t3v3__ao21b_2
+       70 1.69E+03   gf180mcu_as_sc_mcu7t3v3__ao22_2
+       21  460.992   gf180mcu_as_sc_mcu7t3v3__ao31_2
+        3   92.198   gf180mcu_as_sc_mcu7t3v3__aoi211_2
+       25    548.8   gf180mcu_as_sc_mcu7t3v3__aoi21_2
+        4   114.15   gf180mcu_as_sc_mcu7t3v3__aoi21b_2
+        5  153.664   gf180mcu_as_sc_mcu7t3v3__aoi22_2
+        8  245.862   gf180mcu_as_sc_mcu7t3v3__aoi31_2
+      240 3.16E+03   gf180mcu_as_sc_mcu7t3v3__buff_2
+      246    2E+04   gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+       44  386.355   gf180mcu_as_sc_mcu7t3v3__inv_2
+       47 1.24E+03   gf180mcu_as_sc_mcu7t3v3__mux2_2
+       95 1.46E+03   gf180mcu_as_sc_mcu7t3v3__nand2_2
+        8  175.616   gf180mcu_as_sc_mcu7t3v3__nand2b_2
+        3   72.442   gf180mcu_as_sc_mcu7t3v3__nand3_2
+        4  122.931   gf180mcu_as_sc_mcu7t3v3__nand3b_2
+        2   61.466   gf180mcu_as_sc_mcu7t3v3__nand4_2
+        1   37.318   gf180mcu_as_sc_mcu7t3v3__nand4b_2
+        2   87.808   gf180mcu_as_sc_mcu7t3v3__nand4bb_2
+       50   768.32   gf180mcu_as_sc_mcu7t3v3__nor2_2
+       20   439.04   gf180mcu_as_sc_mcu7t3v3__nor2b_2
+        9  217.325   gf180mcu_as_sc_mcu7t3v3__nor3_2
+        5  153.664   gf180mcu_as_sc_mcu7t3v3__nor3b_2
+       45 1.09E+03   gf180mcu_as_sc_mcu7t3v3__oa211_2
+       11  241.472   gf180mcu_as_sc_mcu7t3v3__oa21_2
+       11  265.619   gf180mcu_as_sc_mcu7t3v3__oa22_2
+        3   98.784   gf180mcu_as_sc_mcu7t3v3__oai211_2
+       24  526.848   gf180mcu_as_sc_mcu7t3v3__oai21_2
+        2   61.466   gf180mcu_as_sc_mcu7t3v3__oai22_2
+       29  445.626   gf180mcu_as_sc_mcu7t3v3__or2_2
+       26  513.677   gf180mcu_as_sc_mcu7t3v3__or3_2
+       20   439.04   gf180mcu_as_sc_mcu7t3v3__or4_2
+       19  583.923   gf180mcu_as_sc_mcu7t3v3__xnor2_2
+       12  368.794   gf180mcu_as_sc_mcu7t3v3__xor2_2
+
+   Chip area for module '\usb_fs_nb_pe_top': 40804.377600
+     of which used for sequential elements: 19980.710400 (48.97%)
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\usb_fs_nb_pe_top'.
+
+End of script. Logfile hash: 08d928e86e, CPU: user 0.81s system 0.03s, MEM: 53.99 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 33% 1x abc (0 sec), 12% 23x opt_expr (0 sec), ...

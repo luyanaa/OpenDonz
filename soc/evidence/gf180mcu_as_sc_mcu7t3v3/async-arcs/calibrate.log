@@ -1,0 +1,44 @@
+cal tt CLK=0.01 D=0.01: measured 0.2611 ns, shipped 0.292958 ns, delta -31.9 ps
+cal ss CLK=0.5 D=0.09: measured 0.4305 ns, shipped 0.366529 ns, delta +63.9 ps
+cal ss CLK=0.01 D=0.01: measured 0.4734 ns, shipped 0.413516 ns, delta +59.9 ps
+cal ss CLK=1.0 D=1.0: measured 0.5029 ns, shipped 0.435941 ns, delta +67.0 ps
+cal tt CLK=0.5 D=0.09: measured 0.2281 ns, shipped 0.25462 ns, delta -26.5 ps
+cal tt CLK=1.0 D=1.0: measured 0.2818 ns, shipped 0.318651 ns, delta -36.8 ps
+{
+ "tt_0.01_0.01": {
+  "measured_ns": 0.261078,
+  "shipped_ns": 0.292958,
+  "d_min_ns": 0.344307,
+  "delta_ps": -31.88
+ },
+ "ss_0.5_0.09": {
+  "measured_ns": 0.430465,
+  "shipped_ns": 0.366529,
+  "d_min_ns": 0.614282,
+  "delta_ps": 63.94
+ },
+ "ss_0.01_0.01": {
+  "measured_ns": 0.47338,
+  "shipped_ns": 0.413516,
+  "d_min_ns": 0.545654,
+  "delta_ps": 59.86
+ },
+ "ss_1.0_1.0": {
+  "measured_ns": 0.50293,
+  "shipped_ns": 0.435941,
+  "d_min_ns": 0.650288,
+  "delta_ps": 66.99
+ },
+ "tt_0.5_0.09": {
+  "measured_ns": 0.228119,
+  "shipped_ns": 0.25462,
+  "d_min_ns": 0.394402,
+  "delta_ps": -26.5
+ },
+ "tt_1.0_1.0": {
+  "measured_ns": 0.28183,
+  "shipped_ns": 0.318651,
+  "d_min_ns": 0.41012,
+  "delta_ps": -36.82
+ }
+}
